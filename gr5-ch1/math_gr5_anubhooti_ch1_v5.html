@@ -1,0 +1,1642 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Blu's Tales Part I - Teacher Resource (S2S) - v5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --c-bg: #faf7f2;
+    --c-paper: #ffffff;
+    --c-ink: #2a2520;
+    --c-ink-soft: #5a544c;
+    --c-ink-faint: #8a8378;
+    --c-line: #e9e2d5;
+    --c-line-strong: #d6cdb9;
+    --c-accent: #c96442;
+    --c-accent-soft: #f4d9ce;
+    --c-misc: #b85c3c;
+    --c-misc-bg: #fde9e0;
+    --c-warm-tint: #f5ede0;
+    --c-cc: #2d6a4f;
+    --c-cc-soft: #d4ebd9;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    color: var(--c-ink);
+    background: linear-gradient(180deg, #f5ede0 0%, var(--c-bg) 30%, var(--c-bg) 100%);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* Top bar (V4-style) for section-toggle + teacher notes */
+  .top-bar {
+    position: sticky; top: 0; z-index: 60;
+    background: rgba(250, 247, 242, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--c-line);
+  }
+  .top-bar-inner {
+    max-width: 1100px; margin: 0 auto;
+    padding: 10px 24px;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .top-title {
+    font-family: var(--font-display); font-size: 17px; font-weight: 500;
+    color: var(--c-ink); margin-right: auto;
+  }
+  .top-title small {
+    display: block;
+    font-family: var(--font-mono); font-size: 11px; color: var(--c-ink-faint);
+    font-weight: 400; margin-top: 1px;
+  }
+  .top-btn {
+    background: var(--c-paper); border: 1px solid var(--c-line-strong);
+    padding: 7px 13px; border-radius: 999px;
+    font: inherit; font-size: 12.5px; font-weight: 600;
+    color: var(--c-ink); cursor: pointer;
+  }
+  .top-btn:hover { background: var(--c-accent); color: white; border-color: var(--c-accent); }
+  .top-btn.is-on { background: var(--c-accent); color: white; border-color: var(--c-accent); }
+
+  .map-root { padding: 40px 24px 80px; }
+  .map-header { max-width: 720px; margin: 0 auto 40px; text-align: center; }
+  .map-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--c-accent);
+    margin-bottom: 14px;
+  }
+  .map-title {
+    font-family: var(--font-display);
+    font-weight: 400; font-style: italic;
+    font-size: clamp(36px, 7vw, 64px); line-height: 1.05;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .map-sub {
+    font-family: var(--font-mono); font-size: 13px;
+    color: var(--c-ink-soft);
+    margin-bottom: 28px;
+  }
+  .map-bigidea {
+    font-size: clamp(15px, 2.2vw, 17px); line-height: 1.65;
+    color: var(--c-ink-soft);
+    max-width: 600px; margin: 0 auto;
+    text-wrap: pretty;
+  }
+
+  /* 6E pill */
+  .map-legend-wrap { max-width: 760px; margin: 0 auto 50px; }
+  .map-legend {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 18px; background: rgba(255,255,255,0.7);
+    border-radius: 999px;
+    border: 1px solid var(--c-line);
+  }
+  .map-legend-label {
+    font-size: 12px; font-weight: 600;
+    color: var(--c-ink-soft);
+    margin-right: 4px;
+  }
+  .phase-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px 3px 8px;
+    border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    color: var(--c-ink);
+    border: none; cursor: pointer; font-family: inherit;
+  }
+  .phase-chip-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(0,0,0,0.55);
+  }
+  .phase-chip.clickable:hover { transform: translateY(-1px); }
+  .phase-chip.tag-static { cursor: default; padding: 2px 8px 2px 7px; font-size: 11px; }
+  .phase-table {
+    margin-top: 14px;
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+    display: none;
+  }
+  .phase-table.open { display: block; }
+  .phase-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .phase-row:last-child { border-bottom: none; }
+  .phase-row strong { font-weight: 600; color: var(--c-ink); }
+  .phase-row .phase-row-blurb { color: var(--c-ink-soft); }
+
+  /* Prerequisites callout (chapter + section) */
+  .prereq-callout {
+    background: #fcf5e6;
+    border: 1px solid #ead9b4;
+    border-left: 3px solid #b8851c;
+    border-radius: var(--r-md);
+    padding: 12px 16px;
+    margin: 0 0 14px;
+  }
+  .prereq-callout-label {
+    font-family: var(--font-mono); font-size: 10px;
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #8a6628; margin-bottom: 4px;
+  }
+  .prereq-callout-body {
+    font-size: 13.5px; line-height: 1.55; color: var(--c-ink);
+  }
+  .prereq-chapter {
+    max-width: 760px; margin: 0 auto 30px;
+  }
+
+  /* Outcomes block */
+  .map-outcomes {
+    max-width: 900px; margin: 0 auto 60px;
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-lg);
+    padding: 30px 32px;
+  }
+  .map-outcomes h3 {
+    font-family: var(--font-display);
+    font-weight: 500; font-size: 22px;
+    margin: 0 0 16px;
+  }
+  .map-outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .map-outcomes h4 {
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--c-accent); margin: 0 0 8px;
+    font-weight: 700;
+  }
+  .map-outcomes ul { margin: 0; padding-left: 18px; }
+  .map-outcomes li {
+    font-size: 13.5px; line-height: 1.5;
+    color: var(--c-ink-soft); margin-bottom: 6px;
+  }
+  .map-outcomes-li-clickable {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-left: -6px;
+    transition: background 0.12s;
+  }
+  .map-outcomes-li-clickable:hover { background: var(--c-accent-soft); }
+  .outcomes-popover {
+    position: absolute;
+    z-index: 50;
+    background: var(--c-paper);
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--r-md);
+    padding: 12px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 280px;
+  }
+  .outcomes-popover-close {
+    position: absolute; top: 4px; right: 6px;
+    background: none; border: none;
+    font-size: 18px; color: var(--c-ink-faint);
+    cursor: pointer; line-height: 1;
+    padding: 2px 6px;
+  }
+  .outcomes-popover-close:hover { color: var(--c-ink); }
+  .outcomes-popover-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--c-ink-faint);
+    margin-bottom: 6px; padding-right: 18px;
+  }
+  .outcomes-popover-link {
+    display: block;
+    padding: 4px 0;
+    color: var(--c-accent);
+    cursor: pointer;
+    font-weight: 500;
+    border: none;
+    background: none;
+    text-align: left;
+    font: inherit;
+    font-size: 13px;
+  }
+  .outcomes-popover-link:hover { text-decoration: underline; }
+
+  /* Curve path */
+  .map-path {
+    position: relative;
+    max-width: 1100px; margin: 0 auto;
+    padding: 30px 0;
+  }
+  .map-path-svg {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  .map-place {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    align-items: start;
+    margin-bottom: 70px;
+    z-index: 1;
+  }
+  .map-place-right .map-card { grid-column: 3; }
+  .map-place-left  .map-card { grid-column: 1; }
+  .map-marker {
+    grid-column: 2;
+    width: 64px; height: 64px;
+    background: var(--c-accent);
+    color: white;
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(201,100,66,0.35), 0 0 0 6px var(--c-bg);
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+  .map-marker-num { font-size: 22px; line-height: 1; }
+  .map-card {
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-lg);
+    padding: 26px 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  }
+  .map-card-meta {
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--c-ink-faint);
+    margin-bottom: 8px;
+  }
+  .map-dot { margin: 0 4px; }
+  .map-card-time-honest {
+    display: block;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--c-ink-faint);
+    font-style: italic;
+    font-family: var(--font-body);
+    letter-spacing: 0;
+  }
+  .map-card-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(22px, 3vw, 28px); line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+  }
+  .map-concept {
+    font-size: 15px; line-height: 1.55;
+    color: var(--c-ink-soft);
+    margin: 0 0 16px;
+    font-style: italic;
+  }
+  .map-toggle {
+    background: none; border: 1px solid var(--c-line-strong);
+    padding: 7px 14px; border-radius: 999px;
+    font: inherit; font-size: 13px; font-weight: 600;
+    color: var(--c-ink); cursor: pointer;
+    transition: all 0.15s;
+  }
+  .map-toggle:hover {
+    background: var(--c-accent); color: white;
+    border-color: var(--c-accent);
+  }
+  .map-activities { margin-top: 18px; }
+  .map-thinking {
+    background: var(--c-warm-tint);
+    border-radius: var(--r-md);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .map-thinking-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--c-accent);
+    margin-bottom: 4px;
+  }
+  .map-thinking p {
+    margin: 0; font-size: 13.5px; line-height: 1.55;
+    color: var(--c-ink);
+  }
+  .map-activity-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .map-activity {
+    background: #fdfaf3;
+    border: 1px solid var(--c-line);
+    border-left: 3px solid var(--c-line-strong);
+    border-radius: var(--r-md);
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: all 0.15s;
+    width: 100%;
+  }
+  .map-activity:hover {
+    border-left-color: var(--c-accent);
+    background: white;
+    transform: translateX(2px);
+  }
+  .map-activity-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 4px;
+  }
+  .map-activity-time {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--c-ink-faint);
+  }
+  .map-activity-title {
+    font-size: 14.5px; font-weight: 600;
+    color: var(--c-ink);
+    margin-bottom: 2px;
+  }
+  .map-activity-page {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--c-ink-faint);
+  }
+  .map-activity-tags {
+    display: flex; flex-wrap: wrap; gap: 4px;
+    margin-top: 6px;
+  }
+  .map-activity-misc {
+    margin-top: 6px;
+    font-size: 11px; font-weight: 600;
+    color: var(--c-misc);
+  }
+  .markers-row {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 6px;
+  }
+  .marker-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10.5px; letter-spacing: 0.04em;
+    color: var(--c-ink-soft);
+    background: rgba(0,0,0,0.04);
+    text-transform: uppercase;
+  }
+  .marker-chip.kind-read { background: #e8eef5; color: #2d4a6b; }
+  .marker-chip.kind-discuss { background: #efe8f3; color: #5a3a72; }
+  .marker-chip.kind-write { background: #fdf3e0; color: #6a4d10; }
+  .marker-chip.kind-draw { background: #e8f0e0; color: #3a5a25; }
+  .marker-chip.kind-observe { background: #e8f0e0; color: #3a5a25; }
+  .marker-chip.kind-go { background: #fce4dc; color: #7a3320; }
+  .marker-chip.kind-reveal { background: #fdf0d4; color: #7a5510; }
+  .marker-chip.kind-classify { background: #f0e8f8; color: #4a3070; }
+
+  /* Concept Check card (per section) - distinct from activity card */
+  .map-cc-card {
+    background: linear-gradient(135deg, #eef7f1 0%, #d9ecdf 100%);
+    border: 1px solid var(--c-cc);
+    border-left: 3px solid var(--c-cc);
+    border-radius: var(--r-md);
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: all 0.15s;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .map-cc-card:hover {
+    background: linear-gradient(135deg, #e3f1e9 0%, #c5e0cd 100%);
+    transform: translateX(2px);
+  }
+  .map-cc-card-title {
+    font-size: 14.5px; font-weight: 600;
+    color: var(--c-cc);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .map-cc-card-icon {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--c-cc); color: white;
+    font-size: 12px; font-weight: 700;
+  }
+  .map-cc-card-sub {
+    font-size: 11.5px; color: var(--c-ink-soft);
+    margin-top: 2px;
+  }
+
+  /* End-of-chapter blocks */
+  .map-end {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 10px; margin-top: 30px;
+  }
+  .map-end-marker {
+    width: 56px; height: 56px;
+    background: var(--c-ink);
+    color: #f5d76e;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2), 0 0 0 6px var(--c-bg);
+  }
+  .map-end-text {
+    font-family: var(--font-display);
+    font-size: 18px; font-style: italic;
+    color: var(--c-ink-soft);
+  }
+
+  .chapter-block {
+    max-width: 1100px; margin: 50px auto 0;
+    padding: 40px 0 0;
+    border-top: 1px solid var(--c-line);
+  }
+  .chapter-block h3 {
+    font-family: var(--font-display);
+    font-weight: 500; font-size: clamp(22px, 3.5vw, 28px);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .chapter-block-intro {
+    font-size: 15px; color: var(--c-ink-soft); line-height: 1.55;
+    margin: 0 0 24px; max-width: 700px;
+  }
+
+  /* Extensions */
+  .ext-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .ext-card {
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-left: 3px solid var(--c-accent);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+  }
+  .ext-card-title {
+    font-family: var(--font-display);
+    font-size: 18px; font-weight: 600;
+    color: var(--c-ink); margin-bottom: 6px;
+  }
+  .ext-card-body { font-size: 13.5px; line-height: 1.55; color: var(--c-ink-soft); margin-bottom: 8px; }
+  .ext-card-links {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--c-accent); letter-spacing: 0.04em;
+  }
+
+  /* Misconceptions index */
+  .misc-index-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .misc-index-card {
+    background: var(--c-misc-bg);
+    border: 1px solid #f3c8b8;
+    border-radius: var(--r-md);
+    padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .misc-index-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(184,92,60,0.15);
+  }
+  .misc-index-tag {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--c-misc);
+    margin-bottom: 6px;
+  }
+  .misc-index-label {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--c-ink);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .misc-index-where {
+    font-size: 12px;
+    color: var(--c-ink-soft);
+    line-height: 1.4;
+  }
+
+  /* Let's Revise */
+  .lr-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .lr-card {
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-md);
+    padding: 18px 20px;
+  }
+  .lr-q {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 600;
+    color: var(--c-accent);
+    margin-bottom: 6px;
+  }
+  .lr-tests {
+    font-size: 14px; line-height: 1.5;
+    color: var(--c-ink);
+    margin-bottom: 10px;
+  }
+  .lr-detail {
+    font-size: 13px; line-height: 1.5;
+    color: var(--c-ink-soft);
+  }
+  .lr-detail p { margin: 4px 0; }
+  .lr-detail strong { color: var(--c-ink); }
+
+  /* Drawer */
+  .drawer-overlay {
+    position: fixed; inset: 0;
+    background: rgba(20, 16, 12, 0.45);
+    backdrop-filter: blur(3px);
+    z-index: 100;
+    display: flex; justify-content: flex-end;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideIn { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  .drawer {
+    width: min(66vw, 100%);
+    height: 100%;
+    background: var(--c-paper);
+    position: relative;
+    overflow-y: auto;
+    animation: slideIn 0.25s cubic-bezier(.2,.7,.3,1);
+    box-shadow: -20px 0 50px rgba(0,0,0,0.15);
+  }
+  .drawer-band {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  }
+  .drawer-close {
+    position: absolute; top: 18px; right: 20px;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: none; background: rgba(0,0,0,0.05);
+    font-size: 22px; cursor: pointer; color: var(--c-ink);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .drawer-close:hover { background: rgba(0,0,0,0.1); }
+  .drawer-inner { padding: 40px 36px 60px; max-width: 760px; margin: 0 auto; }
+  .drawer-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--c-ink-faint);
+    margin-bottom: 10px;
+  }
+  .drawer-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 30px; line-height: 1.15;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+  .drawer-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-bottom: 14px;
+  }
+  .drawer-meta {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .meta-time {
+    font-size: 13px; color: var(--c-ink-soft);
+    font-family: var(--font-mono);
+  }
+  .drawer-summary {
+    font-size: 16px; line-height: 1.55;
+    color: var(--c-ink);
+    margin: 0 0 22px;
+  }
+  .drawer-quickmove {
+    background: var(--c-warm-tint);
+    border-left: 3px solid var(--c-accent);
+    padding: 14px 18px;
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    margin-bottom: 20px;
+  }
+  .quickmove-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--c-accent);
+    margin-bottom: 4px;
+  }
+  .drawer-quickmove p {
+    margin: 0; font-size: 15px; line-height: 1.5;
+    font-style: italic;
+  }
+  .misc-inline {
+    background: var(--c-misc-bg);
+    border-radius: var(--r-md);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
+  .misc-tag {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--c-misc);
+    margin-bottom: 4px;
+  }
+  .misc-label {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 17px;
+    margin-bottom: 6px;
+    color: var(--c-ink);
+  }
+  .misc-note { font-size: 13.5px; line-height: 1.5; color: var(--c-ink-soft); }
+
+  .disclosure { border-top: 1px solid var(--c-line); }
+  .disclosure:last-of-type { border-bottom: 1px solid var(--c-line); margin-bottom: 22px; }
+  .disclosure-head {
+    width: 100%; padding: 14px 0;
+    background: none; border: none;
+    display: flex; align-items: center; gap: 10px;
+    font: inherit; cursor: pointer; text-align: left;
+    color: var(--c-ink);
+    font-weight: 600; font-size: 14px;
+  }
+  .disclosure-head:hover { color: var(--c-accent); }
+  .disclosure-caret {
+    font-size: 12px; color: var(--c-ink-faint);
+    width: 14px; text-align: center;
+    transition: transform 0.15s;
+  }
+  .disclosure.open .disclosure-caret { color: var(--c-accent); transform: rotate(90deg); }
+  .disclosure-body {
+    padding: 0 0 16px 24px;
+    font-size: 14.5px; line-height: 1.6;
+    color: var(--c-ink-soft);
+    display: none;
+  }
+  .disclosure.open .disclosure-body { display: block; }
+  .disclosure-body p { margin: 0 0 10px; }
+  .disclosure-body p:last-child { margin-bottom: 0; }
+  .says-list {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .says-list li {
+    border-left: 2px solid var(--c-line-strong);
+    padding-left: 14px;
+  }
+  .says-quote { color: var(--c-ink); font-size: 14px; margin-bottom: 4px; }
+  .says-help { color: var(--c-ink-soft); font-size: 13.5px; line-height: 1.5; }
+  .classroom-card {
+    background: linear-gradient(135deg, #fff8e8 0%, #fdf0d4 100%);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+  }
+  .classroom-stamp {
+    display: flex; align-items: baseline; gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(0,0,0,0.12);
+  }
+  .classroom-from {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--c-ink-soft); font-weight: 500;
+  }
+  .classroom-place {
+    font-family: var(--font-display);
+    font-size: 17px; font-weight: 500;
+    color: var(--c-ink);
+  }
+  .classroom-story { margin: 0; font-size: 14px; line-height: 1.55; color: var(--c-ink); }
+  .scaffold-block {
+    background: #fbf6ec;
+    border-radius: var(--r-md);
+    padding: 14px 18px;
+    margin-bottom: 12px;
+  }
+  .scaffold-frame {
+    font-style: italic; color: var(--c-ink);
+    font-size: 14px; line-height: 1.55;
+    margin-bottom: 6px;
+  }
+  .scaffold-wordbank {
+    font-family: var(--font-mono); font-size: 11.5px;
+    color: var(--c-ink-soft);
+  }
+  .diff-row {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 10px;
+    padding: 8px 0;
+    border-top: 1px dashed var(--c-line);
+    font-size: 13.5px; line-height: 1.55;
+  }
+  .diff-row:first-child { border-top: none; }
+  .diff-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--c-ink-faint);
+    padding-top: 2px;
+  }
+
+  /* Concept Check drawer-specific styling */
+  .drawer-cc-band { background: var(--c-cc) !important; }
+  .cc-item {
+    background: #fff;
+    border: 1px solid var(--c-cc-soft);
+    border-left: 3px solid var(--c-cc);
+    border-radius: var(--r-sm);
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+  .cc-q {
+    font-family: var(--font-display);
+    font-weight: 600; font-size: 17px;
+    color: var(--c-cc); margin-bottom: 6px;
+  }
+  .cc-tests { font-size: 13.5px; color: var(--c-ink); margin-bottom: 8px; }
+  .cc-good, .cc-partial { font-size: 13.5px; line-height: 1.55; color: var(--c-ink-soft); margin: 4px 0; }
+  .cc-good strong, .cc-partial strong { color: var(--c-ink); }
+
+  /* Teacher notes panel (chapter-level, V4-style) */
+  .notes-panel {
+    position: fixed; top: 0; right: 0; height: 100%;
+    width: min(440px, 100%);
+    background: var(--c-paper);
+    border-left: 1px solid var(--c-line);
+    box-shadow: -8px 0 24px rgba(0,0,0,0.12);
+    z-index: 110; transform: translateX(110%);
+    transition: transform 0.2s ease;
+    display: flex; flex-direction: column;
+  }
+  .notes-panel.open { transform: translateX(0); }
+  .notes-head {
+    padding: 18px 20px; border-bottom: 1px solid var(--c-line);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .notes-head h3 { font-family: var(--font-display); margin: 0; font-weight: 500; }
+  .notes-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+  .notes-mull {
+    background: var(--c-warm-tint);
+    padding: 12px 14px; border-radius: var(--r-sm);
+    font-size: 13px; line-height: 1.5;
+    margin-bottom: 16px;
+  }
+  .notes-mull-label {
+    font-family: var(--font-mono); font-size: 10.5px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--c-accent); font-weight: 700; margin-bottom: 4px;
+  }
+  textarea.notes-text {
+    width: 100%; min-height: 240px;
+    font: inherit; font-size: 13.5px;
+    padding: 10px 12px;
+    border: 1px solid var(--c-line); border-radius: var(--r-sm);
+    background: #fdfaf3; resize: vertical;
+  }
+  .notes-files { margin-top: 14px; }
+  .notes-files ul { list-style: none; padding: 0; margin: 8px 0 0; font-size: 13px; }
+  .notes-files li { padding: 4px 0; color: var(--c-ink-soft); }
+  .notes-saved {
+    font-size: 11px; color: #6a8a3e;
+    opacity: 0; transition: opacity 0.3s;
+    margin-top: 6px;
+  }
+  .notes-saved.visible { opacity: 1; }
+
+  @media (max-width: 760px) {
+    .map-root { padding: 24px 16px 60px; }
+    .map-place {
+      grid-template-columns: 50px 1fr;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    .map-place-right .map-card,
+    .map-place-left  .map-card { grid-column: 2; }
+    .map-marker {
+      grid-column: 1;
+      width: 50px; height: 50px;
+      box-shadow: 0 4px 16px rgba(201,100,66,0.35), 0 0 0 4px var(--c-bg);
+    }
+    .map-marker-num { font-size: 18px; }
+    .map-path-svg { display: none; }
+    .map-card { padding: 20px 22px; }
+    .drawer { width: 100%; }
+    .drawer-inner { padding: 36px 22px 60px; }
+    .drawer-title { font-size: 24px; }
+    .map-outcomes { padding: 22px 24px; }
+    .top-bar-inner { padding: 8px 16px; gap: 8px; }
+    .top-title { font-size: 14px; flex-basis: 100%; }
+    .top-btn { font-size: 11.5px; padding: 5px 10px; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<aside class="notes-panel" id="notesPanel"></aside>
+
+<script src="./math_data_v5.js"></script>
+<script>
+const ch = window.CHAPTER;
+
+function el(tag, attrs, ...children) {
+  attrs = attrs || {};
+  const node = document.createElement(tag);
+  for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k === 'class') node.className = v;
+    else if (k === 'html') node.innerHTML = v;
+    else if (k.indexOf('on') === 0 && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+    else node.setAttribute(k, v);
+  }
+  for (const c of children.flat()) {
+    if (c == null || c === false) continue;
+    node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  }
+  return node;
+}
+
+function phaseChip(phase, opts) {
+  opts = opts || {};
+  const p = ch.phases[phase];
+  if (!p) return null;
+  if (opts.clickable) {
+    const btn = el('button', { class: 'phase-chip clickable', style: 'background:' + p.color + '33;', type: 'button' },
+      el('span', { class: 'phase-chip-dot', style: 'background:' + p.color + ';' }),
+      p.label
+    );
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const table = document.getElementById('phase-table');
+      if (table) table.classList.toggle('open');
+    });
+    return btn;
+  }
+  return el('span', { class: 'phase-chip tag-static', style: 'background:' + p.color + '33;' },
+    el('span', { class: 'phase-chip-dot', style: 'background:' + p.color + ';' }),
+    p.label
+  );
+}
+
+function isEmpty(v) {
+  if (v == null) return true;
+  if (typeof v === 'string') return v.trim() === '';
+  if (Array.isArray(v)) return v.length === 0;
+  if (typeof v === 'object') return Object.values(v).every(isEmpty);
+  return false;
+}
+
+// formatMd: lightweight markdown -> HTML. Handles **bold**, *italic*, \n\n -> paragraphs.
+function formatMd(s) {
+  if (!s) return '';
+  const esc = s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const styled = esc
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+?)\*/g, '<em>$1</em>');
+  const paras = styled.split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+  return paras.length > 1
+    ? paras.map(p => '<p style="margin:0 0 8px">' + p + '</p>').join('')
+    : styled;
+}
+
+function mdNode(s, tag) {
+  tag = tag || 'span';
+  const n = document.createElement(tag);
+  n.innerHTML = formatMd(s);
+  return n;
+}
+
+function mdParas(parent, text) {
+  const chunks = (text || '').split(/\n\n+/).map(p => p.trim()).filter(Boolean);
+  chunks.forEach(chunk => {
+    const p = document.createElement('p');
+    p.innerHTML = formatMd(chunk);
+    parent.appendChild(p);
+  });
+}
+
+function disclosure(label, bodyContent, opts) {
+  opts = opts || {};
+  const wrap = el('div', { class: 'disclosure' + (opts.open ? ' open' : '') });
+  const body = el('div', { class: 'disclosure-body' });
+  if (Array.isArray(bodyContent)) bodyContent.forEach(n => body.appendChild(n));
+  else body.appendChild(bodyContent);
+  const head = el('button', {
+    class: 'disclosure-head',
+    onclick: () => wrap.classList.toggle('open')
+  },
+    el('span', { class: 'disclosure-caret' }, '▸'),
+    el('span', { class: 'disclosure-label' }, label)
+  );
+  wrap.appendChild(head);
+  wrap.appendChild(body);
+  return wrap;
+}
+
+function renderHeader() {
+  const m = ch.meta;
+  return el('header', { class: 'map-header' },
+    el('div', { class: 'map-eyebrow' }, m.series + ' · ' + m.grade),
+    el('h1', { class: 'map-title' }, m.title),
+    el('div', { class: 'map-sub' }, m.chapter + ' · ' + m.pages + ' · ' + m.periods),
+    (() => { const n = mdNode(ch.bigIdea, 'p'); n.className = 'map-bigidea'; return n; })()
+  );
+}
+
+function renderLegend() {
+  const wrap = el('div', { class: 'map-legend-wrap' });
+  const pillRow = el('div', { class: 'map-legend' });
+  pillRow.appendChild(el('span', { class: 'map-legend-label' }, '6E phases · click to expand →'));
+  for (const k of Object.keys(ch.phases)) {
+    const chip = phaseChip(k, { clickable: true });
+    if (chip) pillRow.appendChild(chip);
+  }
+  wrap.appendChild(pillRow);
+  const table = el('div', { class: 'phase-table', id: 'phase-table' });
+  for (const k of Object.keys(ch.phases)) {
+    const p = ch.phases[k];
+    table.appendChild(el('div', { class: 'phase-row' },
+      el('div', {}, el('strong', { style: 'color:' + p.color + ';' }, p.label)),
+      el('div', { class: 'phase-row-blurb' }, p.blurb)
+    ));
+  }
+  wrap.appendChild(table);
+  return wrap;
+}
+
+function renderChapterPrereq() {
+  if (!ch.prerequisites) return null;
+  return el('div', { class: 'prereq-chapter' },
+    el('div', { class: 'prereq-callout' },
+      el('div', { class: 'prereq-callout-label' }, 'Prerequisites for this chapter'),
+      el('div', { class: 'prereq-callout-body' }, ch.prerequisites)
+    )
+  );
+}
+
+function sectionPrereqCallout(section) {
+  if (!section.prerequisites) return null;
+  return el('div', { class: 'prereq-callout' },
+    el('div', { class: 'prereq-callout-label' }, 'Prerequisites for this section'),
+    el('div', { class: 'prereq-callout-body' }, section.prerequisites)
+  );
+}
+
+function findActivitiesBuilding(category, idx) {
+  const key = category.toLowerCase();
+  const out = [];
+  ch.sections.forEach(s => s.activities.forEach(a => {
+    if (a.builds && (a.builds[key] || []).indexOf(idx) !== -1) {
+      out.push({ section: s, activity: a });
+    }
+  }));
+  return out;
+}
+
+function showOutcomesPopover(targetLi, category, idx) {
+  document.querySelectorAll('.outcomes-popover').forEach(p => p.remove());
+  const refs = findActivitiesBuilding(category, idx);
+  const pop = el('div', { class: 'outcomes-popover' });
+  const closeBtn = el('button', { class: 'outcomes-popover-close', type: 'button', 'aria-label': 'Close' }, '×');
+  closeBtn.addEventListener('click', (e) => { e.stopPropagation(); pop.remove(); });
+  pop.appendChild(closeBtn);
+  pop.appendChild(el('div', { class: 'outcomes-popover-label' },
+    refs.length ? 'Built in ' + refs.length + ' ' + (refs.length === 1 ? 'activity' : 'activities') : 'Not yet mapped to a specific activity'
+  ));
+  refs.forEach(({ section, activity }) => {
+    const link = el('button', {
+      class: 'outcomes-popover-link',
+      type: 'button',
+      onclick: (e) => { e.stopPropagation(); pop.remove(); openActivityById(activity.id); }
+    }, 'S' + section.number + ' · ' + activity.title);
+    pop.appendChild(link);
+  });
+  document.body.appendChild(pop);
+  const r = targetLi.getBoundingClientRect();
+  pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  pop.style.left = (window.scrollX + r.left) + 'px';
+  setTimeout(() => {
+    const handler = (e) => {
+      if (!pop.contains(e.target) && e.target !== targetLi) {
+        pop.remove();
+        document.removeEventListener('click', handler);
+      }
+    };
+    document.addEventListener('click', handler);
+  }, 0);
+}
+
+function renderOutcomes() {
+  const grid = el('div', { class: 'map-outcomes-grid' });
+  for (const name of Object.keys(ch.outcomes)) {
+    const list = el('ul');
+    ch.outcomes[name].forEach((it, idx) => {
+      const li = el('li', { class: 'map-outcomes-li-clickable', title: 'Click to see which activities build this' }, it);
+      li.addEventListener('click', () => showOutcomesPopover(li, name, idx));
+      list.appendChild(li);
+    });
+    grid.appendChild(el('div', {},
+      el('h4', {}, name),
+      list
+    ));
+  }
+  return el('section', { class: 'map-outcomes' },
+    el('h3', {}, 'What this chapter builds'),
+    el('p', { style: 'font-size:13px; color:var(--c-ink-faint); margin:0 0 16px;' }, 'Click any line to see which activities build it.'),
+    grid
+  );
+}
+
+function activityCard(a, section) {
+  const markersRow = (a.markers && a.markers.length)
+    ? (() => {
+        const r = el('div', { class: 'markers-row' });
+        a.markers.forEach(m => r.appendChild(el('span', { class: 'marker-chip kind-' + m.kind }, m.label)));
+        return r;
+      })()
+    : null;
+  const tagsRow = (a.phases && a.phases.length)
+    ? (() => {
+        const r = el('div', { class: 'map-activity-tags' });
+        a.phases.forEach(p => {
+          const chip = phaseChip(p);
+          if (chip) r.appendChild(chip);
+        });
+        return r;
+      })()
+    : null;
+  return el('button', {
+    class: 'map-activity',
+    onclick: () => openDrawer(a, section)
+  },
+    el('div', { class: 'map-activity-head' },
+      el('span', { class: 'map-activity-time' }, a.time)
+    ),
+    el('div', { class: 'map-activity-title' }, a.title),
+    el('div', { class: 'map-activity-page' }, a.page),
+    tagsRow,
+    markersRow,
+    a.misconception ? el('div', { class: 'map-activity-misc' }, '⚠ Misconception watch') : null
+  );
+}
+
+function conceptCheckCard(section) {
+  if (!section.conceptCheck || !section.conceptCheck.length) return null;
+  const n = section.conceptCheck.length;
+  return el('button', {
+    class: 'map-cc-card',
+    type: 'button',
+    onclick: () => openCCDrawer(section),
+  },
+    el('div', { class: 'map-cc-card-title' },
+      el('span', { class: 'map-cc-card-icon' }, '✓'),
+      el('span', {}, 'Concept Check · Section ' + section.number)
+    ),
+    el('div', { class: 'map-cc-card-sub' }, n + ' ' + (n === 1 ? 'question' : 'questions') + ' · click to open')
+  );
+}
+
+function renderPlace(section, idx) {
+  const side = idx % 2 === 0 ? 'right' : 'left';
+  const place = el('div', { class: 'map-place map-place-' + side, 'data-section-idx': String(idx) });
+
+  const marker = el('div', { class: 'map-marker' },
+    el('div', { class: 'map-marker-num' }, String(section.number))
+  );
+  place.appendChild(marker);
+
+  const activitiesWrap = el('div', { class: 'map-activities' });
+  const thinkingBody = el('div', {});
+  mdParas(thinkingBody, section.thinking);
+  const thinking = el('div', { class: 'map-thinking' },
+    el('div', { class: 'map-thinking-label' }, 'The thinking behind this section'),
+    thinkingBody
+  );
+  const grid = el('div', { class: 'map-activity-grid' });
+  section.activities.forEach(a => grid.appendChild(activityCard(a, section)));
+  const cc = conceptCheckCard(section);
+  if (cc) grid.appendChild(cc);
+  activitiesWrap.appendChild(thinking);
+  activitiesWrap.appendChild(grid);
+
+  let inClassMin = 0;
+  const outOfClass = [];
+  section.activities.forEach(a => {
+    const t = (a.time || '').toLowerCase();
+    const m = t.match(/^(\d+)\s*min/);
+    if (m) inClassMin += parseInt(m[1], 10);
+    else outOfClass.push(a.time);
+  });
+  let timeNote = '';
+  if (inClassMin) timeNote = '~' + inClassMin + ' min in class';
+  if (outOfClass.length) timeNote += (timeNote ? ' + ' : '') + outOfClass.join(', ');
+
+  const card = el('div', { class: 'map-card' },
+    el('div', { class: 'map-card-meta' },
+      el('span', {}, section.pages),
+      el('span', { class: 'map-dot' }, '·'),
+      el('span', {}, section.periods),
+      timeNote ? el('span', { class: 'map-card-time-honest' }, timeNote) : null
+    ),
+    el('h2', { class: 'map-card-title' }, section.title),
+    el('p', { class: 'map-concept' }, section.concept),
+    sectionPrereqCallout(section),
+    activitiesWrap
+  );
+  place.appendChild(card);
+  return place;
+}
+
+function buildPath(n) {
+  let d = 'M 400 50';
+  for (let i = 0; i < n; i++) {
+    const y1 = 50 + i * 350 + 175;
+    const y2 = 50 + (i + 1) * 350;
+    const cx = i % 2 === 0 ? 200 : 600;
+    d += ' Q ' + cx + ' ' + y1 + ', 400 ' + y2;
+  }
+  d += ' L 400 ' + (50 + n * 350 + 50);
+  return d;
+}
+
+function renderPath() {
+  const wrap = el('div', { class: 'map-path', id: 'pathWrap' });
+  const sectionCount = ch.sections.length;
+  const totalH = sectionCount * 350 + 100;
+  const svg = '<svg class="map-path-svg" viewBox="0 0 800 ' + totalH + '" preserveAspectRatio="none"><path d="' + buildPath(sectionCount) + '" fill="none" stroke="#d6cdb9" stroke-width="3" stroke-dasharray="6 8" /></svg>';
+  wrap.insertAdjacentHTML('beforeend', svg);
+  ch.sections.forEach((s, i) => wrap.appendChild(renderPlace(s, i)));
+  wrap.appendChild(el('div', { class: 'map-end' },
+    el('div', { class: 'map-end-marker' }, '★'),
+    el('div', { class: 'map-end-text' }, "End of chapter · Let's Revise (pp. 29-31)")
+  ));
+  return wrap;
+}
+
+function renderExtensions() {
+  if (!ch.extensions || !ch.extensions.length) return null;
+  const list = el('div', { class: 'ext-list' });
+  ch.extensions.forEach(x => {
+    list.appendChild(el('div', { class: 'ext-card' },
+      el('div', { class: 'ext-card-title' }, x.title),
+      el('div', { class: 'ext-card-body' }, x.body),
+      x.links ? el('div', { class: 'ext-card-links' }, x.links) : null
+    ));
+  });
+  return el('section', { class: 'chapter-block' },
+    el('h3', {}, 'Extensions'),
+    el('p', { class: 'chapter-block-intro' }, 'Take-home tasks that stretch each section into the world outside the classroom. Children bring observations back to class to compare and discuss.'),
+    list
+  );
+}
+
+function renderMisconceptions() {
+  if (!ch.misconceptions || !ch.misconceptions.length) return null;
+  const list = el('div', { class: 'misc-index-list' });
+  ch.misconceptions.forEach(m => {
+    const section = ch.sections.find(s => s.id === m.section);
+    const card = el('button', {
+      class: 'misc-index-card',
+      type: 'button',
+      onclick: () => {
+        if (!section) return;
+        const targetActivity = section.activities.find(a => a.misconception && a.misconception.label === m.text)
+          || section.activities[0];
+        if (targetActivity) openActivityById(targetActivity.id);
+      },
+    },
+      el('div', { class: 'misc-index-tag' }, '⚠ Misconception'),
+      el('div', { class: 'misc-index-label' }, m.text),
+      el('div', { class: 'misc-index-where' }, (m.surface || '') + (m.surface ? ' ' : '') + '(click to open the activity)')
+    );
+    list.appendChild(card);
+  });
+  return el('section', { class: 'chapter-block' },
+    el('h3', {}, 'Misconceptions to watch for'),
+    el('p', { class: 'chapter-block-intro' }, "Common Grade 5 misconceptions that surface in this chapter, and where each one is addressed. Click any card to jump to the activity that takes it on."),
+    list
+  );
+}
+
+function renderRevise() {
+  if (!ch.letsRevise || !ch.letsRevise.length) return null;
+  const grid = el('div', { class: 'lr-grid' });
+  ch.letsRevise.forEach(r => {
+    const detailNode = (r.good || r.partial) ? (() => {
+      const d = el('div', { class: 'lr-detail' });
+      if (r.good) { const p = el('p', {}); p.innerHTML = '<strong>Good: </strong>' + formatMd(r.good); d.appendChild(p); }
+      if (r.partial) { const p = el('p', {}); p.innerHTML = '<strong>Partial: </strong>' + formatMd(r.partial); d.appendChild(p); }
+      return d;
+    })() : null;
+    const testsEl = el('div', { class: 'lr-tests' });
+    testsEl.innerHTML = formatMd(r.tests);
+    const card = el('div', { class: 'lr-card' },
+      el('div', { class: 'lr-q' }, r.q),
+      testsEl,
+      detailNode
+    );
+    grid.appendChild(card);
+  });
+  return el('section', { class: 'chapter-block' },
+    el('h3', {}, "Let's Revise - questions worth slowing down on"),
+    el('p', { class: 'chapter-block-intro' }, "These are the questions where a partial answer tells you more than a right one. The ones below repay slow attention; the rest of pp.29-31 are fine for self-check."),
+    grid
+  );
+}
+
+// ---------- Drawer ----------
+function openDrawer(activity, section) {
+  closeDrawer();
+  history.pushState({ drawer: activity.id }, '', '#' + activity.id);
+  document.body.appendChild(buildDrawer(activity, section));
+  document.body.style.overflow = 'hidden';
+}
+function openCCDrawer(section) {
+  closeDrawer();
+  const id = 'cc-' + section.id;
+  history.pushState({ drawer: id }, '', '#' + id);
+  document.body.appendChild(buildCCDrawer(section));
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  const ex = document.querySelector('.drawer-overlay');
+  if (ex) ex.remove();
+  document.body.style.overflow = '';
+}
+window.addEventListener('popstate', () => closeDrawer());
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.querySelector('.drawer-overlay')) history.back();
+});
+
+function buildDrawer(a, section) {
+  const primaryPhase = (a.phases && a.phases[0]) || 'Engage';
+  const phaseColor = (ch.phases[primaryPhase] && ch.phases[primaryPhase].color) || 'var(--c-accent)';
+  const overlay = el('div', { class: 'drawer-overlay' });
+  overlay.addEventListener('click', (e) => {
+    if (e.target.classList.contains('drawer-overlay')) history.back();
+  });
+  const drawer = el('aside', { class: 'drawer' });
+  drawer.appendChild(el('div', { class: 'drawer-band', style: 'background:' + phaseColor + ';' }));
+  const closeBtn = el('button', { class: 'drawer-close', 'aria-label': 'Close' }, '×');
+  closeBtn.addEventListener('click', () => history.back());
+  drawer.appendChild(closeBtn);
+
+  const inner = el('div', { class: 'drawer-inner' });
+  inner.appendChild(el('div', { class: 'drawer-eyebrow' },
+    'Section ' + section.number + ' · ' + section.title.toUpperCase() + ' · ' + (a.page || '').replace(/^p\.\s*/, 'P. ')
+  ));
+  inner.appendChild(el('h1', { class: 'drawer-title' }, a.title));
+
+  if (a.phases && a.phases.length) {
+    const tags = el('div', { class: 'drawer-tags' });
+    a.phases.forEach(p => { const c = phaseChip(p); if (c) tags.appendChild(c); });
+    inner.appendChild(tags);
+  }
+
+  if (a.time) {
+    inner.appendChild(el('div', { class: 'drawer-meta' },
+      el('span', { class: 'meta-time' }, '⏱ ' + a.time)
+    ));
+  }
+
+  if (a.summary) {
+    const sumP = el('p', { class: 'drawer-summary' });
+    sumP.innerHTML = formatMd(a.summary);
+    inner.appendChild(sumP);
+  }
+
+  if (a.markers && a.markers.length) {
+    const markersRow = el('div', { class: 'markers-row', style: 'margin-bottom:18px' });
+    a.markers.forEach(m => markersRow.appendChild(el('span', { class: 'marker-chip kind-' + m.kind }, m.label)));
+    inner.appendChild(markersRow);
+  }
+
+  if (a.keyNote) {
+    const knP = el('p', {});
+    knP.innerHTML = formatMd(a.keyNote);
+    inner.appendChild(el('div', { class: 'drawer-quickmove' },
+      el('div', { class: 'quickmove-label' }, 'Key teaching note'),
+      knP
+    ));
+  }
+
+  if (a.misconception) {
+    inner.appendChild(el('div', { class: 'misc-inline' },
+      el('div', { class: 'misc-tag' }, '⚠ Misconception watch'),
+      el('div', { class: 'misc-label' }, a.misconception.label),
+      el('div', { class: 'misc-note' }, a.misconception.note),
+      a.misconception.probe ? el('div', { class: 'misc-note', style: 'margin-top:6px' }, el('strong', {}, 'Probe: '), a.misconception.probe) : null
+    ));
+  }
+
+  // Accordions in fixed order; hide if empty.
+  // 1. What this activity builds
+  if (a.builds) {
+    const buildsList = el('div', { class: 'says-list', style: 'gap:8px' });
+    const labels = [
+      ['attitude',  'Attitude',  ch.outcomes.Attitude],
+      ['skills',    'Skill',     ch.outcomes.Skills],
+      ['knowledge', 'Knowledge', ch.outcomes.Knowledge],
+    ];
+    let count = 0;
+    labels.forEach(([key, tag, source]) => {
+      (a.builds[key] || []).forEach(idx => {
+        const text = source && source[idx];
+        if (!text) return;
+        count++;
+        buildsList.appendChild(el('li', { style: 'list-style:none' },
+          el('div', { class: 'says-quote' }, el('strong', {}, tag + ': ')),
+          el('div', { class: 'says-help' }, text)
+        ));
+      });
+    });
+    if (count) inner.appendChild(disclosure('What this activity builds (' + count + ')', buildsList));
+  }
+
+  // 2. What to do (DEFAULT OPEN)
+  if (!isEmpty(a.whatToDo)) {
+    const body = el('div', {});
+    mdParas(body, a.whatToDo);
+    inner.appendChild(disclosure('What to do', body, { open: true }));
+  }
+
+  // 3. What children might say
+  if (a.childSays && a.childSays.length) {
+    const list = el('ul', { class: 'says-list' });
+    a.childSays.forEach(c => {
+      const saidEl = el('div', { class: 'says-quote' });
+      saidEl.innerHTML = '"' + formatMd(c.said) + '"';
+      const helpsEl = el('div', { class: 'says-help' });
+      helpsEl.innerHTML = formatMd(c.helps);
+      list.appendChild(el('li', {}, saidEl, helpsEl));
+    });
+    inner.appendChild(disclosure('What children might say', list));
+  }
+
+  // 4. How to close the discussion
+  if (!isEmpty(a.howToClose)) {
+    const body = el('div', {});
+    mdParas(body, a.howToClose);
+    inner.appendChild(disclosure('How to close the discussion', body));
+  }
+
+  // 5. Writing scaffold + differentiation
+  if (a.writingScaffold && !isEmpty(a.writingScaffold)) {
+    const ws = a.writingScaffold;
+    const body = el('div', {});
+    if (ws.frame || ws.wordBank) {
+      const block = el('div', { class: 'scaffold-block' });
+      if (ws.frame) block.appendChild(el('div', { class: 'scaffold-frame' }, ws.frame));
+      if (ws.wordBank) block.appendChild(el('div', { class: 'scaffold-wordbank' }, 'Word bank: ' + ws.wordBank));
+      body.appendChild(block);
+    }
+    if (ws.goDeeper) {
+      body.appendChild(el('div', { class: 'diff-row' },
+        el('div', { class: 'diff-label' }, 'Go deeper'),
+        el('div', {}, ws.goDeeper)
+      ));
+    }
+    if (ws.needsStart) {
+      body.appendChild(el('div', { class: 'diff-row' },
+        el('div', { class: 'diff-label' }, 'Needs start'),
+        el('div', {}, ws.needsStart)
+      ));
+    }
+    if (body.childNodes.length) inner.appendChild(disclosure('Writing scaffold + differentiation', body));
+  }
+
+  // 6. Classroom anecdotes
+  if (a.classroom && (a.classroom.place || a.classroom.story)) {
+    const storyEl = el('p', { class: 'classroom-story' });
+    const place = (a.classroom.place || '').trim();
+    const story = (a.classroom.story || '').trim();
+    let storyHtml = '';
+    if (place) storyHtml += '<em>' + formatMd(place) + '.</em> ';
+    if (story) storyHtml += formatMd(story);
+    storyEl.innerHTML = storyHtml;
+    const card = el('div', { class: 'classroom-card' }, storyEl);
+    inner.appendChild(disclosure('Classroom anecdotes', card));
+  }
+
+  drawer.appendChild(inner);
+  overlay.appendChild(drawer);
+  return overlay;
+}
+
+function buildCCDrawer(section) {
+  const overlay = el('div', { class: 'drawer-overlay' });
+  overlay.addEventListener('click', (e) => {
+    if (e.target.classList.contains('drawer-overlay')) history.back();
+  });
+  const drawer = el('aside', { class: 'drawer' });
+  drawer.appendChild(el('div', { class: 'drawer-band drawer-cc-band' }));
+  const closeBtn = el('button', { class: 'drawer-close', 'aria-label': 'Close' }, '×');
+  closeBtn.addEventListener('click', () => history.back());
+  drawer.appendChild(closeBtn);
+
+  const inner = el('div', { class: 'drawer-inner' });
+  inner.appendChild(el('div', { class: 'drawer-eyebrow' },
+    'Concept Check · Section ' + section.number + ' · ' + section.title.toUpperCase()
+  ));
+  inner.appendChild(el('h1', { class: 'drawer-title' }, 'Concept Check'));
+  inner.appendChild(el('p', { class: 'drawer-summary' },
+    'Questions designed to evaluate whether the section concept has landed. A partial answer tells you where to revisit; a good answer confirms the move has stuck.'
+  ));
+
+  section.conceptCheck.forEach(cc => {
+    const item = el('div', { class: 'cc-item' });
+    if (cc.q) { const d = el('div', { class: 'cc-q' }); d.innerHTML = formatMd(cc.q); item.appendChild(d); }
+    if (cc.tests) { const d = el('div', { class: 'cc-tests' }); d.innerHTML = '<strong>Tests: </strong>' + formatMd(cc.tests); item.appendChild(d); }
+    if (cc.good) { const d = el('div', { class: 'cc-good' }); d.innerHTML = '<strong>Good: </strong>' + formatMd(cc.good); item.appendChild(d); }
+    if (cc.partial) { const d = el('div', { class: 'cc-partial' }); d.innerHTML = '<strong>Partial: </strong>' + formatMd(cc.partial); item.appendChild(d); }
+    inner.appendChild(item);
+  });
+
+  drawer.appendChild(inner);
+  overlay.appendChild(drawer);
+  return overlay;
+}
+
+function openActivityById(aid) {
+  for (const s of ch.sections) {
+    const a = s.activities.find(x => x.id === aid);
+    if (a) { openDrawer(a, s); return; }
+  }
+  if (aid && aid.indexOf('cc-') === 0) {
+    const sid = aid.slice(3);
+    const sec = ch.sections.find(s => s.id === sid);
+    if (sec) openCCDrawer(sec);
+  }
+}
+
+// ---------- Section toggle (default: one at a time) ----------
+let progressiveOn = true;
+let visibleCount = 1;
+
+function applyProgressive() {
+  const places = document.querySelectorAll('.map-place');
+  if (!progressiveOn) {
+    places.forEach(p => p.style.display = '');
+    document.querySelectorAll('.pause-card').forEach(p => p.remove());
+    return;
+  }
+  document.querySelectorAll('.pause-card').forEach(p => p.remove());
+  places.forEach((p, i) => p.style.display = i < visibleCount ? '' : 'none');
+  if (visibleCount < places.length) {
+    const pathWrap = document.getElementById('pathWrap');
+    const pause = el('div', { class: 'pause-card', style: 'position:relative; z-index:2; max-width:520px; margin:20px auto 40px; padding:18px 22px; background:var(--c-paper); border:1px solid var(--c-line); border-radius:var(--r-md); text-align:center; box-shadow:0 4px 20px rgba(0,0,0,0.06);' });
+    pause.appendChild(el('div', { style: 'font-family:var(--font-display); font-size:18px; font-weight:500; margin-bottom:6px;' }, 'Pause'));
+    pause.appendChild(el('p', { style: 'font-size:13.5px; color:var(--c-ink-soft); margin:0 0 12px; line-height:1.55;' },
+      'Before you move on: what do you think went well in this section? What would you adjust for the next one?'));
+    const btn = el('button', { type: 'button', class: 'top-btn', style: 'background:var(--c-accent); color:white; border-color:var(--c-accent);' }, 'Continue to next section →');
+    btn.addEventListener('click', () => {
+      visibleCount++;
+      applyProgressive();
+    });
+    pause.appendChild(btn);
+    const refNode = places[visibleCount - 1];
+    if (refNode && refNode.nextSibling) pathWrap.insertBefore(pause, refNode.nextSibling);
+    else pathWrap.appendChild(pause);
+  }
+}
+
+// ---------- Teacher notes ----------
+function buildNotesPanel() {
+  const panel = document.getElementById('notesPanel');
+  panel.innerHTML = '';
+  const head = el('div', { class: 'notes-head' });
+  head.appendChild(el('h3', {}, 'Teacher notes'));
+  const xBtn = el('button', { class: 'top-btn', type: 'button' }, 'Close');
+  xBtn.addEventListener('click', () => panel.classList.remove('open'));
+  head.appendChild(xBtn);
+  panel.appendChild(head);
+
+  const body = el('div', { class: 'notes-body' });
+
+  const prompts = ch.mullPrompts || [];
+  if (prompts.length) {
+    const mull = el('div', { class: 'notes-mull' });
+    mull.appendChild(el('div', { class: 'notes-mull-label' }, 'Mull on this'));
+    mull.appendChild(el('div', { id: 'mullText' }, prompts[0]));
+    body.appendChild(mull);
+  }
+
+  const noteKey = 'tr_notes_v5_' + (ch.meta.chapter || 'ch');
+  const ta = el('textarea', { class: 'notes-text', placeholder: 'Your notes for this chapter...', id: 'notesText' });
+  try {
+    const stored = localStorage.getItem(noteKey);
+    if (stored) ta.value = stored;
+  } catch (e) {}
+  const saved = el('div', { class: 'notes-saved' }, 'saved');
+  let saveTimer;
+  ta.addEventListener('input', () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try { localStorage.setItem(noteKey, ta.value); } catch (e) {}
+      saved.classList.add('visible');
+      setTimeout(() => saved.classList.remove('visible'), 1200);
+    }, 400);
+  });
+  body.appendChild(ta);
+  body.appendChild(saved);
+
+  const filesWrap = el('div', { class: 'notes-files' });
+  filesWrap.appendChild(el('div', { style: 'font-size:13px;font-weight:600;margin-top:4px;' }, 'Attach files for this chapter'));
+  const fileInput = el('input', { type: 'file', multiple: 'multiple' });
+  const fileList = el('ul', {});
+  fileInput.addEventListener('change', () => {
+    fileList.innerHTML = '';
+    Array.from(fileInput.files || []).forEach(f => fileList.appendChild(el('li', {}, f.name + ' (' + Math.round(f.size / 1024) + ' KB)')));
+  });
+  filesWrap.appendChild(fileInput);
+  filesWrap.appendChild(fileList);
+  body.appendChild(filesWrap);
+
+  panel.appendChild(body);
+}
+
+function toggleNotes() {
+  const panel = document.getElementById('notesPanel');
+  panel.classList.toggle('open');
+  if (panel.classList.contains('open')) {
+    const prompts = ch.mullPrompts || [];
+    if (prompts.length) {
+      const p = prompts[Math.floor(Math.random() * prompts.length)];
+      const el2 = document.getElementById('mullText');
+      if (el2) el2.textContent = p;
+    }
+  }
+}
+
+// ---------- Mount ----------
+function mount() {
+  const root = el('div', {});
+
+  // Top bar
+  const topBar = el('div', { class: 'top-bar' });
+  const topInner = el('div', { class: 'top-bar-inner' });
+  topInner.appendChild(el('div', { class: 'top-title' },
+    ch.meta.title,
+    el('small', {}, ch.meta.series + ' · ' + ch.meta.chapter + ' · ' + ch.meta.grade)
+  ));
+  const progBtn = el('button', { class: 'top-btn is-on', type: 'button', id: 'progBtn' }, 'Show all sections');
+  progBtn.addEventListener('click', () => {
+    progressiveOn = !progressiveOn;
+    visibleCount = 1;
+    progBtn.classList.toggle('is-on', progressiveOn);
+    progBtn.textContent = progressiveOn ? 'Show all sections' : 'Show one at a time';
+    applyProgressive();
+  });
+  topInner.appendChild(progBtn);
+
+  const notesBtn = el('button', { class: 'top-btn', type: 'button' }, 'Teacher notes');
+  notesBtn.addEventListener('click', toggleNotes);
+  topInner.appendChild(notesBtn);
+  topBar.appendChild(topInner);
+  root.appendChild(topBar);
+
+  // Main
+  const main = el('div', { class: 'map-root' });
+  main.appendChild(renderHeader());
+  main.appendChild(renderLegend());
+  const cprereq = renderChapterPrereq(); if (cprereq) main.appendChild(cprereq);
+  main.appendChild(renderOutcomes());
+  main.appendChild(renderPath());
+  const ext = renderExtensions(); if (ext) main.appendChild(ext);
+  const misc = renderMisconceptions(); if (misc) main.appendChild(misc);
+  const rv = renderRevise(); if (rv) main.appendChild(rv);
+  root.appendChild(main);
+
+  document.getElementById('app').appendChild(root);
+  buildNotesPanel();
+  applyProgressive();
+
+  const hash = location.hash.slice(1);
+  if (hash) openActivityById(hash);
+}
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+else mount();
+</script>
+</body>
+</html>

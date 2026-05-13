@@ -1,0 +1,110 @@
+<!doctype html><meta charset="utf-8"><title>Teacher Resource HTML preview</title>
+<style>
+:root{
+  --bg:#fafaf7;
+  --card:#ffffff;
+  --ink:#1d1d1b;
+  --muted:#6a6a66;
+  --accent:#2d6a4f;
+  --accent-soft:#d8efe4;
+  --warn:#a25b1c;
+  --warn-soft:#fbe6cf;
+  --line:#e6e3da;
+  --pill:#eef0e9;
+  --hl:#fff3a8;
+}
+.subject-math{ --accent:#1f4f8b; --accent-soft:#dde7f5; }
+.subject-science{ --accent:#2d6a4f; --accent-soft:#d8efe4; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 80px}
+header.topbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:2px}
+h1.title{font-size:20px;margin:0;font-weight:600}
+.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.search{margin:10px 0 0;display:flex;gap:8px}
+.search input{flex:1;padding:10px 12px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.search button{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tab{padding:6px 12px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:13px;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.section-picker{margin-top:10px}
+.section-picker select{width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:#fff}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--accent)}
+.card h3{margin:14px 0 6px;font-size:14px;font-weight:600}
+.card p{margin:0 0 8px}
+.card ul{margin:6px 0 8px 18px;padding:0}
+.card li{margin:2px 0}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--pill);font-size:12px;color:var(--muted);margin-right:6px}
+.pill.tag{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;overflow:hidden}
+details[open]{border-color:var(--accent)}
+summary{cursor:pointer;padding:12px 14px;list-style:none;display:flex;gap:10px;align-items:flex-start;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary .chev{color:var(--muted);font-size:13px;margin-left:auto}
+details[open] summary .chev::after{content:"\25B2"}
+summary .chev::after{content:"\25BC"}
+.summary-meta{font-size:12px;color:var(--muted);margin-top:2px;font-weight:400}
+.detail-body{padding:0 14px 14px;border-top:1px dashed var(--line)}
+
+.activity-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:720px){
+  .activity-grid{grid-template-columns:1fr 1fr}
+  .activity-grid .full{grid-column:1/-1}
+}
+.field{background:#fafaf7;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.field h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+.field p, .field ul{font-size:14px}
+.field.full{grid-column:1/-1}
+
+.section-thinking{background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.section-thinking strong{color:var(--accent)}
+
+.concept-check{border-left:3px solid var(--warn);background:var(--warn-soft);padding:10px 12px;border-radius:0 10px 10px 0;margin:8px 0;font-size:14px}
+.concept-check::before{content:"\2713 Concept check ";font-weight:600;color:var(--warn);font-size:12px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+table.simple{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+table.simple th, table.simple td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+table.simple th{background:var(--pill);font-weight:600;font-size:13px}
+
+.hl{background:var(--hl);padding:0 2px;border-radius:3px}
+.hidden{display:none !important}
+.no-match{color:var(--muted);font-style:italic;padding:20px;text-align:center}
+</style>
+<div class="wrap"><header class="topbar"><h1 class="title">Teacher Resource HTML preview</h1>
+<div class="meta">Three prototype versions. Each is one chapter, fully self-contained.</div></header>
+<div class="card"><h2 style="margin-top:0">v5 (latest · locked format)</h2><ul style="margin:0;padding-left:20px;font-size:16px;line-height:2">
+<li><a href="science_gr5_ch1_v5.html"><strong>Anubhooti Science Gr5 Ch1 v5</strong> · How Plants Multiply</a></li>
+<li><a href="math_gr5_anubhooti_ch1_v5.html"><strong>Anubhooti Math Gr5 Ch1 v5</strong> · Blu's Tales Part I</a></li>
+</ul>
+<p style="color:var(--muted);font-size:14px;margin-top:14px">V1 visual base with locked 6E order (Engage / Explore / Elicit / Explain / Elaborate / Evaluate; Emerge dropped). Chapter and section prerequisites as amber callouts. Per-section concept check drawer. Empty-field hide rule. Teacher Notes panel (V4-style, top-right, localStorage). Drawer: 2/3 viewport width, X-close only. Let's Revise auto-expanded. Math body prose synced with team doc 2026-05-13.</p>
+</div>
+<div class="card"><h2 style="margin-top:0">v4 (hybrid path + table)</h2><ul style="margin:0;padding-left:20px;font-size:16px;line-height:2">
+<li><a href="science_gr5_ch1_v4.html"><strong>Anubhooti Science Gr5 Ch1 v4</strong> · How Plants Multiply</a></li>
+<li><a href="math_gr5_anubhooti_ch1_v4.html"><strong>Anubhooti Math Gr5 Ch1 v4</strong> · Blu's Tales Part I</a></li>
+</ul>
+<p style="color:var(--muted);font-size:14px;margin-top:14px">Hybrid path + table. Each section opens to three subsections - Learner-led, Educator-led, Evaluate and real classrooms - each subsection contains a mini-table of its activities. Click a row to open a wider drawer with full guidance. No margin lane. Concept check rubric sits under Educator-led. Chapter-end concept checks preserved at bottom. v2-style outcome hover popovers restored. Hold-and-release dropped. 6E pills grouped visually as Learner-led / Educator-led.</p>
+</div>
+<div class="card"><h2 style="margin-top:0">v3 (curve + margin lane + suggestive voice)</h2><ul style="margin:0;padding-left:20px;font-size:16px;line-height:2">
+<li><a href="science_gr5_ch1_v3.html"><strong>Anubhooti Science Gr5 Ch1 v3</strong> · How Plants Multiply</a></li>
+<li><a href="math_gr5_anubhooti_ch1_v3.html"><strong>Anubhooti Math Gr5 Ch1 v3</strong> · Blu's Tales Part I</a></li>
+</ul>
+<p style="color:var(--muted);font-size:14px;margin-top:14px">v2 content (6E + per-section concept check + probes) presented on v1's curve visual. Right-margin lane with page thumbnails and classroom anecdotes (Coyote's-Guide style). Path + Table toggle (phase folded into col 1, directive+guidance widened). Tag-style 6E pills, grouped Learner-led / Educator-led. PPT link slot. Progressive reveal toggle (works in path + table). Teacher notes panel (frontend only). v2-style outcome hover popovers. Concept check rubric inside section cards. Mobile back/close fix. Voice swept suggestive + Grade 5 reading level. Page numbers audited against printed PDF.</p>
+</div>
+<div class="card"><h2 style="margin-top:0">v2 (rebuilt from team facilitation doc)</h2><ul style="margin:0;padding-left:20px;font-size:16px;line-height:2">
+<li><a href="science_gr5_ch1_v2.html"><strong>Anubhooti Science Gr5 Ch1 v2</strong> · How Plants Multiply</a></li>
+<li><a href="math_gr5_anubhooti_ch1_v2.html"><strong>Anubhooti Math Gr5 Ch1 v2</strong> · Blu's Tales Part I</a></li>
+</ul>
+<p style="color:var(--muted);font-size:14px;margin-top:14px">6E phases (Engage, Explore, Emerge, Explain, Elaborate; Evaluate runs through all). Path view + Table view toggle. Section preamble + preconditions + per-section concept check rubric + misconception probes + differentiation (Go deeper / Needs a start) + writing scaffold (frame + word bank).</p>
+</div>
+<div class="card"><h2 style="margin-top:0">v1 (earlier prototype)</h2><ul style="margin:0;padding-left:20px;font-size:16px;line-height:2">
+<li><a href="science_gr5_ch1.html">Anubhooti Science Gr5 Ch1 (v1)</a></li>
+<li><a href="math_gr5_anubhooti_ch1.html">Anubhooti Math Gr5 Ch1 (v1)</a></li>
+</ul>
+<p style="color:var(--muted);font-size:13px;margin-top:8px">Earlier prototype kept for reference. Older format: <a href="math_gr6_ch1.html" style="color:var(--muted)">Math Gr6 Ch1</a></p>
+</div></div>

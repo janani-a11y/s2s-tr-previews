@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter 1: Patterns in Mathematics  |  Grade 6 NCERT Mathematics (Ganita Prakash)</title>
+<style>
+:root{
+  --bg:#fafaf7;
+  --card:#ffffff;
+  --ink:#1d1d1b;
+  --muted:#6a6a66;
+  --accent:#2d6a4f;
+  --accent-soft:#d8efe4;
+  --warn:#a25b1c;
+  --warn-soft:#fbe6cf;
+  --line:#e6e3da;
+  --pill:#eef0e9;
+  --hl:#fff3a8;
+}
+.subject-math{ --accent:#1f4f8b; --accent-soft:#dde7f5; }
+.subject-science{ --accent:#2d6a4f; --accent-soft:#d8efe4; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px 80px}
+header.topbar{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:2px}
+h1.title{font-size:20px;margin:0;font-weight:600}
+.meta{font-size:13px;color:var(--muted);margin-top:2px}
+.search{margin:10px 0 0;display:flex;gap:8px}
+.search input{flex:1;padding:10px 12px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.search button{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;cursor:pointer}
+.tabs{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tab{padding:6px 12px;border:1px solid var(--line);background:#fff;border-radius:999px;font-size:13px;cursor:pointer;color:var(--ink)}
+.tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.section-picker{margin-top:10px}
+.section-picker select{width:100%;padding:10px 12px;font-size:15px;border:1px solid var(--line);border-radius:10px;background:#fff}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.card h2{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--accent)}
+.card h3{margin:14px 0 6px;font-size:14px;font-weight:600}
+.card p{margin:0 0 8px}
+.card ul{margin:6px 0 8px 18px;padding:0}
+.card li{margin:2px 0}
+
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--pill);font-size:12px;color:var(--muted);margin-right:6px}
+.pill.tag{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+
+details{border:1px solid var(--line);border-radius:12px;background:#fff;margin:8px 0;overflow:hidden}
+details[open]{border-color:var(--accent)}
+summary{cursor:pointer;padding:12px 14px;list-style:none;display:flex;gap:10px;align-items:flex-start;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary .chev{color:var(--muted);font-size:13px;margin-left:auto}
+details[open] summary .chev::after{content:"\25B2"}
+summary .chev::after{content:"\25BC"}
+.summary-meta{font-size:12px;color:var(--muted);margin-top:2px;font-weight:400}
+.detail-body{padding:0 14px 14px;border-top:1px dashed var(--line)}
+
+.activity-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+@media(min-width:720px){
+  .activity-grid{grid-template-columns:1fr 1fr}
+  .activity-grid .full{grid-column:1/-1}
+}
+.field{background:#fafaf7;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.field h4{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+.field p, .field ul{font-size:14px}
+.field.full{grid-column:1/-1}
+
+.section-thinking{background:var(--accent-soft);color:var(--ink);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:14px}
+.section-thinking strong{color:var(--accent)}
+
+.concept-check{border-left:3px solid var(--warn);background:var(--warn-soft);padding:10px 12px;border-radius:0 10px 10px 0;margin:8px 0;font-size:14px}
+.concept-check::before{content:"\2713 Concept check ";font-weight:600;color:var(--warn);font-size:12px;letter-spacing:.04em;text-transform:uppercase;display:block;margin-bottom:4px}
+
+table.simple{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+table.simple th, table.simple td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;text-align:left}
+table.simple th{background:var(--pill);font-weight:600;font-size:13px}
+
+.hl{background:var(--hl);padding:0 2px;border-radius:3px}
+.hidden{display:none !important}
+.no-match{color:var(--muted);font-style:italic;padding:20px;text-align:center}
+</style>
+</head>
+<body class="subject-math">
+<div class="wrap">
+  <header class="topbar">
+    <div class="crumb">S2S Teacher Resource</div>
+    <h1 class="title">Chapter 1: Patterns in Mathematics  |  Grade 6 NCERT Mathematics (Ganita Prakash)</h1>
+    <div class="meta">Pages 1 to 12  |  6 to 8 periods of 40 min</div>
+    <div class="search">
+      <input id="q" type="search" placeholder="Search this chapter (e.g. rangoli, fertilisation, error)">
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <div class="tabs">
+      <button class="tab" data-tab="overview">Overview</button>
+      <button class="tab active" data-tab="teach">Teach a section</button>
+      <button class="tab" data-tab="reference">Reference</button>
+    </div>
+  </header>
+
+  <main id="content">
+    <div id="noMatch" class="no-match hidden">No matches in this chapter. Try a shorter word.</div>
+
+    <div data-pane="overview" class="hidden">
+      <div class="card" data-searchable><h2>The big idea</h2><p>This chapter is the philosophical opener of Ganita Prakash. It was written personally by Manjul Bhargava, the first person of Indian origin to receive the Fields Medal (2014). The chapter does one big thing: it asks children to shift their working definition of mathematics from &#x27;doing sums&#x27; to &#x27;finding patterns and explaining why they hold&#x27;. Six sections build this shift in stages. Section 1.1 reframes what mathematics is. Section 1.2 names ten core number sequences (counting, odd, even, triangular, square, cube, Virahanka, powers of 2 and 3, all 1&#x27;s). Section 1.3 shows that the same sequences can be drawn as dot pictures and that one number (36) can live in two pictures at once. Section 1.4 is the heart of the chapter: a visual proof that the sum of the first n odd numbers equals n squared, using L-shaped partitions of a square grid. Section 1.5 moves from numbers to shape sequences (regular polygons, complete graphs, Koch snowflake). Section 1.6 closes the loop: shape sequences generate number sequences. Across the chapter, the move that matters most is the move from noticing to explaining. A pattern that holds for five cases is interesting; a pattern with a picture that shows why it must hold for every case is mathematics.</p></div>
+<div class="card" data-searchable><h2>Learning outcomes</h2><table class="simple">
+<thead><tr>
+<th>Category</th>
+<th>Learning Outcomes</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><p>Attitude</p></td>
+<td><p>• Sees mathematics as the search for patterns and the explanations of those patterns, not only as computation.<br>• Treats a pattern verified for five cases as interesting but not yet proven; asks &#x27;why does this happen?&#x27; as a habit.<br>• Welcomes that the same number or idea can wear more than one face (36 is triangular and square; ginger looks like a root but is a stem - the same logic applies to mathematical objects).<br>• Recognises that Indian mathematicians have contributed to this field for over a thousand years (Virahanka c.700 CE, Bhargava 2014).<br>• Shows curiosity about the link between a shape and the number sequence hiding inside it.</p></td>
+</tr>
+<tr>
+<td><p>Skills</p></td>
+<td><p>• Identifies a rule for change in a number sequence and predicts the next term.<br>• Draws dot pictures for triangular, square, cube, hexagonal, and powers-of-2 sequences.<br>• Builds an L-shaped partition of a square grid and uses it to argue that the sum of the first n odd numbers is n squared.<br>• Counts sides, corners, and lines in shape sequences and matches them to number sequences.<br>• Describes a pattern in two ways: by a rule, and by a picture - and switches between them when stuck.<br>• Articulates the difference between describing a pattern and explaining why the pattern must hold.</p></td>
+</tr>
+<tr>
+<td><p>Knowledge</p></td>
+<td><p>• Names ten basic number sequences from Table 1: all 1&#x27;s, counting, odd, even, triangular, square, cube, Virahanka, powers of 2, powers of 3.<br>• States the rule for forming each sequence in their own words.<br>• Recognises that 1, 3, 6, 10, 15, ... are called triangular because the dots arrange in triangles, and similarly for squares and cubes.<br>• States that the sum of the first n odd numbers equals n squared, with a picture-based reason.<br>• Recognises shape sequences: regular polygons (3, 4, 5, 6, ... sides), complete graphs K2-K6, stacked triangles, stacked squares, Koch snowflake.<br>• Connects shape sequences to number sequences (sides of regular polygons give counting numbers from 3; little squares in stacked squares give square numbers).</p></td>
+</tr>
+</tbody></table></div>
+<div class="card" data-searchable><h2>Prerequisite check</h2><p>Maths is hierarchical. If children arrive without these prerequisites, this chapter still lands - the philosophical work in Section 1.1 does not need much prior maths - but Sections 1.3 and 1.4 will struggle. Run a quick 10-minute diagnostic in the first period before starting Section 1.2, using the probes below or your own equivalents.</p><table class="simple">
+<thead><tr>
+<th>Skill</th>
+<th>Where used</th>
+<th>Probe</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><p>Counting up to 100 confidently and recognising number sequences (next number after 7, 8, 9 is 10).</p></td>
+<td><p>Sections 1.2, 1.3, 1.4, 1.6</p></td>
+<td><p>Ask: &#x27;What comes after 19? After 99? After 1, 3, 5, 7?&#x27; Children who hesitate on the third one need a refresh on skip counting before Section 1.2.</p></td>
+</tr>
+<tr>
+<td><p>Adding numbers up to 100 (1+3+5+7+9 type sums, single column).</p></td>
+<td><p>Section 1.4 (the L-shape proof needs sums of odd numbers up to 25).</p></td>
+<td><p>Ask: &#x27;What is 1+3+5+7+9?&#x27; Aim for the answer in under 30 seconds with paper. Children who count on fingers will not see the pattern emerge.</p></td>
+</tr>
+<tr>
+<td><p>Multiplication of small numbers (3 by 3, 4 by 4, 5 by 5).</p></td>
+<td><p>Section 1.3 squares; Section 1.4 the connection sum-of-odds equals n squared.</p></td>
+<td><p>Ask: &#x27;What is 4 by 4? 5 by 5? 7 by 7?&#x27; Children who answer 16, 25 but stumble on 49 are at the boundary; they will manage Section 1.3 with support.</p></td>
+</tr>
+<tr>
+<td><p>Drawing rough shapes - triangles, squares, hexagons - free-hand or on dotted paper.</p></td>
+<td><p>All of Section 1.3, 1.5, 1.6.</p></td>
+<td><p>Ask each child to draw a hexagon on a blank page. Children whose hexagons look like circles or boxes need 5 minutes of dotted-paper practice before Section 1.3.</p></td>
+</tr>
+<tr>
+<td><p>Recognising squares, triangles, and rectangles by name from a picture.</p></td>
+<td><p>Sections 1.3, 1.5.</p></td>
+<td><p>Show 6 shapes on the board including a pentagon. Ask which are which. Pentagon and hexagon often confused; that is fine for entry. Section 1.5 will sort it.</p></td>
+</tr>
+</tbody></table></div>
+<div class="card" data-searchable><h2>NCERT icon legend</h2><table class="simple">
+<thead><tr>
+<th>Icon</th>
+<th>Meaning</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><p>Math Talk</p></td>
+<td><p>Discussion question. Run as a class conversation, not as written work. Several questions in this chapter carry this icon.</p></td>
+</tr>
+<tr>
+<td><p>Try This</p></td>
+<td><p>Open-ended creativity question. Multiple valid answers; longer time. Most of the Section 1.4 Q6-Q9 carry this icon.</p></td>
+</tr>
+<tr>
+<td><p>Figure it Out</p></td>
+<td><p>Problem set at the end of a section. The main exercise of each section.</p></td>
+</tr>
+<tr>
+<td><p>Note to the Teacher</p></td>
+<td><p>Inline NCERT facilitation note. Worth reading before the period and during, not just before the chapter.</p></td>
+</tr>
+<tr>
+<td><p>No Owl in Grade 6</p></td>
+<td><p>The owl mascot appears from Grade 7 onward. Grade 6 does not use it.</p></td>
+</tr>
+</tbody></table></div>
+<div class="card" data-searchable><h2>5E: facilitation phases</h2><p>5E names the phases of a learning cycle. Each activity row in the section tables below shows which 5E phase it primarily belongs to. The phases are not strictly sequential - Evaluate happens throughout, Engage can recur within a period. But each activity has a primary phase that names what the teacher&#x27;s main move is at that moment. In a chapter like this one, where the goal is to shift children&#x27;s idea of mathematics, Engage and Evaluate are heavier than usual; they bookend almost every section.</p>
+<p>Note: In the main table, each 5E cell shows the phase tag followed by a short description of the teacher&#x27;s move at that moment, then &#x27;Full guidance&#x27; which contains the detailed explanation. In the S2S app, tap any 5E cell to expand the full guidance.</p><table class="simple">
+<thead><tr>
+<th>Phase</th>
+<th>Purpose</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><p>Engage</p></td>
+<td><p>Hook attention and surface prior beliefs. Teacher poses an image, sequence, or question. Children&#x27;s first guesses go on the board unevaluated. The teacher does not explain yet.</p></td>
+</tr>
+<tr>
+<td><p>Explore</p></td>
+<td><p>Children work hands-on with dots, drawings, or sequences before any formal name is used. Build, draw, count, conjecture, debate. Teacher circulates and asks probing questions, does not give answers.</p></td>
+</tr>
+<tr>
+<td><p>Explain</p></td>
+<td><p>Concept and notation get named, often by a child first, then formalised. The textbook page is opened HERE, not earlier. Children connect their words to the formal terms (triangular, square, Virahanka).</p></td>
+</tr>
+<tr>
+<td><p>Elaborate</p></td>
+<td><p>Apply the new idea to a fresh problem - a Figure-it-Out question, a Try This, a connection between sections. Children try the idea on something they have not seen before.</p></td>
+</tr>
+<tr>
+<td><p>Evaluate</p></td>
+<td><p>Check that the idea has landed. Concept Check questions, exit reflection, written summary in their own words. Diagnostic, not judgmental. Look for the LOGIC behind the answer, right or wrong.</p></td>
+</tr>
+</tbody></table></div>
+    </div>
+
+    <div data-pane="teach">
+      <div class="section-picker">
+        <select id="sectionSelect" aria-label="Pick a section">
+          <option value="sec-1-section-1-1-what-is-mathematic">SECTION 1.1: What is Mathematics?  -  1 period of 40 min</option>
+<option value="sec-2-section-1-2-patterns-in-number">SECTION 1.2: Patterns in Numbers  -  1 period of 40 min</option>
+<option value="sec-3-section-1-3-visualising-number">SECTION 1.3: Visualising Number Sequences  -  1.5 to 2 periods of 40 min</option>
+<option value="sec-4-section-1-4-relations-among-nu">SECTION 1.4: Relations among Number Sequences  -  2 periods of 40 min</option>
+<option value="sec-5-section-1-5-patterns-in-shapes">SECTION 1.5: Patterns in Shapes  -  1 period of 40 min</option>
+<option value="sec-6-section-1-6-relation-to-number">SECTION 1.6: Relation to Number Sequences  -  1 period of 40 min</option>
+        </select>
+      </div>
+      
+<div data-section="sec-1-section-1-1-what-is-mathematic" class="card">
+  <h2>SECTION 1.1: What is Mathematics?</h2>
+  <div><span class="pill tag">Core</span><span class="pill">pp. 1-2</span><span class="pill">1 period of 40 min</span></div>
+  <p style="color:var(--muted);font-size:14px;margin:6px 0 0">Concept: Mathematics is the search for patterns AND the explanations of why those patterns hold.</p>
+  <div class="section-thinking" data-searchable><strong>Section thinking.</strong> <p>This is the philosophical opener of the chapter and of the year. Children arrive in Grade 6 with a working definition of mathematics shaped by Grades 1 to 5: maths is sums, tables, and right-or-wrong answers. This section reframes that. Maths becomes the activity of noticing patterns AND finding reasons for them. Without this shift, the L-shape proof in Section 1.4 will look like a curiosity rather than the heart of the chapter.</p>
+<p>It is worth knowing that this chapter was written personally by Manjul Bhargava. He is the first person of Indian origin to receive the Fields Medal (the highest honour in mathematics, often called the Nobel-equivalent for maths), in 2014. The chapter&#x27;s gentle, questioning voice is his voice. A one-line aside about Bhargava in the first period helps children see that the textbook author is a real person doing real mathematics today.</p>
+<p>The two Figure-it-Out questions on p.2 are Math Talk - meant to be discussed, not written as homework. Q1 asks for everyday examples of maths in our lives; Q2 asks how maths has helped humanity. Both questions reward thinking time over speed. The most useful classroom move is to collect answers without ranking them.</p>
+<p>A few things help this section land:<br>1. Hold the word &#x27;pattern&#x27; for as long as possible. Let children find their own word first - &#x27;organised&#x27;, &#x27;same&#x27;, &#x27;repeating&#x27;, &#x27;rule&#x27;. The chapter&#x27;s word (&#x27;pattern&#x27;) is a useful name for what they have already noticed; it is not a new thing.<br>2. The word &#x27;explanation&#x27; (or &#x27;why&#x27;) is the harder half of the definition and the half that does most of the work. Asking &#x27;is that a description or an explanation?&#x27; becomes a recurring move across the chapter.<br>3. Try not to give the textbook&#x27;s own examples (genome patterns, rocket trajectories) before children have produced their own. Their examples will be smaller and closer to home; that is the point.</p></div>
+  
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Silent reveal: four organised images on the board (rangoli, calendar grid, dice dots, staircase). No labels. No question. Children look in s...</div>
+      <div class="summary-meta"><span class="pill tag">Engage</span><span class="pill">Part of a period (10-12 min)</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Silent reveal: four organised images on the board (rangoli, calendar grid, dice dots, staircase). No labels. No question. Children look in silence for a full minute, then describe what is the same about all four. (Bridges into pp.1-2.)</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child says: &#x27;They are all neat.&#x27;<br>&#x27;Neat&#x27; goes on the board. Asking &#x27;what makes them neat?&#x27; often produces &#x27;same spacing&#x27; or &#x27;same shape repeating&#x27; - which is the noticing the section needs.</p>
+<p>Child says: &#x27;I don&#x27;t see any pattern.&#x27;<br>&#x27;What do you see instead?&#x27; Whatever they describe usually IS a pattern in the textbook&#x27;s sense. Letting them keep their own word for now is fine.</p>
+<p>Child says: &#x27;It&#x27;s all just maths.&#x27;<br>Worth holding. &#x27;What about this looks like maths to you?&#x27; opens the door to the section&#x27;s whole point.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Chennai school, a child looked at the board for a full minute and then said: &#x27;They are all organised.&#x27; The teacher wrote &#x27;organised&#x27; on the board, not &#x27;pattern&#x27;. That word, chosen by the child, anchored the whole discussion that followed. Three weeks later, when a child in the same class needed a word for what made the L-shape proof work, she said &#x27;organised&#x27;, and the class understood her immediately. The teacher&#x27;s note: the child&#x27;s word, once written, was rented free across the chapter.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>At home, find one organised thing that no one in your family had to plan - an ant trail, a row of birds on a wire, the way water dries in a glass. Bring back what you noticed.</p>
+<p>Writing support<br>All four images have _____. The thing that makes them organised is _____. Word bank: same, repeat, rule, spacing, shape, count.</p>
+<p>Go deeper<br>Find an image that LOOKS organised but is not actually following any rule. Bring it to class and challenge the class to find the rule (or to argue there is none).</p>
+<p>Needs a start<br>Pick the image that feels easiest. Say one thing about it aloud to a partner. Then write that one thing.</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Read p.1 together. Open the chapter at &#x27;Mathematics is, in large part, the search for patterns, and for the explanations as to why those pat...</div>
+      <div class="summary-meta"><span class="pill tag">Explain</span><span class="pill">Part of a period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Read p.1 together. Open the chapter at &#x27;Mathematics is, in large part, the search for patterns, and for the explanations as to why those patterns exist.&#x27; Note the word AND. Discuss what &#x27;explanation&#x27; means here.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child says: &#x27;AND just means both.&#x27;<br>&#x27;Yes. So if maths needs both, what happens if we have only the first half?&#x27; Patterns without explanations.</p>
+<p>Child asks: &#x27;Aren&#x27;t sums maths?&#x27;<br>&#x27;Yes. But sums are tools. The maths is in noticing what the sums tell us.&#x27; Worth holding briefly.</p>
+<p>Child says: &#x27;Description and explanation sound the same.&#x27;<br>Genuinely confusing. &#x27;Description: it rained yesterday. Explanation: clouds got heavy and water fell. Which one tells you why?&#x27;</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>A child in Bengaluru found a pattern in the number of windows on each floor of the school building. He explained: &#x27;Each floor has the same number because each floor is the same size.&#x27; The teacher asked: &#x27;Is that an explanation or a description?&#x27; The class debated for eight minutes. By the end, they had decided it was an explanation, because it told them WHY the windows had to be equal. That eight-minute debate, the teacher said later, was the first step toward what becomes mathematical proof in later years.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Write one pattern you have noticed in your day. Then try to write WHY you think it happens. Bring both to class.</p>
+<p>Writing support<br>Description tells _____. Explanation tells _____. Word bank: what, why, how, because, reason.</p>
+<p>Go deeper<br>Pick a pattern from your life that you cannot explain. Why is it hard to explain? What would help?</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Figure it Out, p.2 (Math Talk). Q1: Other examples of where maths helps in everyday life. Q2: How has mathematics helped humanity move forwa...</div>
+      <div class="summary-meta"><span class="pill tag">Elaborate</span><span class="pill">Part of a period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Figure it Out, p.2 (Math Talk). Q1: Other examples of where maths helps in everyday life. Q2: How has mathematics helped humanity move forward?</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child says: &#x27;Maths only helps in calculation.&#x27;<br>&#x27;Where do calculations show up in your life that you do not even notice?&#x27; Recipes, money, time, distance, scoring.</p>
+<p>Child says: &#x27;My mother does maths but she does not know maths.&#x27;<br>&#x27;How does she know how much rice to cook?&#x27; She counts. The maths is there even if the word is not.</p>
+<p>Child says: &#x27;Maths is for engineers and scientists.&#x27;<br>Worth holding. &#x27;Is a tailor not using maths? A farmer? A musician?&#x27; The class debates.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>A child in Hyderabad said: &#x27;My mother makes rangoli with a pattern but she does not know maths.&#x27; The teacher asked: &#x27;How does she know when the next dot goes?&#x27; The child thought for a moment and said: &#x27;She counts. She always counts the same number of steps.&#x27; That moment, the teacher said, shifted the whole class&#x27;s idea of who does mathematics. By the end of the period, the children were listing people in their lives who &#x27;know maths without knowing they know maths&#x27; - a tailor, the autorickshaw driver, the cook, the rangoli-maker. The teacher kept the list on the wall.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Pick one person in your home or neighbourhood who works with patterns or counting in their job. Watch them for ten minutes. Bring back ONE specific maths move they made.</p>
+<p>Writing support<br>Maths helps in _____ because _____. Word bank: count, measure, predict, design, build.</p>
+<p>Go deeper<br>Find one example where maths has been used to solve a problem in India specifically (Aadhaar, UPI, ISRO, weather forecasting). What pattern was the maths exploiting?</p>
+<p>Needs a start<br>Talk to a partner first. Ask: &#x27;where did you see numbers today?&#x27; Use their answer as your starting point.</p></div>
+    </div>
+  </div>
+</details>
+
+<div class="concept-check" data-searchable><p>Concept Check<br>p.2 (closing of Section 1.1)<br>Q1 (writing or oral): In your own words, what is mathematics?<br>Tests: Whether the chapter&#x27;s two-part definition (patterns AND explanations) has landed, or whether children have fallen back to &#x27;maths is sums&#x27;.<br>Good response: Mathematics is finding patterns and explaining why they work. The word &#x27;why&#x27; or &#x27;explain&#x27; or &#x27;reason&#x27; should appear. Bonus: child gives an example.<br>Partial response: Mathematics is sums and tables. The Section 1.1 shift has not happened; the rest of the chapter will work harder.</p>
+<p>Q2 (oral): What is the difference between describing a pattern and explaining a pattern?<br>Tests: Whether the description-vs-explanation distinction has been heard.<br>Good response: Description is what we see; explanation is why it must be that way. Often a child gives an example unprompted - that is a strong signal.<br>Partial response: Saying they are the same, or unable to give an example. Worth returning to in Section 1.4 where the L-shape proof makes the distinction concrete.</p></div>
+</div>
+
+
+<div data-section="sec-2-section-1-2-patterns-in-number" class="card">
+  <h2>SECTION 1.2: Patterns in Numbers</h2>
+  <div><span class="pill tag">Core</span><span class="pill">pp. 2-3</span><span class="pill">1 period of 40 min</span></div>
+  <p style="color:var(--muted);font-size:14px;margin:6px 0 0">Concept: Number sequences are the most basic patterns in mathematics. Ten core sequences appear in Table 1.</p>
+  <div class="section-thinking" data-searchable><strong>Section thinking.</strong> <p>Section 1.2 introduces ten number sequences: all 1&#x27;s, counting, odd, even, triangular, square, cube, Virahanka, powers of 2, powers of 3 (Table 1, p.3). Children&#x27;s job in this section is to recognise the rule for each sequence and write it in their own words. The Math Talk icon on the Figure-it-Out box tells you the work happens in discussion, not on paper alone.</p>
+<p>The Virahanka sequence (1, 2, 3, 5, 8, 13, 21, ...) is worth a sentence of context. It is named after Virahanka, an Indian prosodist who studied syllable patterns in Sanskrit poetry around 700 CE - 500 years before Fibonacci described the same sequence in Italy. NCERT uses the Indian name. A one-line aside is enough; do not turn it into a history lesson. The point is that maths is something that has been done in India for a long time.</p>
+<p>Two sequences are worth flagging because children typically miss them. All 1&#x27;s (1, 1, 1, 1, ...) feels trivial - &#x27;is this even a pattern?&#x27; Yes: the rule is &#x27;every number is the same&#x27;. It is the simplest possible rule for change, where the change is zero. The cubes (1, 8, 27, 64, 125) often get confused with squares; pictures (Section 1.3) sort this out, but for now, the rule is &#x27;multiply the number by itself, then again&#x27;.</p>
+<p>A few things help this section land:<br>1. Try not to give the rule before children describe it themselves. Children&#x27;s words (&#x27;eats the last two&#x27;, &#x27;doubles each time&#x27;, &#x27;skip one&#x27;) are useful. The formal name comes after.<br>2. The Virahanka rule (each number is the sum of the two before) is harder than the others. Allowing 5-7 minutes specifically on this row of Table 1 is worth it.<br>3. Q2 (write the next three numbers AND the rule in your own words) is the diagnostic. A child who can extend a sequence but cannot describe the rule has done half the work.</p></div>
+  
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Hook (p.2 opening). Write &#x27;1, 3, 5, 7, ?&#x27; on the board. Ask for the next number AND why. Then &#x27;1, 1, 1, 1, ?&#x27; Then &#x27;1, 2, 3, 5, 8, ?&#x27; Each i...</div>
+      <div class="summary-meta"><span class="pill tag">Engage</span><span class="pill">Part of a period (10-12 min)</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Hook (p.2 opening). Write &#x27;1, 3, 5, 7, ?&#x27; on the board. Ask for the next number AND why. Then &#x27;1, 1, 1, 1, ?&#x27; Then &#x27;1, 2, 3, 5, 8, ?&#x27; Each in turn, with discussion before moving on.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child says, for 1, 3, 5, 7: &#x27;Next is 9 because they go up by 2.&#x27;<br>Good. &#x27;What is the same about all these numbers?&#x27; They are odd. &#x27;What does odd mean?&#x27; Worth holding briefly.</p>
+<p>Child says, for 1, 1, 1, 1: &#x27;There is no pattern, they are all the same.&#x27;<br>&#x27;Is being all the same a pattern?&#x27; The class is usually split. Hold the split. The rule &#x27;no change&#x27; is the simplest rule.</p>
+<p>Child says, for 1, 2, 3, 5, 8: &#x27;Next is 11 because we add 1, 2, 3, ...&#x27;<br>Test it. &#x27;If we add 1, 2, 3, then 4, the next would be 12. But our sequence shows... let us check.&#x27; Letting the rule fail in front of them keeps the inquiry alive.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Jaipur classroom, a child stared at 1, 2, 3, 5, 8, 13 for two minutes and then said: &#x27;Each number eats the last two numbers and becomes them added together.&#x27; The teacher wrote that sentence on the board exactly. &#x27;Eats the last two&#x27; stayed on the board for the rest of the chapter. When the formal name &#x27;Virahanka&#x27; appeared in the textbook later, a child said: &#x27;That is the same as eating the last two.&#x27; The informal language had done its job: understanding first, vocabulary second.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Find a sequence in your daily life - bus arrivals, the way someone counts steps, the doubling of paper folds. Bring the sequence and the rule to class.</p>
+<p>Writing support<br>The next number is _____ because _____. Word bank: add, subtract, double, halve, same, before.</p>
+<p>Go deeper<br>Make a sequence whose rule is hard to spot. Trade with a partner. Whose rule is the trickiest?</p>
+<p>Needs a start<br>Pick the easiest sequence (1, 3, 5, 7). Say the rule aloud first. Then write it.</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Open Table 1 (p.3). Read the ten sequences together. Children write each sequence in their notebook with the next three numbers and the rule...</div>
+      <div class="summary-meta"><span class="pill tag">Explore</span><span class="pill">1 period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Open Table 1 (p.3). Read the ten sequences together. Children write each sequence in their notebook with the next three numbers and the rule in their own words. (Figure-it-Out Q1 and Q2.)</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child writes for triangular: &#x27;add 1 more each time.&#x27;<br>Good. &#x27;So after add 5, the next add is...?&#x27; 6. The child&#x27;s rule extends correctly.</p>
+<p>Child writes for cubes: &#x27;multiply by some number.&#x27;<br>Vague but a start. &#x27;What number do you multiply by? Same each time? Or different?&#x27; Cubes go 1, 8, 27, 64 - so the multipliers are 8, 27/8, 64/27, ... not constant. The rule has to be n by n by n.</p>
+<p>Child writes for powers of 3: &#x27;multiply by 3.&#x27;<br>Good. Test: &#x27;1, then 3, then 9, then 27, then 81 - does the rule hold?&#x27; Yes. The child&#x27;s rule names the sequence.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>A child in Kolkata said for the even numbers: &#x27;You add 2 each time.&#x27; Another said: &#x27;You skip every second number.&#x27; Both went on the board as two different descriptions of the same rule. The teacher asked: &#x27;Are these the same rule or different rules?&#x27; The class was split. That productive disagreement made everyone look more carefully at what a &#x27;rule&#x27; actually means. By the end of the discussion, they had agreed: same rule, two ways of saying it. The teacher said the lesson - that there can be more than one correct way to describe a pattern - was worth more than the table itself.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Pick any TWO sequences from Table 1. Write them out for ten terms (not just three). At what point do the differences between the sequences become dramatic? (Powers of 2 vs counting numbers, for example.)</p>
+<p>Writing support<br>The rule for this sequence is: _____ each time. Word bank: add, multiply, double, triple, same.</p>
+<p>Go deeper<br>The Virahanka sequence is named after Virahanka, an Indian mathematician who studied syllables in Sanskrit poetry around 700 CE. Find ONE other Indian mathematician (Aryabhata, Brahmagupta, Bhaskara, Ramanujan, Bhargava). Bring back one fact.</p>
+<p>Needs a start<br>Start with the easiest row: counting numbers (1, 2, 3, 4...). Write the rule first. Then move to the next row.</p></div>
+    </div>
+  </div>
+</details>
+
+<div class="concept-check" data-searchable><p>Concept Check<br>p.3 (Figure-it-Out Q2)<br>Q1: Write the next three numbers in 1, 3, 6, 10, 15. State the rule.<br>Tests: Whether the triangular sequence&#x27;s rule (add 2, 3, 4, ... or &#x27;add one more each time&#x27;) has been seen.<br>Good response: 21, 28, 36. Rule: &#x27;each time you add one more than the time before.&#x27; OR: &#x27;differences are 2, 3, 4, 5, 6, 7.&#x27;<br>Partial response: 20, 25, 30 (assumes constant difference of 5). Or correct numbers but no rule. Worth returning to in Section 1.3 where the dot picture makes the rule visible.</p>
+<p>Q2: Write the next three numbers in 1, 2, 3, 5, 8, 13. State the rule.<br>Tests: The Virahanka rule.<br>Good response: 21, 34, 55. Rule: &#x27;each number is the sum of the two before it.&#x27; Or in their own words (&#x27;eats the last two&#x27;, &#x27;two previous added&#x27;).<br>Partial response: Numbers correct but rule not stated, or rule stated as &#x27;add some amount each time&#x27; (a constant-difference assumption). The previous-two-summed idea has not been seen.</p></div>
+</div>
+
+
+<div data-section="sec-3-section-1-3-visualising-number" class="card">
+  <h2>SECTION 1.3: Visualising Number Sequences</h2>
+  <div><span class="pill tag">Core</span><span class="pill">pp. 3-6</span><span class="pill">1.5 to 2 periods of 40 min</span></div>
+  <p style="color:var(--muted);font-size:14px;margin:6px 0 0">Concept: Many number sequences can be drawn as dot pictures. The same number can appear in two different pictures (36 is both triangular and square).</p>
+  <div class="section-thinking" data-searchable><strong>Section thinking.</strong> <p>Section 1.3 makes the concrete-pictorial-abstract progression explicit. Children move from numbers (symbolic) to dot pictures (pictorial) and in some classes back to physical counters (concrete). Skipping the concrete or pictorial step is the most common reason this section does not land. A child who can write &#x27;square numbers are 1, 4, 9, 16...&#x27; but cannot draw the 4-by-4 grid of dots has half the understanding.</p>
+<p>Table 2 (p.4) shows the dot picture for the first seven sequences. Triangular numbers (1, 3, 6, 10, 15) are drawn as triangles of dots. Squares (1, 4, 9, 16, 25) are drawn as square grids of dots. Cubes (1, 8, 27, 64, 125) are drawn as 3D cube arrangements. The all-1&#x27;s, counting, odd, and even sequences also have dot representations on the same page.</p>
+<p>The deepest idea in this section is Figure-it-Out Q3 (p.5): 36 is BOTH triangular and square. Children resist this because the categories feel exclusive. Drawing 36 dots in a triangle (1+2+3+4+5+6+7+8 = 36) AND a square (6 by 6 = 36) on the same page makes the contradiction vanish. The same number can wear two faces.</p>
+<p>Q4 introduces hexagonal numbers (1, 7, 19, 37, ...) - the dot picture for these is in concentric hexagonal layers. This is the picture that matters for Q1.4.8 later. Q5 asks for pictorial visualisations of powers of 2 and 3 - the textbook offers one possibility on p.6 (branching tree-like for powers of 2). Children&#x27;s own attempts are the point.</p>
+<p>A few things help this section land:<br>1. Counters (beans, seeds, beads, even bottle caps) make the concrete step real. Drawing dots is fine but many children draw small dots in irregular grids; physical counters fix that.<br>2. The 36-as-triangle-and-square moment is worth a full 10 minutes. Rushing past it removes the section&#x27;s deepest idea.<br>3. Hexagonal numbers (Q4) are unfamiliar to most teachers. The picture shows 1 dot in the centre, then 6 around (total 7), then 12 more around (total 19), then 18 more (total 37). The rule for the increment is &#x27;add 6 more each layer&#x27;. Drawing this on the board live, not from a slide, lets children see the layer logic build.</p></div>
+  
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Hands-on hook (bridges into Table 2). Each child gets 12 counters (beans, beads, or paper dots). Task: &#x27;Make 6 with dots, but not in a row.&#x27;...</div>
+      <div class="summary-meta"><span class="pill tag">Engage</span><span class="pill">Part of a period (10-15 min)</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Hands-on hook (bridges into Table 2). Each child gets 12 counters (beans, beads, or paper dots). Task: &#x27;Make 6 with dots, but not in a row.&#x27; Then &#x27;10. Then 15. Then 16.&#x27; Compare arrangements at each stage.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child for 10: makes two rows of 5.<br>Good. &#x27;Can you make 10 in another shape too?&#x27; Triangle. Both go on the board.</p>
+<p>Child for 15: counts 14 dots, frustrated.<br>Hold. &#x27;Count again. The shape will tell you if you have it right.&#x27; Triangular shapes self-correct because rows are 1, 2, 3, 4, 5.</p>
+<p>Child says: &#x27;These are all just numbers, why are we making shapes?&#x27;<br>&#x27;Because the shape can sometimes tell you something about the number that the digits cannot.&#x27; Worth holding briefly; the rest of the section answers it.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Pune classroom, a child made 6 dots in an L-shape. The teacher asked: &#x27;What is special about L-shapes in mathematics?&#x27; No one knew. The teacher did not push it. Three periods later, when the L-shaped partition of odd numbers appeared in Section 1.4, the same child shouted: &#x27;That is my L!&#x27; The class returned to the original L-shape on the board (the teacher had photographed it) and tied the two ideas together. The child&#x27;s L from Period 3 had become the proof object of Period 5.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>At home: take 20 small objects (chana, beads, anything). Make every shape you can with all 20. Do any of them remind you of shapes from class?</p>
+<p>Writing support<br>I made _____ dots in a _____ shape. This works because _____. Word bank: triangle, square, hexagon, rows, fits.</p>
+<p>Go deeper<br>Find a number between 1 and 50 that you can arrange in three different shapes. (36 will appear here for some children - hold their finding for the Q3 discussion.)</p>
+<p>Needs a start<br>Start with 6. Try a triangle of 1+2+3. Count to check. Then move to 10.</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Open Table 2 (pp.3-4). Children copy the pictures and draw the next picture for each sequence (Figure-it-Out Q1). Discuss why triangular, sq...</div>
+      <div class="summary-meta"><span class="pill tag">Explore</span><span class="pill">1 period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Open Table 2 (pp.3-4). Children copy the pictures and draw the next picture for each sequence (Figure-it-Out Q1). Discuss why triangular, square, cube get those names (Q2).</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child draws square of 36 with 7 rows of 6 (6 by 7 = 42).<br>Hold. &#x27;Count one row. Count one column. Are they the same?&#x27; Self-correction follows.</p>
+<p>Child says: &#x27;Cubes are also triangles in the picture.&#x27;<br>Genuine observation. &#x27;In the picture, yes - the cube outline has triangular faces visible. But how many dots fit inside? That is the cube number.&#x27;</p>
+<p>Child says: &#x27;I cannot draw 64 cubes.&#x27;<br>Fair. &#x27;Draw 8 (the cube before 64). Then write 64 with the formula 4 by 4 by 4.&#x27; The formula is enough at this stage.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Mumbai class, a child traced a cube outline on her paper and said: &#x27;It looks like a hexagon from the top.&#x27; The teacher held that observation, neither confirming nor denying. Two periods later, when the hexagonal pattern appeared in Q4, the same child stood up without being asked: &#x27;That is my hexagon from the cube!&#x27; The class spent ten minutes connecting the cube view, the hexagonal layer pattern, and Q1.4.8 (which arrives a section later). The teacher said the connection - which the textbook reaches in stages - had been seen by the child intuitively, four pages early. Holding the early observation paid off.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Use 27 chana or beads at home to build a 3-by-3-by-3 cube physically. (Three layers of 9 dots each.) Bring a photo or drawing of your cube to class.</p>
+<p>Writing support<br>These numbers are called _____ because the dots make a _____ shape. Word bank: triangle, square, cube, fit, arrange.</p>
+<p>Go deeper<br>Why are cube numbers (1, 8, 27, 64) so much bigger than square numbers (1, 4, 9, 16) for the same n? Draw the 3-by-3 square (9 dots) and the 3-by-3-by-3 cube (27 dots) side by side. The cube is the square repeated three times.</p>
+<p>Needs a start<br>Pick the squares row only. Draw 1, 4, 9. The next is 16. Use that pattern as your warm-up.</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Figure-it-Out Q3 (p.5): 36 is BOTH triangular and square. Children draw 36 dots in a triangle (rows of 1+2+3+4+5+6+7+8) AND in a 6-by-6 squa...</div>
+      <div class="summary-meta"><span class="pill tag">Explain</span><span class="pill">Part of a period (15-20 min)</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Figure-it-Out Q3 (p.5): 36 is BOTH triangular and square. Children draw 36 dots in a triangle (rows of 1+2+3+4+5+6+7+8) AND in a 6-by-6 square. Discuss what this means.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child says: &#x27;It is the same 36, just drawn two ways.&#x27;<br>Strong response. &#x27;So a number does not belong to only one shape?&#x27; This is exactly the move.</p>
+<p>Child says: &#x27;But triangle and square are different categories.&#x27;<br>Hold. &#x27;Yes for shapes. But for numbers? 36 is one number. The shapes are pictures we draw of it.&#x27; The number is not its picture.</p>
+<p>Child gets 8 rows summing to 28 (forgets the 8th row).<br>&#x27;Add: 1, 2, 3, 4, 5, 6, 7. Total?&#x27; 28. &#x27;You need one more row. How many dots in the 8th row?&#x27; 8. Total 36.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>A child in Delhi drew 36 as both a triangle and a square of dots, looked at them, and said: &#x27;36 is living two lives at the same time. It is a triangle and a square and it does not have to choose.&#x27; The teacher wrote that sentence on the board. It stayed there for the rest of the chapter as the class&#x27;s shared way of understanding multiple representations. When Section 1.6 arrived (shapes generating numbers), the class returned to the sentence. By the chapter&#x27;s end, several children had picked their own numbers to give &#x27;two lives&#x27;. The teacher said it had become the chapter&#x27;s running joke and its deepest idea simultaneously.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Find another number that lives two lives (two different shape arrangements). 1 is trivial - try harder. Hint: it is hundreds away.</p>
+<p>Writing support<br>36 can be drawn as a _____ and as a _____. This shows that the same number can have _____ pictures. Word bank: triangle, square, two, different, shape.</p>
+<p>Go deeper<br>Are all triangular numbers also square numbers? Test 3, 6, 10, 15, 21, 28, 36. (No - only 1, 36, ...)</p>
+<p>Needs a start<br>Draw the square of 36 first (6 by 6). Then count the dots. Then arrange them in rows of 1, 2, 3, 4...</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Figure-it-Out Q4 (p.5): hexagonal numbers (1, 7, 19, 37). Children draw the layer-by-layer growth and predict the next number.</div>
+      <div class="summary-meta"><span class="pill tag">Elaborate</span><span class="pill">Part of a period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Figure-it-Out Q4 (p.5): hexagonal numbers (1, 7, 19, 37). Children draw the layer-by-layer growth and predict the next number.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child says: &#x27;The next number is 49 because we are adding 12.&#x27;<br>&#x27;Was the gap always 12? What was the gap before 12?&#x27; 6. &#x27;So the gap is changing. By how much?&#x27; By 6 each time.</p>
+<p>Child says: &#x27;I cannot draw a hexagon.&#x27;<br>&#x27;Six straight lines, all the same length, all turning the same amount.&#x27; Drawing it on the board for them is fine; the layer rule is the part that matters.</p>
+<p>Child says: &#x27;Why are these called hexagonal?&#x27;<br>Good. &#x27;Because the dots arrange in hexagons. Same logic as triangular and square.&#x27;</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Bengaluru classroom, a child who had been quiet for two periods suddenly said during the hexagonal activity: &#x27;Each new layer adds 6 more than the one before.&#x27; The teacher wrote the sentence on the board without confirming it. Three other children immediately grabbed their beads to test it. That verification moment - children checking each other&#x27;s rule - was more powerful than any teacher confirmation could have been. By the end of the period, the class had extended the sequence to 91 and 127 by their own checking. The teacher&#x27;s note: pausing to confirm a rule, even a correct one, would have shut down the verification.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Predict the 7th hexagonal number without drawing. Then draw to check.</p>
+<p>Writing support<br>The next hexagonal number is _____. The rule is: each layer adds _____ more than the layer before.</p>
+<p>Go deeper<br>What if we tried pentagonal numbers (5-sided)? Octagonal? Look at NCERT pp.5 hint, or invent your own picture.</p>
+<p>Needs a start<br>Draw 1, then 7 (one centre + six around). Count 7. Then draw the next layer one dot at a time.</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Figure-it-Out Q5 (pp.5-6): pictorial visualisations of powers of 2 and powers of 3. Children attempt their own pictures; then look at the te...</div>
+      <div class="summary-meta"><span class="pill tag">Elaborate</span><span class="pill">Part of a period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Figure-it-Out Q5 (pp.5-6): pictorial visualisations of powers of 2 and powers of 3. Children attempt their own pictures; then look at the textbook&#x27;s branching tree (p.6).</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child draws 1, 2, 4, 8 as four rows of growing length.<br>Good. &#x27;How is this showing the doubling?&#x27; Each row is twice the previous. Good visualisation.</p>
+<p>Child says: &#x27;I can draw powers of 2 but not powers of 3.&#x27;<br>Fair. &#x27;Try this: at each step, instead of doubling, triple.&#x27; One dot becomes three. Three become nine. Nine become twenty-seven.</p>
+<p>Child says: &#x27;Powers of 2 grow really fast.&#x27;<br>Yes. &#x27;How fast?&#x27; By 16 you are at 65536. Worth a brief detour.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Hyderabad class, when asked to visualise powers of 2, one boy folded a sheet of paper in half repeatedly. After 7 folds, he could not fold any more. He counted: &#x27;After 7 folds it should be 128 layers. The paper is too thick.&#x27; The teacher let him share. The class spent five minutes on the question of why a piece of paper cannot be folded more than about 7 times. The teacher said the paper-folding analogy did more for the class&#x27;s grasp of exponential growth than any drawing on the board.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Try the paper-folding test at home. How many times can you fold a sheet of paper in half? Bring back the number and your guess for why folding stops.</p>
+<p>Writing support<br>My picture for powers of 2 shows _____ at each step. Word bank: doubles, splits, twice, branch.</p>
+<p>Go deeper<br>Powers of 2 are the basis of how computers count. Find one place in your home where you might see a power of 2 (memory size, file size, etc.).</p></div>
+    </div>
+  </div>
+</details>
+
+<div class="concept-check" data-searchable><p>Concept Check<br>p.5 (Figure-it-Out Q3 and Q4)<br>Q3: Show that 36 is both triangular and square by drawing.<br>Tests: Whether the multiple-representation idea has landed.<br>Good response: Two clear drawings - a triangle of 8 rows (1+2+3+4+5+6+7+8) and a 6-by-6 square. Optional: child writes &#x27;it is the same 36 in two pictures&#x27;.<br>Partial response: One drawing only, or correct numbers but no awareness that it is the SAME number wearing two faces. Worth returning to in Section 1.6.</p>
+<p>Q4: Find the next hexagonal number after 37 and explain.<br>Tests: Whether the layer-by-layer rule (each layer adds 6 more than the previous) has been seen.<br>Good response: 61. Reason: the increments go 6, 12, 18, 24. After 37 you add 24, which gives 61. OR: a layer drawing.<br>Partial response: 49 or 55 (assumes constant increment). The &#x27;each layer adds 6 more&#x27; rule has not been seen.</p></div>
+</div>
+
+
+<div data-section="sec-4-section-1-4-relations-among-nu" class="card">
+  <h2>SECTION 1.4: Relations among Number Sequences</h2>
+  <div><span class="pill tag">Core</span><span class="pill">pp. 6-9</span><span class="pill">2 periods of 40 min</span></div>
+  <p style="color:var(--muted);font-size:14px;margin:6px 0 0">Concept: Number sequences are related. The sum of the first n odd numbers equals n squared - and a picture (the L-shape partition) shows WHY.</p>
+  <div class="section-thinking" data-searchable><strong>Section thinking.</strong> <p>Section 1.4 is the conceptual heart of the chapter. It does the most work in shifting children from &#x27;I notice a pattern&#x27; to &#x27;I can show why the pattern must hold&#x27;. The main move is: add up odd numbers, watch square numbers appear, then partition a square grid into L-shapes to see why this MUST happen for every size of square.</p>
+<p>The slow reveal is the most important Engage move in the chapter. Write the rows one at a time, with 20 seconds of silence between: 1 = 1; 1 + 3 = 4; 1 + 3 + 5 = 9; 1 + 3 + 5 + 7 = 16; 1 + 3 + 5 + 7 + 9 = 25. By the third or fourth row, several children will have spotted the squares. The silence is what protects this discovery.</p>
+<p>The L-shape partition (p.7) is the proof. A 6 by 6 square can be decomposed into nested L-shapes containing 1, 3, 5, 7, 9, 11 dots respectively. Because the same partition works for ANY size square, the pattern holds for every n. This is the chapter&#x27;s first encounter with the idea of a proof - that a picture can show something must hold in every case, not just the cases we have checked.</p>
+<p>The &#x27;adding up and down&#x27; pattern (p.7) gives the same square numbers by a different route: 1+2+3+...+n+...+3+2+1 = n squared. The picture for this is also worth working out (Q1 of the Figure-it-Out on p.8).</p>
+<p>The Figure-it-Out box has 9 questions, several of them Try This. The important ones are Q1 (the up-and-down picture), Q2 (the n=100 case by imagining the picture), Q5 (consecutive triangular numbers add to squares), and Q8 (sums of hexagonal numbers and the cube picture). Q8 connects back to the cube observation in Section 1.3.</p>
+<p>A few things help this section land:<br>1. The slow reveal needs the silence. Children who blurt out answers in the first 5 seconds remove the discovery for everyone else. Worth saying upfront: &#x27;this is a 20-second-of-silence moment&#x27;.<br>2. The L-shape picture must be drawn live, not shown as a slide. Drawing one L at a time, on a 6 by 6 grid, with the count (1, 3, 5, 7, 9, 11) called out for each L, is the sequence that lands.<br>3. The phrase &#x27;because we can do this for ANY size of square&#x27; is what makes the picture a proof rather than a demonstration. Saying this phrase, at least once, in the closing of Period 1 of this section, is non-negotiable.</p></div>
+  
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Slow reveal hook (p.6 opening). Write each line on the board with 20 seconds of silence between: 1 = 1; 1 + 3 = 4; 1 + 3 + 5 = 9; 1 + 3 + 5 ...</div>
+      <div class="summary-meta"><span class="pill tag">Engage</span><span class="pill">Part of a period (10-15 min)</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Slow reveal hook (p.6 opening). Write each line on the board with 20 seconds of silence between: 1 = 1; 1 + 3 = 4; 1 + 3 + 5 = 9; 1 + 3 + 5 + 7 = 16; 1 + 3 + 5 + 7 + 9 = 25; 1 + 3 + 5 + 7 + 9 + 11 = 36. Children watch.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child blurts out: &#x27;They are squares!&#x27; at line 3.<br>Hold gently. &#x27;You may be right. Wait until I have written all six lines, then we will talk.&#x27; Sometimes a child needs reminding once or twice.</p>
+<p>Child says: &#x27;It will not always be squares.&#x27;<br>Excellent. &#x27;How could we test it?&#x27; Either compute the next sum (1+3+5+7+9+11+13) or trust the pattern. Both moves are useful.</p>
+<p>Child says: &#x27;I do not see anything.&#x27;<br>&#x27;Look at the right-hand sides only. 1, 4, 9, 16, 25, 36. Have you seen these numbers before?&#x27; Yes - in Section 1.3.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Bengaluru classroom, after the slow reveal, a child said: &#x27;A pattern proven for 6 cases might fail at 7.&#x27; The teacher wrote this on the board: &#x27;When is a pattern proven forever?&#x27; That question - which the textbook does not ask explicitly - stayed live for the rest of the chapter. It is the first seed of what becomes mathematical proof in later years. The teacher said the child&#x27;s challenge made the L-shape picture, when it arrived in the next activity, feel earned rather than given. The class needed a reason. The picture provided one.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>At home, write the next four rows of the pattern (lines 7-10). Verify each one: does the sum still equal a square?</p>
+<p>Writing support<br>I notice that _____. The pattern seems to be _____. Word bank: square, odd, sum, equal, n times n.</p>
+<p>Go deeper<br>Is the sum of the first n EVEN numbers also a perfect square? Test it. (No - it is n times n+1. The square pattern is unique to odd numbers. Why?)</p>
+<p>Needs a start<br>Look at the right-hand side numbers only: 1, 4, 9, 16, 25, 36. Say each one as &#x27;something times something.&#x27; 1=1x1, 4=2x2, ...</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Picture proof (p.7). Draw a 6 by 6 grid of dots on the board. Partition it live into nested L-shapes. Each L holds 1, 3, 5, 7, 9, 11 dots. D...</div>
+      <div class="summary-meta"><span class="pill tag">Explain</span><span class="pill">1 period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Picture proof (p.7). Draw a 6 by 6 grid of dots on the board. Partition it live into nested L-shapes. Each L holds 1, 3, 5, 7, 9, 11 dots. Discuss why this works for any size square.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child says: &#x27;But what if I draw the L-shapes wrong?&#x27;<br>&#x27;Try drawing them. Where does the next L go?&#x27; Self-correction follows when the L-shape has to wrap around the existing square.</p>
+<p>Child says: &#x27;Why do the L-shapes hold odd numbers?&#x27;<br>Beautiful question. &#x27;Look at the L wrapping around a 2 by 2 square. How many dots are in the L?&#x27; 3. &#x27;Wrapping around a 3 by 3?&#x27; 5. &#x27;The L always has the next odd number, because each L adds two sides plus the corner dot.&#x27; Worth a sketch.</p>
+<p>Child says: &#x27;I can see the picture, but how do I know it works for 100?&#x27;<br>&#x27;Imagine the same picture, but with 100 L-shapes. Each L has 1, 3, 5, ..., 199 dots. The total is 100 by 100 = 10000.&#x27; The imagining is the move.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>The exit reflection from one class in Ahmedabad: &#x27;I noticed the pattern in 2 seconds. Understanding why it works took me 20 minutes.&#x27; The teacher wrote both on the board at the end of the period and asked: &#x27;Which feels more like mathematics to you now?&#x27; The class was usually split. That split is worth discussing. The teacher said the children&#x27;s framing - noticing fast vs reasoning slow - was the chapter&#x27;s lesson in 36 words. Several children later wrote that the L-shape picture had been the moment maths started feeling different from earlier grades.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>At home, draw the L-shape proof for a 4 by 4 square. Show how the four L-shapes contain 1, 3, 5, 7 dots and sum to 16.</p>
+<p>Writing support<br>The L-shape picture shows that 1+3+5+7+9+11 = _____. This works because _____. Word bank: square, partition, every, n by n.</p>
+<p>Go deeper<br>Use the L-shape idea to argue that the sum of the first 100 odd numbers is 10000 (without computing each odd number).</p>
+<p>Needs a start<br>Draw a 4 by 4 grid of dots. Mark the top-left dot. Now wrap an L of 3 dots around it. Now an L of 5. Then 7. Count.</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Adding up and down (p.7). Slow reveal: 1=1; 1+2+1=4; 1+2+3+2+1=9; 1+2+3+4+3+2+1=16; 1+2+3+4+5+4+3+2+1=25. Children find the picture.</div>
+      <div class="summary-meta"><span class="pill tag">Explore</span><span class="pill">Part of a period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Adding up and down (p.7). Slow reveal: 1=1; 1+2+1=4; 1+2+3+2+1=9; 1+2+3+4+3+2+1=16; 1+2+3+4+5+4+3+2+1=25. Children find the picture.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child says: &#x27;It is the same answer as before. Just a different way of writing.&#x27;<br>Yes. &#x27;Both 1+3+5+7 and 1+2+3+2+1 give 16. Why?&#x27; Because both decompose the same 4 by 4 square, but along different lines.</p>
+<p>Child draws a staircase up and down.<br>Good. &#x27;Can you rearrange the steps to make a square?&#x27; Some children see this immediately; others need to physically move counters.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Pune classroom, two children worked together on the up-and-down picture. They built it with 25 chana arranged as 1+2+3+4+5+4+3+2+1 in nine rows. Then one of them said: &#x27;If we slide the bottom four rows up to the right, we get a 5 by 5 square.&#x27; She demonstrated with the chana. The class crowded around. The teacher photographed the rearrangement and put it on the wall. Several other children tried the same move with 1+2+3+2+1 = 9 (a 3 by 3 square) and confirmed it. The teacher said the move - rearranging counters to convert one shape into another - was the moment the class understood that two pictures of the same number could be related, not just coexisting.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Find a picture for 1+2+3+...+99+100+99+...+3+2+1. Use Q2 of the Figure-it-Out box. The answer should be 100 squared = 10000.</p>
+<p>Writing support<br>1+2+3+4+5+4+3+2+1 = _____. The picture shows it is _____ by _____.</p>
+<p>Go deeper<br>What if the sequence went only up: 1+2+3+4+5? What number do you get? (15, the 5th triangular number.) Q4 of the Figure-it-Out asks this.</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Figure-it-Out Q3-Q9 (pp.8-9). Class works through the questions, with Q3 (sums of all 1&#x27;s), Q4 (sums of counting numbers), Q5 (consecutive t...</div>
+      <div class="summary-meta"><span class="pill tag">Elaborate</span><span class="pill">1 period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Figure-it-Out Q3-Q9 (pp.8-9). Class works through the questions, with Q3 (sums of all 1&#x27;s), Q4 (sums of counting numbers), Q5 (consecutive triangular numbers), Q6 (sums of powers of 2 plus 1), Q7 (6 times triangular plus 1), Q8 (sums of hexagonal numbers, picture of a cube), Q9 (find your own pattern).</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Q5: &#x27;Wait, 1+3 = 4, 3+6 = 9, 6+10 = 16. These are squares!&#x27;<br>Strong noticing. &#x27;Can you draw why? Two triangles fitting together to make a square?&#x27; Show the rotation of one triangle.</p>
+<p>Q8: &#x27;How can adding hexagons make a cube?&#x27;<br>Hard question. &#x27;Look at a cube from one corner. Each diagonal slice is a hexagon. Stack the slices.&#x27; Worth a clay or paper demo if available.</p>
+<p>Q6: &#x27;Why does adding 1 to 1+2+4+8 give 16, not 15+1?&#x27;<br>&#x27;Look: 1+2+4+8 = 15. Add 1 = 16 = 2 to the 4th power. The pattern is: sum of first n powers of 2 is one less than the next power of 2.&#x27;</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Mumbai classroom, while doing Q8, a child held up a folded paper cube she had made and rotated it slowly. &#x27;I can see the hexagon when I look down the diagonal.&#x27; The teacher passed the cube around. Each child looked down the corner. By the end of the period, eight children had folded their own paper cubes and confirmed the hexagonal cross-section. One child said: &#x27;A cube is just hexagons stacked, but you cannot see them until you rotate it.&#x27; The teacher said the physical cube did more for the class&#x27;s grasp of Q8 than any drawing could have.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Pick any sequence from Table 1. Find a relation it has with another sequence. Draw a picture if you can.</p>
+<p>Writing support<br>When I add _____, I get _____. The picture explains this because _____.</p>
+<p>Go deeper<br>Q9 Try This: invent your own sum-or-difference relation between two sequences in Table 1. Test it for 4 cases. Draw a picture if possible.</p>
+<p>Needs a start<br>Pick Q5 (consecutive triangular numbers add to squares). Draw triangle of 3, then triangle of 6 next to it. Rotate one. Do they make a square?</p></div>
+    </div>
+  </div>
+</details>
+
+<div class="concept-check" data-searchable><p>Concept Check<br>p.8 (Figure-it-Out Q1, Q2, Q5)<br>Q1: Find a pictorial explanation for why adding counting numbers up and down gives square numbers.<br>Tests: Whether the diagonal-of-square or staircase-rearrangement picture has been seen.<br>Good response: A drawing showing that 1+2+3+2+1 dots can be arranged into a 3 by 3 square. Multiple correct pictures exist.<br>Partial response: Restates the equality numerically without a picture. The &#x27;a picture can explain it&#x27; move has not been internalised.</p>
+<p>Q2: Value of 1 + 2 + 3 + ... + 99 + 100 + 99 + ... + 3 + 2 + 1.<br>Tests: Whether the n-squared pattern can be applied without computing.<br>Good response: 10000, because the up-and-down sum gives n squared, and the middle term is 100, so n=100 and 100 squared = 10000.<br>Partial response: Tries to add term by term, or guesses. The pattern has not been used as a tool.</p>
+<p>Q5: What happens when you add pairs of consecutive triangular numbers (1+3, 3+6, 6+10, 10+15)?<br>Tests: Whether children can find AND explain a relation between sequences.<br>Good response: Squares (4, 9, 16, 25). Picture: two consecutive triangular numbers fit together (one rotated) to form a square. Optional: the squares are 2 squared, 3 squared, 4 squared, 5 squared.<br>Partial response: Notices the squares but cannot explain. Or computes correctly without seeing the connection.</p></div>
+</div>
+
+
+<div data-section="sec-5-section-1-5-patterns-in-shapes" class="card">
+  <h2>SECTION 1.5: Patterns in Shapes</h2>
+  <div><span class="pill tag">Core-flexible</span><span class="pill">pp. 9-11</span><span class="pill">1 period of 40 min</span></div>
+  <p style="color:var(--muted);font-size:14px;margin:6px 0 0">Concept: Shape sequences are another basic type of pattern. Table 3 shows five: regular polygons, complete graphs, stacked triangles, stacked squares, Koch snowflake.</p>
+  <div class="section-thinking" data-searchable><strong>Section thinking.</strong> <p>Section 1.5 moves from numbers to shapes. The pedagogical move is the same as Sections 1.2 and 1.3: notice the rule for change, predict the next, and describe in your own words. The five shape sequences in Table 3 are: regular polygons (triangle, quadrilateral, pentagon, hexagon, ..., decagon - the &#x27;regular&#x27; means equal sides and equal angles), complete graphs (K2 through K6 - sets of dots with every pair connected), stacked triangles, stacked squares, and the Koch snowflake.</p>
+<p>Three of these are familiar in disguise: regular polygons just add one side at each step. Stacked triangles and stacked squares grow by adding rows of small shapes. Two are less familiar: complete graphs (Kn has n dots with every pair joined - so K3 is a triangle, K4 has 6 lines, K5 has 10 lines, K6 has 15 lines), and the Koch snowflake (each line segment becomes a &#x27;speed bump&#x27; of four shorter segments at each iteration).</p>
+<p>The Koch snowflake is named after Helge von Koch (Swedish mathematician, 1904). Its remarkable property: the perimeter grows without bound at each iteration, while the shape stays inside a fixed circle. This is a famous early example of a fractal. A one-line aside is enough; the Q1.6.5 follow-up does the deeper work.</p>
+<p>Q2 of this section&#x27;s Figure-it-Out has a deliberate trick: &#x27;Can you draw the next shape?&#x27; For some sequences, yes (regular polygons, stacked shapes). For Koch snowflake, the next iteration becomes very small very quickly - children typically draw it &#x27;partially&#x27;, as the textbook acknowledges. For complete graphs, K7 has 21 lines and gets visually messy. Drawability itself is a pattern.</p>
+<p>A few things help this section land:<br>1. Try not to give the names &#x27;pentagon&#x27;, &#x27;hexagon&#x27; first. The regular-polygons row in Table 3 lets children name them by counting sides; the textbook gives the name in 1.6.<br>2. The complete-graphs row is the unfamiliar one. Drawing K2, K3, K4 live, with the count of lines (1, 3, 6) called out, lets the triangular-numbers connection become visible to those who notice.<br>3. The Koch snowflake works best with a slow demonstration: a triangle, then each side replaced by a &#x27;bump&#x27;. The third iteration is enough to show the trend; the fourth is too small to draw freehand.</p></div>
+  
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Hook (bridges into Table 3). Show on the board: triangle, square, pentagon, hexagon. Ask: &#x27;What is the next shape? Why?&#x27; Let children descri...</div>
+      <div class="summary-meta"><span class="pill tag">Engage</span><span class="pill">Part of a period (10 min)</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Hook (bridges into Table 3). Show on the board: triangle, square, pentagon, hexagon. Ask: &#x27;What is the next shape? Why?&#x27; Let children describe.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child draws the next shape with sides of different lengths.<br>Hold. &#x27;Look at the regular hexagon. Are the sides all the same?&#x27; Yes. &#x27;Try again.&#x27; Free-hand drawing is hard; that is fine.</p>
+<p>Child says: &#x27;A circle. Because if you keep adding sides, eventually it becomes a circle.&#x27;<br>Worth holding. &#x27;Tell me more. How many sides until it becomes a circle?&#x27; Many. The class&#x27;s debate becomes the activity.</p>
+<p>Child says: &#x27;I do not know the names of the shapes after hexagon.&#x27;<br>&#x27;You do not need to. The pattern is in the number of sides. The names are in the textbook on p.10.&#x27;</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Delhi classroom, when the teacher asked for the next shape after a hexagon, a child drew a circle and argued: &#x27;If you keep adding sides it eventually becomes a circle.&#x27; The teacher wrote his claim on the board without evaluating it. This is mathematically meaningful - it prefigures the idea of a limit in calculus. The class debated for five minutes. The teacher said: &#x27;File that idea away. It comes back in much later mathematics.&#x27; The child&#x27;s name went on the board next to the claim. Three months later, in the chapter on circles, the teacher pointed back to the claim. The child remembered the moment immediately.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Find a regular polygon you have seen in your home or neighbourhood (a tile, a window, a sign). How many sides? Bring a sketch.</p>
+<p>Writing support<br>The next shape is _____. The rule is: each shape has _____ side(s) more.</p>
+<p>Go deeper<br>What shape do you get if you draw a regular polygon with 100 sides? With 1000? Where does the &#x27;circle&#x27; answer come from?</p>
+<p>Needs a start<br>Count the sides of each shape. 3, 4, 5, 6. The next number is...?</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Open Table 3 (p.10). Children copy each row in their notebook and draw the next shape (Figure-it-Out Q1 and Q2). Discuss the rule for each.</div>
+      <div class="summary-meta"><span class="pill tag">Explore</span><span class="pill">1 period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Open Table 3 (p.10). Children copy each row in their notebook and draw the next shape (Figure-it-Out Q1 and Q2). Discuss the rule for each.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child for K6: draws six dots and gets confused with which lines to draw.<br>&#x27;How many lines does K3 have? K4? K5? Look for the pattern.&#x27; 1, 3, 6, 10, 15. The child can predict K6 has 15 lines, even before drawing.</p>
+<p>Child for stacked triangles: counts only the upward triangles.<br>Hold. &#x27;Are there any other triangles in your picture?&#x27; The downward-pointing ones often get missed. Q1.6.4 hangs on this.</p>
+<p>Child for Koch snowflake: &#x27;I cannot draw the next one, the lines are too small.&#x27;<br>Genuine and correct. &#x27;The rule is the same: replace each line with a bump. The shape gets more detailed. Drawing it perfectly gets impossible.&#x27; This is part of the answer to Q2.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>A child in Hyderabad wrote at the end of the Koch snowflake activity: &#x27;I can describe Koch Snowflake in words perfectly. I cannot draw it perfectly. Does that mean I understand it?&#x27; The teacher read the question aloud. After a long silence, another child said: &#x27;Understanding a rule and being able to carry it out are two different things.&#x27; That distinction - between understanding the rule and being able to execute it - became the closing reflection of the period. The teacher said the question, framed by a 12-year-old, was as deep as anything in the chapter.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Look up the Koch snowflake online (with permission). Watch a short video showing 5-6 iterations. Bring back ONE thing that surprised you.</p>
+<p>Writing support<br>The rule for the _____ sequence is _____. The next shape has _____. Word bank: regular polygon, complete graph, stacked, snowflake, sides, lines, triangles, squares.</p>
+<p>Go deeper<br>K7 has how many lines? K10? K100? (Triangular number n(n-1)/2 - though children may just use the increment rule.)</p>
+<p>Needs a start<br>Pick the regular polygons row only. Draw a heptagon (7 sides). Then move to the next row.</p></div>
+    </div>
+  </div>
+</details>
+
+<div class="concept-check" data-searchable><p>Concept Check<br>p.11 (Figure-it-Out Q1 and Q2)<br>Q1: Recognise the pattern in each sequence in Table 3.<br>Tests: Whether children can articulate the rule for change in each shape sequence.<br>Good response: Five rules in their own words. Regular polygons: add a side. Complete graphs: add a dot, draw lines to all others. Stacked triangles/squares: add a row. Koch snowflake: each line becomes a bump.<br>Partial response: Three rules right, two confused. The complete-graphs and Koch ones are usually the unfamiliar ones.</p>
+<p>Q2: Draw the next shape in each sequence. Why or why not?<br>Tests: Whether children recognise that drawability itself varies across sequences.<br>Good response: Heptagon for regular polygons, K7 for complete graphs (with 21 lines), one more row for stacked shapes, partial drawing for Koch (with explanation that lines get too small).<br>Partial response: Draws all five but loses the Koch detail, or skips the complete graph because it gets messy.</p></div>
+</div>
+
+
+<div data-section="sec-6-section-1-6-relation-to-number" class="card">
+  <h2>SECTION 1.6: Relation to Number Sequences</h2>
+  <div><span class="pill tag">Core</span><span class="pill">pp. 11-12</span><span class="pill">1 period of 40 min</span></div>
+  <p style="color:var(--muted);font-size:14px;margin:6px 0 0">Concept: Shape sequences GENERATE number sequences. Each shape sequence has a number sequence hidden inside it - revealed by counting something.</p>
+  <div class="section-thinking" data-searchable><strong>Section thinking.</strong> <p>Section 1.6 is the integrating section. It closes the loop opened in Section 1.2: number sequences and shape sequences are not separate topics but two faces of the same idea. Each shape sequence in Table 3 generates one or more number sequences, depending on what you count (sides, corners, lines, little triangles, line segments).</p>
+<p>The five Figure-it-Out questions walk children through the connections. Q1: regular polygons - sides give counting numbers from 3 (3, 4, 5, 6, 7, ...). Corners give the same sequence (because in a closed polygon, sides equals corners). Q2: complete graphs - lines give 1, 3, 6, 10, 15 (triangular numbers). Q3: stacked squares - little squares give 1, 4, 9, 16 (square numbers). Q4: stacked triangles - little triangles give either triangular or square numbers depending on what you count (the trick of the chapter). Q5: Koch snowflake - segments give 3, 12, 48, 192 (3 times powers of 4).</p>
+<p>The deepest move is Q4. If you count only upward-pointing little triangles in the stacked triangle, you get triangular numbers. If you count both upward AND downward, you get square numbers. The sequence depends on what you count - which is a deep idea about perspective in mathematics. The Chennai anecdote captures the moment.</p>
+<p>Q1 is also worth a sustained discussion: WHY do sides equal corners? Because the polygon is closed - every side ends at a corner, and every corner has exactly two sides meeting. This is the chapter&#x27;s second proof, simpler than the L-shape, but the same kind of move: a structural argument that holds for every n.</p>
+<p>A few things help this section land:<br>1. Set up the board as two columns: SHAPES on the left, NUMBERS on the right. Each shape sequence gets matched to its number sequence. By the end of the period, the board is the chapter&#x27;s summary.<br>2. Q4 (stacked triangles) is the question to slow down on. Two children counting differently and getting different answers IS the lesson. Hold the disagreement; do not resolve it quickly.<br>3. The closing reflection of the chapter belongs here. &#x27;At the start, we said maths is the search for patterns and explanations. Now you have done both. What does that mean to you?&#x27; Children&#x27;s written responses to this question are often the chapter&#x27;s most honest evidence of learning.</p></div>
+  
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Hook (bridges into Section 1.6). Set up a two-column board: SHAPES on the left | NUMBERS on the right. Place each shape sequence card on the...</div>
+      <div class="summary-meta"><span class="pill tag">Engage</span><span class="pill">Part of a period (10-15 min)</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Hook (bridges into Section 1.6). Set up a two-column board: SHAPES on the left | NUMBERS on the right. Place each shape sequence card on the left. Children call out which number sequence belongs on the right.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child says: &#x27;Stacked squares give 4, 9, 16 because squares.&#x27;<br>Good. &#x27;And the first one?&#x27; 1 (a single square). Square numbers complete.</p>
+<p>Child says: &#x27;Complete graphs - I cannot tell what to count.&#x27;<br>&#x27;Count the lines. K2 has 1 line. K3 has 3 lines. K4 has 6.&#x27; The triangular pattern emerges.</p>
+<p>Child says: &#x27;Why is one shape giving one number sequence?&#x27;<br>&#x27;Because the rule for the shape determines what we are counting. Different counts give different numbers.&#x27; This is exactly the Q4 point coming.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Pune classroom, while doing this matching, a child said: &#x27;The shapes are just numbers in disguise.&#x27; The teacher asked: &#x27;What do you mean by disguise?&#x27; The child said: &#x27;You cannot see the number until you count something. Then the number appears.&#x27; That description - numbers hidden inside shapes, revealed by counting - is exactly what Section 1.6 is. The teacher wrote the sentence above the board and used it as the section&#x27;s running title. By the end of the period, several children had picked their own shapes (a tiled floor, a brick wall, a pinecone) and &#x27;revealed&#x27; the number inside.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Pick a real-world shape pattern (steps, tiles, beads). What number sequence is hiding inside it? Bring a sketch and the sequence.</p>
+<p>Writing support<br>The shape sequence _____ gives the number sequence _____ when I count _____. Word bank: sides, corners, lines, squares, triangles, segments.</p>
+<p>Go deeper<br>Find a number sequence from Table 1 that DOES NOT correspond to any shape sequence in Table 3. (Powers of 2, Virahanka are candidates - though both have shape representations the chapter does not show.)</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Figure-it-Out Q1-Q3 (p.11). Q1: regular polygons - sides AND corners. Q2: complete graphs - lines. Q3: stacked squares - little squares. Chi...</div>
+      <div class="summary-meta"><span class="pill tag">Explore</span><span class="pill">Part of a period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Figure-it-Out Q1-Q3 (p.11). Q1: regular polygons - sides AND corners. Q2: complete graphs - lines. Q3: stacked squares - little squares. Children work in pairs.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Q1: &#x27;Sides and corners always match.&#x27;<br>Good. &#x27;Why?&#x27; If a child says &#x27;because the polygon closes&#x27;, they have given a structural reason. Strong.</p>
+<p>Q2: &#x27;I counted K5 and got 8 lines.&#x27;<br>Hold. &#x27;Try again. Each pair of dots needs one line. With 5 dots, how many pairs?&#x27; Counting pairs of 5 things: 4+3+2+1 = 10.</p>
+<p>Q3: &#x27;I counted only the squares around the edge.&#x27;<br>&#x27;Look at the inside too. The 4-by-4 has 16 little squares - 4 rows of 4.&#x27;</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Bengaluru classroom doing Q2, two children disagreed about K5. One had counted 8 lines, the other 10. Instead of telling them the answer, the teacher asked them to draw K5 on the board side by side. The class watched. The 8-line drawing was missing two lines (between two specific pairs of dots). The teacher said: &#x27;You both drew the same shape. One of you missed two lines. The pattern says K5 should have 10. Let us check by counting pairs of dots.&#x27; 4 + 3 + 2 + 1 = 10. The class verified. The child who had drawn 8 said: &#x27;I see now. I missed the diagonals.&#x27; The teacher kept both drawings on the board: the right answer and the right path to it.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>K7 has how many lines? K10? Use the increment rule (n-1 each time) or count pairs.</p>
+<p>Writing support<br>Q1: Sides equal corners because _____. Q2: K_n has _____ lines because each dot connects to _____ others. Q3: An n by n stacked square has _____ little squares.</p>
+<p>Go deeper<br>Q2 connection: lines in Kn are 1, 3, 6, 10, ... - triangular numbers. WHY are they triangular? Because adding 1, 2, 3, 4, 5 dots one at a time means each new dot adds (number-of-existing-dots) lines.</p>
+<p>Needs a start<br>Q1: Count sides on the triangle (3) and corners (3). Quadrilateral: sides 4, corners 4. Pattern: same.</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Figure-it-Out Q4-Q5 (p.12). Q4: stacked triangles - which number sequence? (TRY THIS: it depends on what you count.) Q5: Koch snowflake segm...</div>
+      <div class="summary-meta"><span class="pill tag">Elaborate</span><span class="pill">Part of a period</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Figure-it-Out Q4-Q5 (p.12). Q4: stacked triangles - which number sequence? (TRY THIS: it depends on what you count.) Q5: Koch snowflake segments.</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child for Q4: &#x27;I count 10 small triangles in stack-of-4.&#x27;<br>&#x27;How many did you count? 10. Are there only upward triangles? Look again - there are downward ones too.&#x27; Worth holding the difference.</p>
+<p>Q4: Two children, two answers. &#x27;They are both right. It depends on what they counted.&#x27;<br>Strong move - if a third child says this without prompting, even better.</p>
+<p>Q5: &#x27;How many lines in the Koch after 10 iterations?&#x27;<br>&#x27;3 times 4 to the 10th power. That is 3 times 1048576 = over 3 million.&#x27; Children are usually astonished.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>In a Chennai classroom doing Q4, a child counted only upward triangles in stacked triangles and got 1, 3, 6, 10 - triangular numbers. Another child counted both upward and downward and got 1, 4, 9, 16 - square numbers. A third child watching said: &#x27;They are both right. It depends on which triangles you count.&#x27; That observation - that the sequence you get depends on what you count - became the chapter&#x27;s closing line. The teacher said the third child had seen something most adults would have missed: that mathematical objects can answer different questions depending on how you ask them.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>Do the same exercise on stacked squares: are there both upward and downward small squares? (No - only one orientation. The square sequence is unambiguous.) Why does the triangle sequence have two answers and the square sequence only one?</p>
+<p>Writing support<br>If I count _____, I get _____ numbers. If I count _____, I get _____ numbers. Word bank: upward, downward, both, triangular, square.</p>
+<p>Go deeper<br>The Koch snowflake&#x27;s perimeter grows forever. Does its area grow forever? (No - the area stays bounded, even though the perimeter is infinite. This is the famous &#x27;finite area, infinite perimeter&#x27; surprise.)</p></div>
+    </div>
+  </div>
+</details>
+
+
+<details data-searchable>
+  <summary>
+    <div>
+      <div>Closing reflection (chapter end). Re-read the summary on p.12. Children write 3-4 sentences in their notebook: what is mathematics now, afte...</div>
+      <div class="summary-meta"><span class="pill tag">Evaluate</span><span class="pill">Part of a period (10-15 min)</span></div>
+    </div>
+    <span class="chev"></span>
+  </summary>
+  <div class="detail-body">
+    <div class="activity-grid">
+      <div class="field full"><h4>Activity</h4><p>Closing reflection (chapter end). Re-read the summary on p.12. Children write 3-4 sentences in their notebook: what is mathematics now, after this chapter? What changed?</p></div><div class="field"><h4>What children say or do
+What tends to help</h4><p>Child writes: &#x27;Mathematics is patterns and why.&#x27;<br>Strong. The two-part definition has landed. Worth highlighting in the share.</p>
+<p>Child writes: &#x27;I still think mathematics is sums.&#x27;<br>Hold. &#x27;Did you notice patterns in this chapter? Did we explain any of them?&#x27; Specific examples (the L-shape, 36 in two pictures, hexagonal layers) help.</p>
+<p>Child writes: &#x27;Mathematics is hard.&#x27;<br>Acknowledge. &#x27;It is. But which part felt hardest? And which felt most interesting?&#x27; The distinction is worth drawing out.</p></div><div class="field"><h4>From the classroom
+(tap to expand in app)</h4><p>From the classroom<br>The most powerful chapter-end reflection came from a quiet child in Bengaluru who wrote: &#x27;At the start I thought patterns were just things that repeat. Now I think a pattern is a rule that works forever - and explaining why it works is the harder and more interesting part.&#x27; That sentence captures the entire chapter&#x27;s learning arc in 36 words. The teacher read it aloud. Several other children adjusted their own reflections after hearing it. The teacher kept the sentence on the wall for the rest of the term and quoted it back when later chapters asked similar &#x27;why does this hold?&#x27; questions.</p></div><div class="field full"><h4>Extension + Writing support + Differentiation</h4><p>Extension<br>At home, find one pattern in your life and try to write WHY it happens. Bring it to class for the next chapter.</p>
+<p>Writing support<br>Now I think mathematics is _____. The biggest change for me is _____. One thing I understand now is _____.</p>
+<p>Go deeper<br>Pick the question from this chapter that you found hardest. Write what made it hard, and what (if anything) made it click.</p>
+<p>Needs a start<br>Look back at your Section 1.1 definition (Q1 of that section&#x27;s concept check). Write the new version next to it.</p></div>
+    </div>
+  </div>
+</details>
+
+<div class="concept-check" data-searchable><p>Concept Check<br>p.11-12 (Figure-it-Out Q1, Q4, and chapter summary)<br>Q1 (p.11): Sides and corners of regular polygons - same number sequence?<br>Tests: Whether children can articulate the structural reason (closed polygon, side ends at a corner).<br>Good response: Yes - both give 3, 4, 5, 6, .... Reason: in a closed polygon, every side ends at exactly one corner and every corner has exactly two sides meeting. So sides equals corners.<br>Partial response: &#x27;Yes, they are the same&#x27; without a reason. The &#x27;why&#x27; has not been articulated; the structural argument has not landed.</p>
+<p>Q4 (p.12): Stacked triangles - which number sequence?<br>Tests: Whether children recognise that the sequence depends on what you count.<br>Good response: Two answers - triangular if counting upward only, square if counting both upward and downward. Optional: &#x27;the sequence depends on what you count.&#x27;<br>Partial response: One answer, often without specifying what was counted. The depends-on-what-you-count idea has not been seen.</p>
+<p>Q (chapter): What is one pattern from this chapter you can explain WHY it works?<br>Tests: Whether the noticing-to-explaining shift has happened.<br>Good response: The L-shape proof (sum of odd numbers is a square), or the consecutive triangulars adding to squares, or the sides-equal-corners argument. Child names the pattern AND gives the reason.<br>Partial response: Names a pattern but cannot explain why. The pattern half has landed; the explanation half is still in progress.</p></div>
+</div>
+
+    </div>
+
+    <div data-pane="reference" class="hidden">
+      <div class="card" data-searchable><h2>Let's Revise: highlighted questions</h2><p>This chapter does not have a separate &#x27;Let&#x27;s Revise&#x27; set at the end. The Figure-it-Out questions in each section serve that role. The questions below are the ones worth giving sustained attention to beyond a tick or cross. Each one tests whether the noticing-to-explaining shift has happened, or whether a specific misconception has been resolved.</p>
+<p>Q1.4.1 (the up-and-down picture explanation), Q1.4.5 (consecutive triangular numbers add to squares), Q1.4.8 (sums of hexagonal numbers and the cube picture), and Q1.6.4 (stacked triangles and what you count) are the four integrative questions of the chapter. A child who can give a picture-based reason for any one of these has met the chapter&#x27;s central goal.</p><table class="simple">
+<thead><tr>
+<th>Q</th>
+<th>What it tests</th>
+<th>What a good response shows</th>
+<th>What a partial response reveals</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><p>Q1.1.1</p></td>
+<td><p>Other examples of where mathematics helps in everyday life. Tests whether the chapter&#x27;s broad definition of mathematics has been heard.</p></td>
+<td><p>Several specific examples from the child&#x27;s life: cooking recipes with fractions, planning timings on a watch, scoring in cricket, tiling patterns at home, music rhythms, traffic patterns. Variety matters.</p></td>
+<td><p>Generic answers (computers, school, money) without a specific example. The &#x27;maths is everywhere&#x27; point has not been internalised through a personal example.</p></td>
+</tr>
+<tr>
+<td><p>Q1.2.2</p></td>
+<td><p>Rule for each sequence in Table 1 in own words. Tests the noticing-the-rule skill across all ten sequences.</p></td>
+<td><p>Ten short rules in the child&#x27;s own language. &#x27;Eats the last two&#x27; for Virahanka is acceptable. &#x27;Skip count by 3&#x27; for the multiples is acceptable.</p></td>
+<td><p>Misses the harder rules (Virahanka, all 1&#x27;s, cubes). Section 1.2 needs revisiting.</p></td>
+</tr>
+<tr>
+<td><p>Q1.3.3</p></td>
+<td><p>36 is both triangular and square. Tests the multiple-representation idea (deepest of Section 1.3).</p></td>
+<td><p>Two clear drawings - 36 as a triangle (1+2+3+4+5+6+7+8) and 36 as a 6 by 6 square. Optional sentence: &#x27;the same number can have two pictures&#x27;.</p></td>
+<td><p>One drawing only, or correct numbers but no awareness it is the SAME 36. Section 1.6 will revisit this with shape sequences.</p></td>
+</tr>
+<tr>
+<td><p>Q1.4.1</p></td>
+<td><p>Pictorial explanation for 1+2+3+...+n+...+3+2+1 = n squared. Tests whether the picture-as-explanation move has been seen.</p></td>
+<td><p>A picture (diagonal slices of a square, or staircase rearranged into a square) that shows the up-and-down sum equals n by n.</p></td>
+<td><p>Restates the equality with numbers but no picture. The &#x27;a picture can explain it&#x27; move has not been internalised.</p></td>
+</tr>
+<tr>
+<td><p>Q1.4.2</p></td>
+<td><p>1+2+3+...+99+100+99+...+3+2+1 = ? Tests whether the picture-rule can be applied without computing.</p></td>
+<td><p>10000 (= 100 squared). Reason: the up-and-down sum equals n squared and the middle term is 100, so n = 100.</p></td>
+<td><p>Tries to add term by term and gets lost, or guesses. The pattern has not been used as a tool for prediction.</p></td>
+</tr>
+<tr>
+<td><p>Q1.4.5</p></td>
+<td><p>Sum of consecutive triangular numbers (1+3, 3+6, 6+10, 10+15) gives squares. Picture explanation.</p></td>
+<td><p>Squares (4, 9, 16, 25). Picture: two consecutive triangular numbers fit together (one rotated) to form a square.</p></td>
+<td><p>Notices the squares but cannot explain. Or computes correctly without seeing the connection.</p></td>
+</tr>
+<tr>
+<td><p>Q1.4.8</p></td>
+<td><p>Sum of hexagonal numbers (1, 1+7, 1+7+19, 1+7+19+37) gives cubes. Cube picture explanation.</p></td>
+<td><p>Cubes (1, 8, 27, 64). Picture: hexagonal layers of a cube viewed down a corner. Each hexagonal layer matches a hexagonal number.</p></td>
+<td><p>Notices the cubes but cannot explain with the cube picture. The chapter&#x27;s deepest connection has not been seen.</p></td>
+</tr>
+<tr>
+<td><p>Q1.5.2</p></td>
+<td><p>Drawing the next shape in each sequence in Table 3, and reasoning about whether it is drawable.</p></td>
+<td><p>Heptagon, K7, next stacked triangle, next stacked square, partial Koch. With a note for Koch that the segments get too small to draw cleanly.</p></td>
+<td><p>All five drawn but Koch lost detail without comment. The &#x27;rule vs execution&#x27; distinction (Hyderabad anecdote) has not surfaced.</p></td>
+</tr>
+<tr>
+<td><p>Q1.6.1</p></td>
+<td><p>Sides AND corners in regular polygons - same sequence, why?</p></td>
+<td><p>Both give 3, 4, 5, 6, .... Reason: each side ends at exactly one corner, each corner has exactly two sides meeting. Closed polygon argument.</p></td>
+<td><p>Same sequence noted but no structural reason. The chapter&#x27;s second proof has not been articulated.</p></td>
+</tr>
+<tr>
+<td><p>Q1.6.4</p></td>
+<td><p>Stacked triangles - which sequence? (Depends on what you count.)</p></td>
+<td><p>Two sequences: triangular if counting upward triangles only, square if counting both upward and downward. Optional: &#x27;depends on what you count&#x27;.</p></td>
+<td><p>One sequence only without specifying the count. The depends-on-what-you-count idea has not landed.</p></td>
+</tr>
+</tbody></table></div>
+<div class="card" data-searchable><h2>Common error patterns</h2><p>Misconceptions (next table) are belief-level - what children think mathematics is. Error patterns are procedural bugs - what children do when they try to compute or draw. Both matter, but the diagnostic and fix are different. For an error pattern, the fix is usually a structured re-do with a small scaffold, not a discussion.</p><table class="simple">
+<thead><tr>
+<th>Error</th>
+<th>Where</th>
+<th>Diagnostic</th>
+<th>Fix</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><p>Assumes a sequence has a constant difference (writes 1, 3, 6, 10, 15 then 20, 25, 30 - adding 5 each time).</p></td>
+<td><p>Section 1.2, p.3, Triangular row of Table 1.</p></td>
+<td><p>Ask: &#x27;what are the gaps between 1, 3, 6, 10, 15?&#x27; Child should say 2, 3, 4, 5. If they say &#x27;5 each time&#x27;, they have not looked at the gaps.</p></td>
+<td><p>Have the child write the gaps below the sequence. 1 -2- 3 -3- 6 -4- 10 -5- 15. The pattern of growing gaps becomes visible.</p></td>
+</tr>
+<tr>
+<td><p>Confuses square numbers with cube numbers (writes squares as 1, 8, 27 or cubes as 1, 4, 9).</p></td>
+<td><p>Section 1.2 Table 1, Section 1.3 Table 2.</p></td>
+<td><p>Ask: &#x27;what is 4 by 4?&#x27; If they say 8, they are confusing &#x27;two fours&#x27; with &#x27;4 by 4&#x27;. Ask: &#x27;what is 4 by 4 by 4?&#x27; This is the cube.</p></td>
+<td><p>Counter the squares and cubes physically. 4 by 4 = 16 dots in a flat grid. 4 by 4 by 4 = 64 dots in a 3D cube. The dimension difference is the fix.</p></td>
+</tr>
+<tr>
+<td><p>Counts the WRONG dots in stacked triangles (only the upward-pointing ones in Q4 of 1.6, getting triangular when the question may want square).</p></td>
+<td><p>Section 1.6 Q4, p.12.</p></td>
+<td><p>Ask: &#x27;how many triangles in row 3 of the stack? Up only or up and down?&#x27; If they say 3, they missed the 2 downward-pointing.</p></td>
+<td><p>Have the child colour upward triangles one colour and downward another. The two sequences then emerge separately.</p></td>
+</tr>
+<tr>
+<td><p>Draws regular polygons with unequal sides (a &#x27;pentagon&#x27; that is actually irregular).</p></td>
+<td><p>Section 1.5 Table 3.</p></td>
+<td><p>Ask: &#x27;are all the sides the same length?&#x27; Eye-checking with a ruler or by folding catches this.</p></td>
+<td><p>Use a circle drawn on dotted paper as the underlying frame. Mark n equal points on the circle. Connect them. The polygon is automatically regular.</p></td>
+</tr>
+<tr>
+<td><p>Draws K5 or K6 with missing diagonal lines (gets 8 lines for K5 instead of 10).</p></td>
+<td><p>Section 1.5 Table 3, Section 1.6 Q2.</p></td>
+<td><p>Count lines in the child&#x27;s drawing vs the expected 1, 3, 6, 10, 15.</p></td>
+<td><p>Number the dots 1 to 5. Draw lines from dot 1 to all others (4 lines). Then dot 2 to dots 3, 4, 5 (3 new lines). Then dot 3 to dots 4, 5 (2 new). Then dot 4 to 5 (1). Total 10.</p></td>
+</tr>
+<tr>
+<td><p>Adds 1+3+5+7+9 by repeated counting (gets 24 or 26 instead of 25).</p></td>
+<td><p>Section 1.4 throughout.</p></td>
+<td><p>Ask the child to add aloud. The error is usually a single counting slip.</p></td>
+<td><p>Show the L-shape picture. The dot count is automatically correct because the dots fill the square. The L-shape is itself the addition tool.</p></td>
+</tr>
+<tr>
+<td><p>Computes the next hexagonal number by adding the previous gap (gets 49 after 37, not 61).</p></td>
+<td><p>Section 1.3 Q4.</p></td>
+<td><p>Check the increments: 6, 12, 18, ... If the child has &#x27;12 again&#x27;, they assumed constant gap.</p></td>
+<td><p>Draw the actual layer of dots. The new layer has 6 more dots than the previous layer added. Counting confirms 24 dots in the next layer.</p></td>
+</tr>
+</tbody></table></div>
+<div class="card" data-searchable><h2>Misconception map</h2><p>Read this map before Period 1. These are the prior beliefs Grade 6 children bring into the chapter. Try not to correct any of them by explaining. Letting the activity surface them, then using the probe question, does the work.</p><table class="simple">
+<thead><tr>
+<th>Misconception</th>
+<th>Section and page</th>
+<th>Probe question</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><p>Mathematics is only sums and tables. Patterns are decoration.</p></td>
+<td><p>Section 1.1, p.1.</p></td>
+<td><p>Open the chapter at the first sentence: &#x27;Mathematics is the search for patterns and explanations.&#x27; Ask: &#x27;is this what we have been doing in maths so far? Or is this something different?&#x27;</p></td>
+</tr>
+<tr>
+<td><p>A pattern means something that REPEATS. (1, 2, 1, 2, 1, 2 is a pattern; 1, 3, 6, 10, 15 is not.)</p></td>
+<td><p>Section 1.1 throughout, Section 1.2 Table 1.</p></td>
+<td><p>Show 1, 3, 6, 10, 15. &#x27;Is this a pattern? Why or why not?&#x27; If they say no, ask: &#x27;is there a rule for what comes next?&#x27; Yes - so it is a pattern.</p></td>
+</tr>
+<tr>
+<td><p>A pattern that holds for 5 cases is proven.</p></td>
+<td><p>Section 1.4, p.6.</p></td>
+<td><p>After the slow reveal of 1=1, 1+3=4, ..., 1+3+5+7+9+11=36, ask: &#x27;will this happen forever? How could we be sure?&#x27; Children&#x27;s answer reveals whether they accept verification as proof.</p></td>
+</tr>
+<tr>
+<td><p>A number belongs to one category only. (36 is a square OR a triangle, not both.)</p></td>
+<td><p>Section 1.3 Q3, p.5; Section 1.6 Q4, p.12.</p></td>
+<td><p>Show two drawings: 36 as a triangle and 36 as a 6 by 6 square. Ask: &#x27;is this the same 36 or two different 36s?&#x27;</p></td>
+</tr>
+<tr>
+<td><p>If you cannot draw it, you do not understand it. (Or: if you can draw it, you understand it.)</p></td>
+<td><p>Section 1.5, Koch snowflake.</p></td>
+<td><p>Ask: &#x27;can you describe the Koch snowflake rule? Can you draw the 4th iteration?&#x27; Children who can describe but not draw illustrate the gap.</p></td>
+</tr>
+<tr>
+<td><p>Cubes are like squares, just bigger. (1, 4, 9 squares; 1, 16, 81 cubes - i.e. they assume cubes follow the squares pattern by adding a digit.)</p></td>
+<td><p>Section 1.2 Table 1, Section 1.3 Table 2.</p></td>
+<td><p>Ask: &#x27;what is the second cube number?&#x27; If they say 4, they are using the square pattern. The cube is 2 by 2 by 2 = 8.</p></td>
+</tr>
+<tr>
+<td><p>Counting dots is enough to understand a sequence.</p></td>
+<td><p>Section 1.3 throughout, Section 1.6 Q4.</p></td>
+<td><p>After Q4 of 1.6, ask: &#x27;why did two students get different answers?&#x27; If they say &#x27;one of them counted wrong&#x27;, they have missed the point.</p></td>
+</tr>
+<tr>
+<td><p>Description and explanation are the same thing.</p></td>
+<td><p>Section 1.1; Section 1.4 the L-shape.</p></td>
+<td><p>Ask: &#x27;1+3+5+7+9 = 25, and that is a square number. Have I just described the pattern, or have I explained why it works?&#x27; The question forces the distinction.</p></td>
+</tr>
+<tr>
+<td><p>Adding sides forever to a polygon eventually gives a circle.</p></td>
+<td><p>Section 1.5, regular polygons row.</p></td>
+<td><p>Ask: &#x27;is a regular polygon with 1000 sides a circle? Or is it a polygon? What is the difference?&#x27; Hold the discussion - the question prefigures limits in calculus.</p></td>
+</tr>
+</tbody></table></div>
+    </div>
+  </main>
+
+  <footer style="text-align:center;color:var(--muted);font-size:12px;margin-top:30px">S2S Teacher Resource  |  Grade 6 NCERT Mathematics (Ganita Prakash)  |  Chapter 1: Patterns in Mathematics  |  Internal use only</footer>
+</div>
+<script>
+function setActiveTab(name){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+  document.querySelectorAll('[data-pane]').forEach(p=>p.classList.toggle('hidden', p.dataset.pane!==name));
+  if(name==='teach'){ syncSelectFromHash(); }
+}
+function showSection(id){
+  document.querySelectorAll('[data-section]').forEach(el=>el.classList.toggle('hidden', el.dataset.section!==id));
+  const sel=document.getElementById('sectionSelect'); if(sel) sel.value=id;
+  history.replaceState(null,'','#'+id);
+}
+function syncSelectFromHash(){
+  const h=location.hash.replace('#','');
+  const sel=document.getElementById('sectionSelect');
+  if(sel && h && [...sel.options].some(o=>o.value===h)){ showSection(h); }
+  else if(sel){ showSection(sel.options[0].value); }
+}
+function clearHL(root){
+  root.querySelectorAll('mark.hl').forEach(m=>{const t=document.createTextNode(m.textContent); m.parentNode.replaceChild(t,m);});
+}
+function highlightIn(node, term){
+  if(node.nodeType===3){
+    const i=node.nodeValue.toLowerCase().indexOf(term);
+    if(i>=0){
+      const before=document.createTextNode(node.nodeValue.slice(0,i));
+      const mark=document.createElement('mark'); mark.className='hl';
+      mark.textContent=node.nodeValue.slice(i,i+term.length);
+      const after=document.createTextNode(node.nodeValue.slice(i+term.length));
+      const p=node.parentNode;
+      p.insertBefore(before,node); p.insertBefore(mark,node); p.insertBefore(after,node);
+      p.removeChild(node);
+      highlightIn(after, term);
+    }
+  } else if(node.nodeType===1 && !['SCRIPT','STYLE','MARK'].includes(node.tagName)){
+    [...node.childNodes].forEach(c=>highlightIn(c,term));
+  }
+}
+function runSearch(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const root=document.getElementById('content');
+  clearHL(root);
+  const items=root.querySelectorAll('[data-searchable]');
+  let any=false;
+  if(!q){
+    items.forEach(el=>el.classList.remove('hidden'));
+    document.querySelectorAll('details').forEach(d=>{ if(d.dataset.wasOpen!==undefined){ d.open=(d.dataset.wasOpen==='1'); delete d.dataset.wasOpen; }});
+    document.getElementById('noMatch').classList.add('hidden');
+    return;
+  }
+  items.forEach(el=>{
+    const txt=el.innerText.toLowerCase();
+    const hit=txt.includes(q);
+    el.classList.toggle('hidden', !hit);
+    if(hit){
+      any=true;
+      highlightIn(el, q);
+      let p=el.closest('details');
+      while(p){ if(p.dataset.wasOpen===undefined) p.dataset.wasOpen = p.open?'1':'0'; p.open=true; p=p.parentElement.closest('details'); }
+    }
+  });
+  document.getElementById('noMatch').classList.toggle('hidden', any);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const inp=document.getElementById('q');
+  inp.addEventListener('input', runSearch);
+  document.getElementById('clear').addEventListener('click',()=>{inp.value=''; runSearch(); inp.focus();});
+  document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setActiveTab(b.dataset.tab)));
+  const sel=document.getElementById('sectionSelect');
+  if(sel) sel.addEventListener('change',()=>showSection(sel.value));
+  setActiveTab('teach');
+});
+</script>
+</body>
+</html>

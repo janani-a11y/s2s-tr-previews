@@ -1,0 +1,920 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Blu's Tales Part I - Teacher Resource v2 (S2S)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --c-bg: #faf7f2;
+    --c-paper: #ffffff;
+    --c-ink: #2a2520;
+    --c-ink-soft: #5a544c;
+    --c-ink-faint: #8a8378;
+    --c-line: #e9e2d5;
+    --c-line-strong: #d6cdb9;
+    --c-accent: #c96442;
+    --c-accent-soft: #f4d9ce;
+    --c-misc: #b85c3c;
+    --c-misc-bg: #fde9e0;
+    --c-warm-tint: #f5ede0;
+    --c-cool-tint: #e8f0f5;
+    --c-classroom: #fff8e8;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    color: var(--c-ink);
+    background: linear-gradient(180deg, #f5ede0 0%, var(--c-bg) 30%, var(--c-bg) 100%);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .root { padding: 40px 24px 80px; max-width: 1100px; margin: 0 auto; }
+
+  /* === HEADER === */
+  .header { text-align: center; margin-bottom: 32px; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--c-accent);
+    margin-bottom: 10px;
+  }
+  .title {
+    font-family: var(--font-display);
+    font-weight: 400; font-style: italic;
+    font-size: clamp(36px, 6vw, 56px); line-height: 1.05;
+    margin: 0 0 10px;
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    font-family: var(--font-mono); font-size: 13px;
+    color: var(--c-ink-soft);
+    margin-bottom: 20px;
+  }
+  .bigidea {
+    font-size: 16px; line-height: 1.65;
+    color: var(--c-ink-soft);
+    max-width: 720px; margin: 0 auto 20px;
+    text-wrap: pretty;
+  }
+
+  /* === VIEW TOGGLE === */
+  .view-toggle {
+    display: flex; justify-content: center; gap: 0;
+    margin: 24px auto 32px;
+    background: var(--c-paper); border: 1px solid var(--c-line);
+    border-radius: 999px; padding: 4px;
+    width: fit-content;
+  }
+  .view-toggle button {
+    background: transparent; border: none; cursor: pointer;
+    font-family: inherit; font-size: 13px; font-weight: 600;
+    padding: 8px 18px; border-radius: 999px;
+    color: var(--c-ink-soft);
+  }
+  .view-toggle button.active {
+    background: var(--c-accent); color: white;
+  }
+
+  /* === 6E LEGEND === */
+  .legend-wrap { max-width: 800px; margin: 0 auto 36px; }
+  .legend {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 18px; background: rgba(255,255,255,0.7);
+    border-radius: 999px;
+    border: 1px solid var(--c-line);
+  }
+  .legend-label {
+    font-size: 12px; font-weight: 600;
+    color: var(--c-ink-soft);
+    margin-right: 4px;
+  }
+  .phase-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px 3px 8px;
+    border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    color: var(--c-ink);
+    border: none; cursor: pointer; font-family: inherit;
+  }
+  .phase-chip-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(0,0,0,0.55);
+  }
+  .phase-chip.clickable:hover { transform: translateY(-1px); }
+  .phase-table {
+    margin-top: 14px;
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+    display: none;
+  }
+  .phase-table.open { display: block; }
+  .phase-row { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 6px 0; }
+  .phase-row + .phase-row { border-top: 1px solid var(--c-line); }
+  .phase-row-blurb { color: var(--c-ink-soft); font-size: 13px; line-height: 1.5; }
+
+  .evaluate-note {
+    margin-top: 16px; padding: 14px 18px;
+    background: rgba(217, 119, 87, 0.07);
+    border-left: 3px solid var(--c-accent);
+    border-radius: var(--r-sm);
+    font-size: 13px; color: var(--c-ink-soft); line-height: 1.55;
+  }
+  .evaluate-note strong { color: var(--c-accent); }
+
+  /* === OUTCOMES === */
+  .outcomes { max-width: 960px; margin: 0 auto 48px; }
+  .outcomes h3 { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 24px; margin: 0 0 14px; color: var(--c-accent); }
+  .outcomes-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .outcomes-grid h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-accent); margin: 0 0 8px; }
+  .outcomes-grid ul { margin: 0; padding: 0; list-style: none; }
+  .outcomes-grid li {
+    font-size: 13.5px; line-height: 1.5;
+    padding: 4px 8px; border-radius: 4px;
+    cursor: pointer;
+    margin-bottom: 2px;
+  }
+  .outcomes-grid li:hover { background: var(--c-warm-tint); }
+  .outcomes-popover {
+    position: absolute; z-index: 1000;
+    background: var(--c-paper); border: 1px solid var(--c-line-strong);
+    border-radius: var(--r-sm); padding: 10px 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    font-size: 12.5px; max-width: 320px;
+  }
+  .outcomes-popover-label { font-weight: 600; color: var(--c-accent); margin-bottom: 6px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .outcomes-popover-link {
+    display: block; background: transparent; border: none;
+    text-align: left; padding: 4px 0; cursor: pointer;
+    color: var(--c-ink); font-size: 12.5px; font-family: inherit;
+  }
+  .outcomes-popover-link:hover { color: var(--c-accent); }
+
+  /* === SECTIONS === */
+  .section { max-width: 960px; margin: 0 auto 56px; background: var(--c-paper); border: 1px solid var(--c-line); border-radius: var(--r-lg); padding: 32px 36px; }
+  .section-head { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--c-line); }
+  .section-num { font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--c-accent); text-transform: uppercase; letter-spacing: 0.1em; }
+  .section-title { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 32px; margin: 4px 0 6px; letter-spacing: -0.01em; }
+  .section-meta { font-family: var(--font-mono); font-size: 12px; color: var(--c-ink-faint); }
+  .section-concept { font-size: 15px; font-style: italic; color: var(--c-ink-soft); margin: 12px 0 0; line-height: 1.5; }
+
+  .section-preamble { font-size: 14.5px; line-height: 1.65; color: var(--c-ink); margin: 18px 0; text-wrap: pretty; }
+  .section-thinking-label, .section-precon-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--c-accent); margin: 18px 0 8px;
+  }
+  .section-thinking {
+    font-size: 14px; line-height: 1.6; color: var(--c-ink);
+    background: var(--c-warm-tint); padding: 14px 18px; border-radius: var(--r-sm);
+    border-left: 3px solid var(--c-accent);
+  }
+  .section-precon { margin: 6px 0 0; padding: 0; list-style: none; counter-reset: precon; }
+  .section-precon li {
+    font-size: 13.5px; line-height: 1.55; color: var(--c-ink);
+    padding: 6px 0 6px 30px; position: relative;
+    counter-increment: precon;
+  }
+  .section-precon li::before {
+    content: counter(precon);
+    position: absolute; left: 0; top: 6px;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--c-accent); color: white;
+    font-size: 11px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* === PATH VIEW: ACTIVITY CARDS === */
+  .activities-path { margin-top: 20px; }
+  .activity-card {
+    border: 1px solid var(--c-line); border-radius: var(--r-md);
+    padding: 16px 18px; margin-bottom: 12px;
+    background: var(--c-paper); cursor: pointer;
+    transition: border-color 0.15s, transform 0.15s;
+    text-align: left; width: 100%; font-family: inherit;
+  }
+  .activity-card:hover { border-color: var(--c-accent); transform: translateY(-1px); }
+  .activity-card-head { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px; }
+  .activity-time { font-family: var(--font-mono); font-size: 11px; color: var(--c-ink-faint); margin-left: auto; }
+  .activity-title { font-family: var(--font-display); font-style: italic; font-size: 20px; font-weight: 400; margin: 4px 0; }
+  .activity-page { font-family: var(--font-mono); font-size: 11px; color: var(--c-ink-faint); margin-bottom: 6px; }
+  .activity-summary { font-size: 13.5px; color: var(--c-ink-soft); line-height: 1.5; margin-bottom: 8px; }
+  .markers-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .marker-chip {
+    font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+    padding: 2px 6px; border-radius: 3px;
+    background: var(--c-warm-tint); color: var(--c-ink-soft);
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .activity-misc-flag { font-size: 12px; color: var(--c-misc); margin-top: 6px; }
+
+  /* === TABLE VIEW === */
+  .table-wrap { overflow-x: auto; margin-top: 16px; }
+  table.section-table {
+    width: 100%; border-collapse: collapse;
+    font-size: 13px; line-height: 1.5;
+  }
+  table.section-table th, table.section-table td {
+    border: 1px solid var(--c-line); padding: 10px 12px;
+    vertical-align: top; text-align: left;
+  }
+  table.section-table th {
+    background: var(--c-warm-tint); font-weight: 700; font-size: 11px;
+    text-transform: uppercase; letter-spacing: 0.05em; color: var(--c-accent);
+  }
+  td.t-activity { width: 18%; }
+  td.t-phase { width: 10%; }
+  td.t-guidance { width: 26%; }
+  td.t-children { width: 18%; }
+  td.t-classroom { width: 14%; background: var(--c-classroom); }
+  td.t-ext { width: 14%; }
+  .t-activity .t-title { font-weight: 700; margin-bottom: 4px; }
+  .t-activity .t-page { font-family: var(--font-mono); font-size: 11px; color: var(--c-ink-faint); }
+  .t-directive { font-weight: 700; color: var(--c-ink); margin-bottom: 6px; font-size: 13px; }
+  .t-guidance-body { color: var(--c-ink-soft); white-space: pre-wrap; }
+  .t-classroom strong { display: block; font-size: 10px; text-transform: uppercase; color: var(--c-accent); letter-spacing: 0.05em; margin-bottom: 4px; }
+  .t-classroom em { font-style: italic; font-weight: 600; }
+  .t-says { margin-bottom: 8px; }
+  .t-says-line { font-style: italic; color: var(--c-ink); }
+  .t-says-helps { color: var(--c-ink-soft); font-size: 12.5px; margin-top: 2px; }
+  .t-ext-block { margin-bottom: 8px; }
+  .t-ext-block strong { font-size: 10px; text-transform: uppercase; color: var(--c-accent); letter-spacing: 0.05em; }
+
+  /* === DRAWER === */
+  .drawer-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.35); z-index: 100; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed; top: 0; right: 0; bottom: 0;
+    width: min(680px, 95vw);
+    background: var(--c-bg);
+    box-shadow: -6px 0 24px rgba(0,0,0,0.12);
+    z-index: 101; overflow-y: auto;
+    transform: translateX(100%);
+    transition: transform 0.25s ease-out;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer-band { height: 5px; }
+  .drawer-close {
+    position: absolute; top: 18px; right: 18px;
+    background: transparent; border: none; font-size: 28px; cursor: pointer;
+    color: var(--c-ink-faint); line-height: 1;
+  }
+  .drawer-inner { padding: 28px 36px 60px; }
+  .drawer-eyebrow {
+    font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+    color: var(--c-accent); text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .drawer-title { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 30px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .drawer-meta { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; color: var(--c-ink-faint); font-family: var(--font-mono); font-size: 12px; }
+  .drawer-summary { font-size: 15px; color: var(--c-ink-soft); line-height: 1.6; margin: 0 0 14px; }
+  .drawer-directive {
+    background: var(--c-warm-tint); padding: 12px 16px; border-radius: var(--r-sm);
+    border-left: 3px solid var(--c-accent);
+    font-weight: 600; font-size: 14.5px; line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .drawer-prior {
+    margin-bottom: 14px; padding: 10px 14px;
+    background: var(--c-cool-tint); border-radius: var(--r-sm);
+    font-size: 13px; line-height: 1.5;
+  }
+  .drawer-prior strong { text-transform: uppercase; font-size: 10px; letter-spacing: 0.06em; color: #3a6c8a; display: block; margin-bottom: 3px; }
+  .drawer-hold {
+    margin-bottom: 14px; padding: 10px 14px;
+    background: #fcf3da; border-radius: var(--r-sm);
+    border-left: 3px solid #c9962c;
+    font-size: 13px; line-height: 1.5;
+  }
+  .drawer-hold strong { text-transform: uppercase; font-size: 10px; letter-spacing: 0.06em; color: #b8851c; display: block; margin-bottom: 3px; }
+  .drawer-section { margin-bottom: 16px; }
+  .drawer-section-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--c-accent);
+    margin: 0 0 6px;
+  }
+  .disclosure { border-top: 1px solid var(--c-line); padding-top: 12px; margin-top: 14px; }
+  .disclosure-summary {
+    cursor: pointer; list-style: none;
+    font-size: 14px; font-weight: 600; color: var(--c-ink);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .disclosure-summary::-webkit-details-marker { display: none; }
+  .disclosure-summary::before { content: "▸"; color: var(--c-accent); font-size: 11px; transition: transform 0.15s; }
+  .disclosure[open] > .disclosure-summary::before { transform: rotate(90deg); }
+  .disclosure-body { padding: 8px 0 4px; font-size: 13.5px; color: var(--c-ink-soft); line-height: 1.6; }
+  .disclosure-body p { margin: 0 0 8px; }
+  .disclosure-body p:last-child { margin-bottom: 0; }
+  .classroom-box {
+    background: var(--c-classroom); padding: 12px 16px;
+    border-radius: var(--r-sm);
+    border-left: 3px solid #c9962c;
+    font-size: 13.5px; line-height: 1.6;
+  }
+  .classroom-box strong { display: block; font-size: 10px; text-transform: uppercase; color: #b8851c; letter-spacing: 0.05em; margin-bottom: 4px; }
+  .classroom-box em { font-style: italic; font-weight: 600; }
+  .says-list .says-item { margin-bottom: 10px; padding-left: 12px; border-left: 2px solid var(--c-line-strong); }
+  .says-item .said { font-style: italic; color: var(--c-ink); font-size: 13.5px; }
+  .says-item .helps { color: var(--c-ink-soft); font-size: 13px; margin-top: 3px; }
+  .scaffold-frame { font-style: italic; padding: 8px 12px; background: var(--c-warm-tint); border-radius: var(--r-sm); font-size: 13.5px; margin-bottom: 6px; }
+  .scaffold-bank { font-size: 12px; color: var(--c-ink-soft); font-family: var(--font-mono); }
+  .diff-block { margin-bottom: 8px; }
+  .diff-block strong { font-size: 10px; text-transform: uppercase; color: var(--c-accent); letter-spacing: 0.05em; display: block; margin-bottom: 3px; }
+  .misc-card {
+    background: var(--c-misc-bg); padding: 12px 14px;
+    border-radius: var(--r-sm); border-left: 3px solid var(--c-misc);
+  }
+  .misc-card strong { display: block; font-size: 10px; text-transform: uppercase; color: var(--c-misc); letter-spacing: 0.05em; margin-bottom: 4px; }
+  .misc-card .misc-label { font-weight: 600; font-size: 13.5px; margin-bottom: 4px; }
+  .misc-card .misc-note { font-size: 13px; color: var(--c-ink-soft); line-height: 1.5; }
+  .misc-card .misc-probe { font-size: 12.5px; color: var(--c-ink); margin-top: 6px; font-style: italic; }
+  .misc-card .misc-probe::before { content: "Probe: "; font-style: normal; font-weight: 600; color: var(--c-misc); }
+
+  .eval-cues { padding-left: 18px; margin: 4px 0 0; }
+  .eval-cues li { font-size: 13px; color: var(--c-ink-soft); line-height: 1.5; margin-bottom: 4px; }
+
+  /* === CONCEPT CHECK === */
+  .concept-check {
+    margin-top: 18px; background: rgba(91, 143, 185, 0.06);
+    padding: 16px 18px; border-radius: var(--r-sm);
+    border-left: 3px solid #5B8FB9;
+  }
+  .concept-check-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #3a6c8a; margin-bottom: 10px; }
+  .concept-check-item { margin-bottom: 14px; }
+  .concept-check-item:last-child { margin-bottom: 0; }
+  .concept-check-q { font-weight: 600; font-size: 14px; color: var(--c-ink); margin-bottom: 6px; line-height: 1.5; }
+  .concept-check-row { display: grid; grid-template-columns: 70px 1fr; gap: 8px; font-size: 13px; margin: 4px 0; line-height: 1.5; }
+  .concept-check-row .lbl { font-weight: 700; color: var(--c-ink); font-size: 11px; text-transform: uppercase; padding-top: 1px; }
+  .concept-check-row .val { color: var(--c-ink-soft); }
+
+  /* === MISCONCEPTION MAP === */
+  .misc-map { max-width: 960px; margin: 24px auto 48px; background: var(--c-paper); border: 1px solid var(--c-line); border-radius: var(--r-lg); padding: 28px 32px; }
+  .misc-map h3 { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: var(--c-misc); }
+  .misc-map-sub { color: var(--c-ink-soft); font-size: 13px; margin-bottom: 16px; }
+  .misc-map-grid { display: grid; gap: 10px; }
+  .misc-map-row {
+    display: grid; grid-template-columns: 1fr 110px 1fr;
+    gap: 12px; padding: 10px 12px;
+    background: var(--c-misc-bg); border-radius: var(--r-sm);
+    font-size: 13px; line-height: 1.5;
+  }
+  .misc-map-row .m-label { font-weight: 600; color: var(--c-ink); }
+  .misc-map-row .m-where { font-family: var(--font-mono); font-size: 11.5px; color: var(--c-misc); align-self: center; }
+  .misc-map-row .m-probe { font-style: italic; color: var(--c-ink-soft); }
+
+  /* === LETS REVISE === */
+  .lr { max-width: 960px; margin: 0 auto 48px; background: var(--c-paper); border: 1px solid var(--c-line); border-radius: var(--r-lg); padding: 28px 32px; }
+  .lr h3 { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: 24px; margin: 0 0 6px; color: var(--c-accent); }
+  .lr-sub { color: var(--c-ink-soft); font-size: 13px; margin-bottom: 16px; }
+  .lr-item { padding: 12px 0; border-top: 1px solid var(--c-line); font-size: 13.5px; line-height: 1.55; }
+  .lr-item:first-of-type { border-top: none; }
+  .lr-q { font-weight: 700; color: var(--c-accent); }
+  .lr-row { display: grid; grid-template-columns: 65px 1fr; gap: 8px; margin-top: 4px; font-size: 13px; }
+  .lr-row .lbl { font-weight: 700; color: var(--c-ink); font-size: 11px; text-transform: uppercase; padding-top: 1px; }
+
+  /* === INTEGRATIVE CALLOUT === */
+  .integ { max-width: 960px; margin: 0 auto 48px;
+    background: linear-gradient(135deg, #c96442 0%, #b07bac 100%);
+    color: white; padding: 24px 30px; border-radius: var(--r-lg);
+  }
+  .integ-label { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.9; }
+  .integ-title { font-family: var(--font-display); font-style: italic; font-size: 24px; margin: 4px 0 8px; }
+  .integ-note { font-size: 14px; line-height: 1.6; opacity: 0.95; }
+
+  @media (max-width: 720px) {
+    .outcomes-grid { grid-template-columns: 1fr; }
+    .section { padding: 22px 18px; }
+    .drawer-inner { padding: 22px 22px 60px; }
+    td.t-classroom, td.t-children, td.t-ext { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="root">
+  <header class="header" id="header"></header>
+  <div class="view-toggle">
+    <button id="btn-path" class="active" onclick="setView('path')">Path view</button>
+    <button id="btn-table" onclick="setView('table')">Table view</button>
+  </div>
+  <div class="legend-wrap" id="legend-wrap"></div>
+  <section class="outcomes" id="outcomes"></section>
+  <main id="sections"></main>
+  <section class="misc-map" id="misc-map"></section>
+  <section class="integ" id="integ"></section>
+  <section class="lr" id="lr"></section>
+</div>
+
+<div class="drawer-backdrop" id="backdrop" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"></aside>
+
+<script src="./math_data_v2.js"></script>
+<script>
+const ch = window.CHAPTER;
+let view = 'path';
+
+function el(tag, attrs, ...kids) {
+  const e = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    if (k === 'class') e.className = attrs[k];
+    else if (k.startsWith('on') && typeof attrs[k] === 'function') e.addEventListener(k.slice(2), attrs[k]);
+    else if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  }
+  for (const kid of kids) {
+    if (kid == null || kid === false) continue;
+    if (Array.isArray(kid)) kid.forEach(k => k && e.appendChild(typeof k === 'string' ? document.createTextNode(k) : k));
+    else e.appendChild(typeof kid === 'string' ? document.createTextNode(kid) : kid);
+  }
+  return e;
+}
+
+function phaseChip(name, opts) {
+  const p = ch.phases[name];
+  if (!p) return el('span', { class: 'phase-chip' }, name);
+  const color = p.color;
+  const dot = el('span', { class: 'phase-chip-dot', style: 'background:' + color });
+  const lbl = el('span', {}, p.label);
+  if (opts && opts.clickable) {
+    return el('button', { class: 'phase-chip clickable', style: 'background:' + color + '33;', type: 'button',
+      onclick: () => document.getElementById('phase-table').classList.toggle('open') }, dot, lbl);
+  }
+  return el('span', { class: 'phase-chip', style: 'background:' + color + '33;' }, dot, lbl);
+}
+
+function renderHeader() {
+  const h = document.getElementById('header');
+  const m = ch.meta;
+  h.appendChild(el('div', { class: 'eyebrow' }, m.series + ' · ' + m.grade));
+  h.appendChild(el('h1', { class: 'title' }, m.title));
+  h.appendChild(el('div', { class: 'sub' }, m.chapter + ' · ' + m.pages + ' · ' + m.periods));
+  h.appendChild(el('p', { class: 'bigidea' }, ch.bigIdea));
+}
+
+function renderLegend() {
+  const w = document.getElementById('legend-wrap');
+  const row = el('div', { class: 'legend' });
+  row.appendChild(el('span', { class: 'legend-label' }, '6E phases · click any to expand →'));
+  for (const k of Object.keys(ch.phases)) row.appendChild(phaseChip(k, { clickable: true }));
+  w.appendChild(row);
+  const table = el('div', { class: 'phase-table', id: 'phase-table' });
+  for (const k of Object.keys(ch.phases)) {
+    const p = ch.phases[k];
+    table.appendChild(el('div', { class: 'phase-row' },
+      el('div', {}, el('strong', { style: 'color:' + p.color }, p.label)),
+      el('div', { class: 'phase-row-blurb' }, p.blurb)
+    ));
+  }
+  w.appendChild(table);
+  if (ch.evaluateNote) {
+    w.appendChild(el('div', { class: 'evaluate-note' },
+      el('strong', {}, 'Evaluate runs through all phases. '),
+      ch.evaluateNote.replace(/^Evaluate runs through all phases[^.]*\.\s*/, '')
+    ));
+  }
+}
+
+function findActivitiesBuilding(cat, idx) {
+  const key = cat.toLowerCase();
+  const out = [];
+  ch.sections.forEach(s => (s.activities||[]).forEach(a => {
+    if (a.builds && (a.builds[key]||[]).indexOf(idx) !== -1) out.push({ section: s, activity: a });
+  }));
+  return out;
+}
+
+function showOutcomesPopover(li, cat, idx) {
+  document.querySelectorAll('.outcomes-popover').forEach(p => p.remove());
+  const refs = findActivitiesBuilding(cat, idx);
+  const pop = el('div', { class: 'outcomes-popover' });
+  pop.appendChild(el('div', { class: 'outcomes-popover-label' }, refs.length ? 'Built in ' + refs.length + ' ' + (refs.length === 1 ? 'activity' : 'activities') : 'Not yet mapped'));
+  refs.forEach(({ section, activity }) => {
+    pop.appendChild(el('button', { class: 'outcomes-popover-link', type: 'button',
+      onclick: (e) => { e.stopPropagation(); pop.remove(); openActivityById(activity.id); }
+    }, 'S' + section.number + ' · ' + activity.title));
+  });
+  document.body.appendChild(pop);
+  const r = li.getBoundingClientRect();
+  pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  pop.style.left = (window.scrollX + r.left) + 'px';
+  setTimeout(() => {
+    const handler = (e) => { if (!pop.contains(e.target) && e.target !== li) { pop.remove(); document.removeEventListener('click', handler); } };
+    document.addEventListener('click', handler);
+  }, 0);
+}
+
+function renderOutcomes() {
+  const root = document.getElementById('outcomes');
+  root.appendChild(el('h3', {}, 'What this chapter builds'));
+  const grid = el('div', { class: 'outcomes-grid' });
+  for (const name of Object.keys(ch.outcomes)) {
+    const list = el('ul');
+    ch.outcomes[name].forEach((it, idx) => {
+      const li = el('li', { title: 'Click to see which activities build this' }, it);
+      li.addEventListener('click', () => showOutcomesPopover(li, name, idx));
+      list.appendChild(li);
+    });
+    grid.appendChild(el('div', {}, el('h4', {}, name), list));
+  }
+  root.appendChild(grid);
+}
+
+function renderActivityCard(a, section) {
+  const phasesArr = a.phases || (a.phase ? [a.phase] : []);
+  const head = el('div', { class: 'activity-card-head' });
+  phasesArr.forEach(p => head.appendChild(phaseChip(p)));
+  if (a.time) head.appendChild(el('span', { class: 'activity-time' }, '⏱ ' + a.time));
+
+  const card = el('button', { class: 'activity-card', onclick: () => openDrawer(a, section) },
+    head,
+    el('div', { class: 'activity-title' }, a.title),
+    a.page ? el('div', { class: 'activity-page' }, a.page) : null,
+    a.summary ? el('div', { class: 'activity-summary' }, a.summary) : null,
+    a.markers && a.markers.length ? (() => {
+      const r = el('div', { class: 'markers-row' });
+      a.markers.forEach(m => r.appendChild(el('span', { class: 'marker-chip' }, m.label)));
+      return r;
+    })() : null,
+    a.misconception ? el('div', { class: 'activity-misc-flag' }, '⚠ Misconception watch') : null
+  );
+  return card;
+}
+
+function renderSectionPath(s) {
+  const root = el('section', { class: 'section', id: 'section-' + s.id });
+  const head = el('div', { class: 'section-head' });
+  head.appendChild(el('div', { class: 'section-num' }, 'Section ' + s.number));
+  head.appendChild(el('div', { class: 'section-title' }, s.title));
+  head.appendChild(el('div', { class: 'section-meta' }, s.pages + ' · ' + s.periods));
+  if (s.concept) head.appendChild(el('div', { class: 'section-concept' }, s.concept));
+  root.appendChild(head);
+
+  if (s.preamble) root.appendChild(el('p', { class: 'section-preamble' }, s.preamble));
+  if (s.thinking) {
+    root.appendChild(el('div', { class: 'section-thinking-label' }, 'The thinking behind this section'));
+    root.appendChild(el('div', { class: 'section-thinking' }, s.thinking));
+  }
+  if (s.preconditions && s.preconditions.length) {
+    root.appendChild(el('div', { class: 'section-precon-label' }, 'What needs to happen for this thinking to work'));
+    const ol = el('ul', { class: 'section-precon' });
+    s.preconditions.forEach(p => ol.appendChild(el('li', {}, p)));
+    root.appendChild(ol);
+  }
+
+  const acts = el('div', { class: 'activities-path' });
+  (s.activities||[]).forEach(a => acts.appendChild(renderActivityCard(a, s)));
+  root.appendChild(acts);
+
+  if (s.conceptCheck && s.conceptCheck.length) root.appendChild(renderConceptCheck(s.conceptCheck));
+  return root;
+}
+
+function renderSectionTable(s) {
+  const root = el('section', { class: 'section', id: 'section-' + s.id });
+  const head = el('div', { class: 'section-head' });
+  head.appendChild(el('div', { class: 'section-num' }, 'Section ' + s.number));
+  head.appendChild(el('div', { class: 'section-title' }, s.title));
+  head.appendChild(el('div', { class: 'section-meta' }, s.pages + ' · ' + s.periods));
+  if (s.concept) head.appendChild(el('div', { class: 'section-concept' }, s.concept));
+  root.appendChild(head);
+
+  if (s.preamble) root.appendChild(el('p', { class: 'section-preamble' }, s.preamble));
+  if (s.thinking) {
+    root.appendChild(el('div', { class: 'section-thinking-label' }, 'The thinking behind this section'));
+    root.appendChild(el('div', { class: 'section-thinking' }, s.thinking));
+  }
+  if (s.preconditions && s.preconditions.length) {
+    root.appendChild(el('div', { class: 'section-precon-label' }, 'What needs to happen for this thinking to work'));
+    const ol = el('ul', { class: 'section-precon' });
+    s.preconditions.forEach(p => ol.appendChild(el('li', {}, p)));
+    root.appendChild(ol);
+  }
+
+  const wrap = el('div', { class: 'table-wrap' });
+  const tbl = el('table', { class: 'section-table' });
+  const thead = el('tr', {},
+    el('th', {}, 'Activity'),
+    el('th', {}, 'Phase'),
+    el('th', {}, 'Directive + Full guidance'),
+    el('th', {}, 'Children say · What helps'),
+    el('th', {}, 'From the classroom'),
+    el('th', {}, 'Extension + Writing support + Differentiation')
+  );
+  tbl.appendChild(thead);
+
+  (s.activities||[]).forEach(a => {
+    const tr = el('tr');
+    // Activity
+    const tA = el('td', { class: 't-activity' },
+      el('div', { class: 't-title' }, a.title),
+      a.page ? el('div', { class: 't-page' }, a.page) : null,
+      a.time ? el('div', { class: 't-page' }, '⏱ ' + a.time) : null,
+      a.summary ? el('div', { style: 'margin-top:6px; font-size:12.5px; color: var(--c-ink-soft);' }, a.summary) : null,
+      a.markers && a.markers.length ? (() => {
+        const r = el('div', { class: 'markers-row' });
+        a.markers.forEach(m => r.appendChild(el('span', { class: 'marker-chip' }, m.label)));
+        return r;
+      })() : null
+    );
+    tr.appendChild(tA);
+
+    // Phase (multi)
+    const phasesArr = a.phases || (a.phase ? [a.phase] : []);
+    const tP = el('td', { class: 't-phase' });
+    phasesArr.forEach((p, i) => { tP.appendChild(phaseChip(p)); if (i < phasesArr.length - 1) tP.appendChild(el('div', { style: 'height:4px' })); });
+    tr.appendChild(tP);
+
+    // Directive + guidance
+    const tG = el('td', { class: 't-guidance' });
+    if (a.directive) tG.appendChild(el('div', { class: 't-directive' }, a.directive));
+    if (a.priorBelief) tG.appendChild(el('div', { style: 'font-size:12px; color:#3a6c8a; margin-bottom:6px;' }, '⚑ Prior belief: ' + a.priorBelief));
+    if (a.holdRelease) tG.appendChild(el('div', { style: 'font-size:12px; color:#b8851c; margin-bottom:6px;' }, '⏸ ' + a.holdRelease.move + ' — Release: ' + a.holdRelease.releaseCondition));
+    if (a.fullGuidance) tG.appendChild(el('div', { class: 't-guidance-body' }, a.fullGuidance));
+    if (a.misconception) tG.appendChild(el('div', { style: 'margin-top:8px; padding:8px 10px; background:var(--c-misc-bg); border-radius:4px; font-size:12.5px;' },
+      el('strong', { style: 'color:var(--c-misc); font-size:10px; text-transform:uppercase;' }, '⚠ Misconception: '),
+      a.misconception.label,
+      el('div', { style: 'font-style:italic; margin-top:4px; color:var(--c-ink-soft);' }, 'Probe: ' + (a.misconception.probe || '(see misconception map)'))
+    ));
+    if (a.evaluationCues && a.evaluationCues.length) {
+      const eW = el('div', { style: 'margin-top:8px; font-size:12px; color:var(--c-ink-soft);' });
+      eW.appendChild(el('div', { style: 'font-weight:700; font-size:10px; text-transform:uppercase; color:var(--c-accent); margin-bottom:3px;' }, 'Evaluate as you go'));
+      const ul = el('ul', { class: 'eval-cues' });
+      a.evaluationCues.forEach(c => ul.appendChild(el('li', {}, c)));
+      eW.appendChild(ul);
+      tG.appendChild(eW);
+    }
+    tr.appendChild(tG);
+
+    // Children says
+    const tC = el('td', { class: 't-children' });
+    if (a.childSays) a.childSays.forEach(c => {
+      tC.appendChild(el('div', { class: 't-says' },
+        el('div', { class: 't-says-line' }, '"' + c.said + '"'),
+        el('div', { class: 't-says-helps' }, c.helps)
+      ));
+    });
+    tr.appendChild(tC);
+
+    // Classroom
+    const tCl = el('td', { class: 't-classroom' });
+    if (a.classroom) {
+      tCl.appendChild(el('strong', {}, 'From the classroom'));
+      tCl.appendChild(el('em', {}, a.classroom.place));
+      tCl.appendChild(el('div', { style: 'margin-top:6px; font-style:italic;' }, a.classroom.story));
+    }
+    tr.appendChild(tCl);
+
+    // Extension/Writing/Differentiation
+    const tE = el('td', { class: 't-ext' });
+    if (a.extension) tE.appendChild(el('div', { class: 't-ext-block' }, el('strong', {}, 'Extension'), el('div', {}, a.extension)));
+    if (a.writingScaffold) {
+      const ws = el('div', { class: 't-ext-block' }, el('strong', {}, 'Writing support'));
+      if (a.writingScaffold.frame) ws.appendChild(el('div', { style: 'font-style:italic; margin-top:3px;' }, a.writingScaffold.frame));
+      if (a.writingScaffold.wordBank) ws.appendChild(el('div', { style: 'font-family:var(--font-mono); font-size:11px; color:var(--c-ink-soft); margin-top:3px;' }, 'Word bank: ' + a.writingScaffold.wordBank));
+      tE.appendChild(ws);
+    }
+    if (a.differentiation) {
+      if (a.differentiation.goDeeper) tE.appendChild(el('div', { class: 't-ext-block' }, el('strong', {}, 'Go deeper'), el('div', {}, a.differentiation.goDeeper)));
+      if (a.differentiation.needsStart) tE.appendChild(el('div', { class: 't-ext-block' }, el('strong', {}, 'Needs a start'), el('div', {}, a.differentiation.needsStart)));
+    }
+    tr.appendChild(tE);
+
+    tbl.appendChild(tr);
+  });
+  wrap.appendChild(tbl);
+  root.appendChild(wrap);
+
+  if (s.conceptCheck && s.conceptCheck.length) root.appendChild(renderConceptCheck(s.conceptCheck));
+  return root;
+}
+
+function renderConceptCheck(items) {
+  const wrap = el('div', { class: 'concept-check' });
+  wrap.appendChild(el('div', { class: 'concept-check-label' }, 'Concept Check · use student responses to evaluate'));
+  items.forEach(it => {
+    const c = el('div', { class: 'concept-check-item' });
+    c.appendChild(el('div', { class: 'concept-check-q' }, it.q));
+    c.appendChild(el('div', { class: 'concept-check-row' }, el('span', { class: 'lbl' }, 'Tests'), el('span', { class: 'val' }, it.tests)));
+    c.appendChild(el('div', { class: 'concept-check-row' }, el('span', { class: 'lbl' }, 'Good'), el('span', { class: 'val' }, it.good)));
+    c.appendChild(el('div', { class: 'concept-check-row' }, el('span', { class: 'lbl' }, 'Partial'), el('span', { class: 'val' }, it.partial)));
+    wrap.appendChild(c);
+  });
+  return wrap;
+}
+
+function renderSections() {
+  const root = document.getElementById('sections');
+  root.innerHTML = '';
+  ch.sections.forEach(s => {
+    root.appendChild(view === 'table' ? renderSectionTable(s) : renderSectionPath(s));
+  });
+}
+
+function renderMiscMap() {
+  if (!ch.misconceptionMap || !ch.misconceptionMap.length) return;
+  const root = document.getElementById('misc-map');
+  root.appendChild(el('h3', {}, 'Misconception map'));
+  root.appendChild(el('div', { class: 'misc-map-sub' }, 'Do not correct these by explaining. Let the activity surface them, then use the probe question.'));
+  const grid = el('div', { class: 'misc-map-grid' });
+  ch.misconceptionMap.forEach(m => {
+    grid.appendChild(el('div', { class: 'misc-map-row' },
+      el('div', { class: 'm-label' }, m.misconception),
+      el('div', { class: 'm-where' }, 'S' + m.section + ' · ' + m.page),
+      el('div', { class: 'm-probe' }, m.probe)
+    ));
+  });
+  root.appendChild(grid);
+}
+
+function renderIntegrativeCallout() {
+  if (!ch.integrativeCallout) { document.getElementById('integ').style.display = 'none'; return; }
+  const root = document.getElementById('integ');
+  const ic = ch.integrativeCallout;
+  root.appendChild(el('div', { class: 'integ-label' }, ic.q + ' · integrative'));
+  root.appendChild(el('div', { class: 'integ-title' }, ic.title));
+  root.appendChild(el('div', { class: 'integ-note' }, ic.note));
+}
+
+function renderLetsRevise() {
+  if (!ch.letsRevise || !ch.letsRevise.length) return;
+  const root = document.getElementById('lr');
+  root.appendChild(el('h3', {}, "Let's Revise · questions worth slowing down on"));
+  root.appendChild(el('div', { class: 'lr-sub' }, 'A partial answer tells you more than a right one. Each question either tests whether a misconception has been resolved or whether the concept has genuinely landed.'));
+  ch.letsRevise.forEach(lr => {
+    root.appendChild(el('div', { class: 'lr-item' },
+      el('div', {}, el('span', { class: 'lr-q' }, lr.q + ': '), lr.tests),
+      el('div', { class: 'lr-row' }, el('span', { class: 'lbl' }, 'Good'), el('span', {}, lr.good)),
+      el('div', { class: 'lr-row' }, el('span', { class: 'lbl' }, 'Partial'), el('span', {}, lr.partial))
+    ));
+  });
+}
+
+function openDrawer(a, section) {
+  const drawer = document.getElementById('drawer');
+  const phasesArr = a.phases || (a.phase ? [a.phase] : []);
+  const phaseColor = phasesArr.length ? (ch.phases[phasesArr[0]] || {}).color || '#888' : '#888';
+  drawer.innerHTML = '';
+  drawer.appendChild(el('div', { class: 'drawer-band', style: 'background:' + phaseColor }));
+  drawer.appendChild(el('button', { class: 'drawer-close', 'aria-label': 'Close', onclick: closeDrawer }, '×'));
+
+  const inner = el('div', { class: 'drawer-inner' });
+  inner.appendChild(el('div', { class: 'drawer-eyebrow' }, 'Section ' + section.number + ' · ' + section.title.toUpperCase() + (a.page ? ' · ' + a.page : '')));
+  inner.appendChild(el('h1', { class: 'drawer-title' }, a.title));
+
+  const meta = el('div', { class: 'drawer-meta' });
+  phasesArr.forEach(p => meta.appendChild(phaseChip(p)));
+  if (a.time) meta.appendChild(el('span', {}, '⏱ ' + a.time));
+  inner.appendChild(meta);
+
+  if (a.summary) inner.appendChild(el('p', { class: 'drawer-summary' }, a.summary));
+  if (a.markers && a.markers.length) {
+    const r = el('div', { class: 'markers-row', style: 'margin-bottom:14px' });
+    a.markers.forEach(m => r.appendChild(el('span', { class: 'marker-chip' }, m.label)));
+    inner.appendChild(r);
+  }
+
+  if (a.directive) inner.appendChild(el('div', { class: 'drawer-directive' }, a.directive));
+  if (a.priorBelief) inner.appendChild(el('div', { class: 'drawer-prior' },
+    el('strong', {}, 'Prior belief to surface'), a.priorBelief
+  ));
+  if (a.holdRelease) inner.appendChild(el('div', { class: 'drawer-hold' },
+    el('strong', {}, a.holdRelease.move),
+    el('div', {}, el('em', {}, 'Release condition: '), a.holdRelease.releaseCondition)
+  ));
+
+  if (a.fullGuidance) inner.appendChild(makeDisclosure('Full guidance', a.fullGuidance, true));
+
+  if (a.childSays && a.childSays.length) {
+    const body = el('div', { class: 'says-list' });
+    a.childSays.forEach(c => body.appendChild(el('div', { class: 'says-item' },
+      el('div', { class: 'said' }, '"' + c.said + '"'),
+      el('div', { class: 'helps' }, c.helps)
+    )));
+    inner.appendChild(makeDisclosure('Children might say · what tends to help', body));
+  }
+
+  if (a.evaluationCues && a.evaluationCues.length) {
+    const body = el('ul', { class: 'eval-cues' });
+    a.evaluationCues.forEach(c => body.appendChild(el('li', {}, c)));
+    inner.appendChild(makeDisclosure('Evaluate as you go', body));
+  }
+
+  if (a.classroom) {
+    const body = el('div', { class: 'classroom-box' },
+      el('strong', {}, 'From the classroom'),
+      el('em', {}, a.classroom.place),
+      el('div', { style: 'margin-top:6px; font-style:italic;' }, a.classroom.story)
+    );
+    inner.appendChild(makeDisclosure('From a real classroom', body));
+  }
+
+  if (a.misconception) {
+    const body = el('div', { class: 'misc-card' },
+      el('strong', {}, '⚠ Misconception watch'),
+      el('div', { class: 'misc-label' }, a.misconception.label),
+      el('div', { class: 'misc-note' }, a.misconception.note || ''),
+      a.misconception.probe ? el('div', { class: 'misc-probe' }, a.misconception.probe) : null
+    );
+    inner.appendChild(makeDisclosure('Misconception watch', body));
+  }
+
+  if (a.writingScaffold || a.differentiation || a.extension) {
+    const body = el('div', {});
+    if (a.extension) body.appendChild(el('div', { class: 'diff-block' }, el('strong', {}, 'Extension'), el('div', {}, a.extension)));
+    if (a.writingScaffold) {
+      if (a.writingScaffold.frame) body.appendChild(el('div', { class: 'scaffold-frame' }, a.writingScaffold.frame));
+      if (a.writingScaffold.wordBank) body.appendChild(el('div', { class: 'scaffold-bank' }, 'Word bank: ' + a.writingScaffold.wordBank));
+    }
+    if (a.differentiation) {
+      if (a.differentiation.goDeeper) body.appendChild(el('div', { class: 'diff-block', style: 'margin-top:10px' }, el('strong', {}, 'Go deeper'), el('div', {}, a.differentiation.goDeeper)));
+      if (a.differentiation.needsStart) body.appendChild(el('div', { class: 'diff-block' }, el('strong', {}, 'Needs a start'), el('div', {}, a.differentiation.needsStart)));
+    }
+    inner.appendChild(makeDisclosure('Writing support · Go deeper · Needs a start', body));
+  }
+
+  if (a.letsReviseQs && a.letsReviseQs.length) {
+    const map = {};
+    (ch.letsRevise || []).forEach(lr => map[lr.q] = lr);
+    const surfaced = a.letsReviseQs.map(q => map[q]).filter(Boolean);
+    if (surfaced.length) {
+      const body = el('div', {});
+      surfaced.forEach(lr => {
+        body.appendChild(el('div', { class: 'lr-item', style: 'border-top:none; padding:6px 0;' },
+          el('div', {}, el('span', { class: 'lr-q' }, lr.q + ': '), lr.tests),
+          el('div', { class: 'lr-row' }, el('span', { class: 'lbl' }, 'Good'), el('span', {}, lr.good)),
+          el('div', { class: 'lr-row' }, el('span', { class: 'lbl' }, 'Partial'), el('span', {}, lr.partial))
+        ));
+      });
+      inner.appendChild(makeDisclosure('Concept check · Let\'s Revise questions worth attention', body));
+    }
+  }
+
+  drawer.appendChild(inner);
+  drawer.classList.add('open');
+  document.getElementById('backdrop').classList.add('open');
+  history.pushState({ aid: a.id }, '', '#' + a.id);
+}
+
+function makeDisclosure(label, body, open) {
+  const det = el('details', { class: 'disclosure' });
+  if (open) det.setAttribute('open', '');
+  const sum = el('summary', { class: 'disclosure-summary' }, label);
+  det.appendChild(sum);
+  const wrap = el('div', { class: 'disclosure-body' });
+  if (typeof body === 'string') {
+    body.split(/\n\n+/).forEach(p => wrap.appendChild(el('p', {}, p)));
+  } else {
+    wrap.appendChild(body);
+  }
+  det.appendChild(wrap);
+  return det;
+}
+
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('backdrop').classList.remove('open');
+  if (location.hash) history.pushState({}, '', location.pathname);
+}
+
+function openActivityById(aid) {
+  for (const s of ch.sections) {
+    for (const a of (s.activities||[])) {
+      if (a.id === aid) { openDrawer(a, s); return; }
+    }
+  }
+}
+
+function setView(v) {
+  view = v;
+  document.getElementById('btn-path').classList.toggle('active', v === 'path');
+  document.getElementById('btn-table').classList.toggle('active', v === 'table');
+  renderSections();
+}
+
+window.addEventListener('popstate', () => {
+  if (location.hash) openActivityById(location.hash.slice(1));
+  else closeDrawer();
+});
+
+renderHeader();
+renderLegend();
+renderOutcomes();
+renderSections();
+renderMiscMap();
+renderIntegrativeCallout();
+renderLetsRevise();
+
+if (location.hash) openActivityById(location.hash.slice(1));
+</script>
+</body>
+</html>

@@ -1,0 +1,1261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>How Plants Multiply - Teacher Resource (S2S)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --c-bg: #faf7f2;
+    --c-paper: #ffffff;
+    --c-ink: #2a2520;
+    --c-ink-soft: #5a544c;
+    --c-ink-faint: #8a8378;
+    --c-line: #e9e2d5;
+    --c-line-strong: #d6cdb9;
+    --c-accent: #c96442;
+    --c-accent-soft: #f4d9ce;
+    --c-misc: #b85c3c;
+    --c-misc-bg: #fde9e0;
+    --c-warm-tint: #f5ede0;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-body);
+    color: var(--c-ink);
+    background: linear-gradient(180deg, #f5ede0 0%, var(--c-bg) 30%, var(--c-bg) 100%);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  .map-root { padding: 60px 24px 80px; }
+  .map-header { max-width: 720px; margin: 0 auto 40px; text-align: center; }
+  .map-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: 500; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--c-accent);
+    margin-bottom: 14px;
+  }
+  .map-title {
+    font-family: var(--font-display);
+    font-weight: 400; font-style: italic;
+    font-size: clamp(36px, 7vw, 64px); line-height: 1.05;
+    margin: 0 0 12px;
+    letter-spacing: -0.02em;
+  }
+  .map-sub {
+    font-family: var(--font-mono); font-size: 13px;
+    color: var(--c-ink-soft);
+    margin-bottom: 28px;
+  }
+  .map-bigidea {
+    font-size: clamp(15px, 2.2vw, 17px); line-height: 1.65;
+    color: var(--c-ink-soft);
+    max-width: 600px; margin: 0 auto;
+    text-wrap: pretty;
+  }
+  .map-legend-wrap { max-width: 720px; margin: 0 auto 50px; }
+  .map-legend {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    justify-content: center;
+    padding: 12px 18px; background: rgba(255,255,255,0.7);
+    border-radius: 999px;
+    border: 1px solid var(--c-line);
+  }
+  .map-legend-label {
+    font-size: 12px; font-weight: 600;
+    color: var(--c-ink-soft);
+    margin-right: 4px;
+  }
+  .phase-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px 3px 8px;
+    border-radius: 999px;
+    font-size: 12px; font-weight: 600;
+    color: var(--c-ink);
+    border: none; cursor: pointer; font-family: inherit;
+  }
+  .phase-chip-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(0,0,0,0.55);
+  }
+  .phase-chip.clickable:hover { transform: translateY(-1px); }
+  .phase-table {
+    margin-top: 14px;
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+    display: none;
+  }
+  .phase-table.open { display: block; }
+  .phase-row {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 14px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--c-line);
+    font-size: 13.5px;
+    line-height: 1.5;
+  }
+  .phase-row:last-child { border-bottom: none; }
+  .phase-row strong { font-weight: 600; color: var(--c-ink); }
+  .phase-row .phase-row-blurb { color: var(--c-ink-soft); }
+  .map-path {
+    position: relative;
+    max-width: 1100px; margin: 0 auto;
+    padding: 30px 0;
+  }
+  .map-path-svg {
+    position: absolute; top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none; z-index: 0;
+  }
+  .map-place {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 80px 1fr;
+    align-items: start;
+    margin-bottom: 70px;
+    z-index: 1;
+  }
+  .map-place-right .map-card { grid-column: 3; }
+  .map-place-left  .map-card { grid-column: 1; }
+  .map-marker {
+    grid-column: 2;
+    width: 64px; height: 64px;
+    background: var(--c-accent);
+    color: white;
+    border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(201,100,66,0.35), 0 0 0 6px var(--c-bg);
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-weight: 500;
+  }
+  .map-marker-num { font-size: 22px; line-height: 1; }
+  .map-card {
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-lg);
+    padding: 26px 28px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+  }
+  .map-card-meta {
+    font-family: var(--font-mono); font-size: 12px;
+    color: var(--c-ink-faint);
+    margin-bottom: 8px;
+  }
+  .map-dot { margin: 0 4px; }
+  .map-card-time-honest {
+    display: block;
+    margin-top: 4px;
+    font-size: 11.5px;
+    color: var(--c-ink-faint);
+    font-style: italic;
+    font-family: var(--font-body);
+    letter-spacing: 0;
+  }
+  .map-card-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: clamp(22px, 3vw, 28px); line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0 0 12px;
+  }
+  .map-concept {
+    font-size: 15px; line-height: 1.55;
+    color: var(--c-ink-soft);
+    margin: 0 0 16px;
+    font-style: italic;
+  }
+  .map-toggle {
+    background: none; border: 1px solid var(--c-line-strong);
+    padding: 7px 14px; border-radius: 999px;
+    font: inherit; font-size: 13px; font-weight: 600;
+    color: var(--c-ink); cursor: pointer;
+    transition: all 0.15s;
+  }
+  .map-toggle:hover {
+    background: var(--c-accent); color: white;
+    border-color: var(--c-accent);
+  }
+  .map-activities { margin-top: 18px; }
+  .map-thinking {
+    background: var(--c-warm-tint);
+    border-radius: var(--r-md);
+    padding: 14px 18px;
+    margin-bottom: 16px;
+  }
+  .map-thinking-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--c-accent);
+    margin-bottom: 4px;
+  }
+  .map-thinking p {
+    margin: 0; font-size: 13.5px; line-height: 1.55;
+    color: var(--c-ink);
+  }
+  .map-activity-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .map-activity {
+    background: #fdfaf3;
+    border: 1px solid var(--c-line);
+    border-left: 3px solid var(--c-line-strong);
+    border-radius: var(--r-md);
+    padding: 12px 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: all 0.15s;
+    width: 100%;
+  }
+  .map-activity:hover {
+    border-left-color: var(--c-accent);
+    background: white;
+    transform: translateX(2px);
+  }
+  .map-activity-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 4px;
+  }
+  .map-activity-time {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--c-ink-faint);
+  }
+  .map-activity-title {
+    font-size: 14.5px; font-weight: 600;
+    color: var(--c-ink);
+    margin-bottom: 2px;
+  }
+  .map-activity-page {
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--c-ink-faint);
+  }
+  .map-activity-misc {
+    margin-top: 6px;
+    font-size: 11px; font-weight: 600;
+    color: var(--c-misc);
+  }
+  .markers-row {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 6px;
+  }
+  .marker-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10.5px; letter-spacing: 0.04em;
+    color: var(--c-ink-soft);
+    background: rgba(0,0,0,0.04);
+    text-transform: uppercase;
+  }
+  .marker-chip.kind-read { background: #e8eef5; color: #2d4a6b; }
+  .marker-chip.kind-discuss { background: #efe8f3; color: #5a3a72; }
+  .marker-chip.kind-write { background: #fdf3e0; color: #6a4d10; }
+  .marker-chip.kind-draw { background: #e8f0e0; color: #3a5a25; }
+  .marker-chip.kind-observe { background: #e8f0e0; color: #3a5a25; }
+  .marker-chip.kind-go { background: #fce4dc; color: #7a3320; }
+  .marker-chip.kind-reveal { background: #fdf0d4; color: #7a5510; }
+  .arrive-step {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--c-line);
+  }
+  .arrive-step:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .arrive-step-label {
+    font-weight: 600; font-size: 14px;
+    color: var(--c-ink);
+    margin-bottom: 6px;
+  }
+  .arrive-step-body {
+    font-size: 14px; line-height: 1.6;
+    color: var(--c-ink-soft);
+  }
+  .arrive-step-body em { font-style: italic; color: var(--c-ink-faint); }
+  .lr-list { display: flex; flex-direction: column; gap: 10px; }
+  .lr-item {
+    background: #fff;
+    border: 1px solid var(--c-line);
+    border-left: 3px solid var(--c-accent);
+    border-radius: var(--r-sm);
+    padding: 10px 14px;
+  }
+  .lr-q {
+    font-family: var(--font-display);
+    font-weight: 600; font-size: 16px;
+    color: var(--c-accent); margin-bottom: 4px;
+  }
+  .lr-tests { font-size: 13px; color: var(--c-ink); margin-bottom: 6px; }
+  .lr-good, .lr-partial { font-size: 13px; line-height: 1.5; color: var(--c-ink-soft); margin: 2px 0; }
+  .lr-good strong, .lr-partial strong { color: var(--c-ink); }
+  .map-end {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 10px; margin-top: 30px;
+  }
+  .map-end-marker {
+    width: 56px; height: 56px;
+    background: var(--c-ink);
+    color: #f5d76e;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2), 0 0 0 6px var(--c-bg);
+  }
+  .map-end-text {
+    font-family: var(--font-display);
+    font-size: 18px; font-style: italic;
+    color: var(--c-ink-soft);
+  }
+  .map-revise {
+    max-width: 1100px; margin: 60px auto 0;
+    padding: 40px 0 0;
+    border-top: 1px solid var(--c-line);
+  }
+  .map-revise h3 {
+    font-family: var(--font-display);
+    font-weight: 500; font-size: clamp(22px, 3.5vw, 28px);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .map-revise-intro {
+    font-size: 15px; color: var(--c-ink-soft); line-height: 1.55;
+    margin: 0 0 24px; max-width: 700px;
+  }
+  .map-revise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .map-revise-card {
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-md);
+    padding: 18px 20px;
+  }
+  .map-revise-q {
+    font-family: var(--font-display);
+    font-size: 22px; font-weight: 600;
+    color: var(--c-accent);
+    margin-bottom: 6px;
+  }
+  .map-revise-tests {
+    font-size: 14px; line-height: 1.5;
+    color: var(--c-ink);
+    margin-bottom: 10px;
+  }
+  .map-revise-detail {
+    font-size: 13px; line-height: 1.5;
+    color: var(--c-ink-soft);
+  }
+  .map-revise-detail p { margin: 4px 0; }
+  .map-revise-detail strong { color: var(--c-ink); }
+  .map-outcomes {
+    max-width: 900px; margin: 0 auto 60px;
+    background: var(--c-paper);
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-lg);
+    padding: 30px 32px;
+  }
+  .map-outcomes h3 {
+    font-family: var(--font-display);
+    font-weight: 500; font-size: 22px;
+    margin: 0 0 16px;
+  }
+  .map-outcomes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+  }
+  .map-outcomes h4 {
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--c-accent); margin: 0 0 8px;
+    font-weight: 700;
+  }
+  .map-outcomes ul { margin: 0; padding-left: 18px; }
+  .map-outcomes li {
+    font-size: 13.5px; line-height: 1.5;
+    color: var(--c-ink-soft); margin-bottom: 6px;
+  }
+  .drawer-overlay {
+    position: fixed; inset: 0;
+    background: rgba(20, 16, 12, 0.45);
+    backdrop-filter: blur(3px);
+    z-index: 100;
+    display: flex; justify-content: flex-end;
+    animation: fadeIn 0.2s ease;
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideIn { from { transform: translateX(40px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  .drawer {
+    width: min(640px, 100%);
+    height: 100%;
+    background: var(--c-paper);
+    position: relative;
+    overflow-y: auto;
+    animation: slideIn 0.25s cubic-bezier(.2,.7,.3,1);
+    box-shadow: -20px 0 50px rgba(0,0,0,0.15);
+  }
+  .drawer-band {
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+  }
+  .drawer-close {
+    position: absolute; top: 18px; right: 20px;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: none; background: rgba(0,0,0,0.05);
+    font-size: 22px; cursor: pointer; color: var(--c-ink);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 2;
+  }
+  .drawer-close:hover { background: rgba(0,0,0,0.1); }
+  .drawer-inner { padding: 40px 36px 60px; }
+  .drawer-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--c-ink-faint);
+    margin-bottom: 10px;
+  }
+  .drawer-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 30px; line-height: 1.15;
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+  .drawer-meta {
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+  .meta-time {
+    font-size: 13px; color: var(--c-ink-soft);
+    font-family: var(--font-mono);
+  }
+  .drawer-summary {
+    font-size: 16px; line-height: 1.55;
+    color: var(--c-ink);
+    margin: 0 0 22px;
+  }
+  .drawer-quickmove {
+    background: var(--c-warm-tint);
+    border-left: 3px solid var(--c-accent);
+    padding: 14px 18px;
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    margin-bottom: 20px;
+  }
+  .quickmove-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--c-accent);
+    margin-bottom: 4px;
+  }
+  .drawer-quickmove p {
+    margin: 0; font-size: 15px; line-height: 1.5;
+    font-style: italic;
+  }
+  .disclosure { border-top: 1px solid var(--c-line); }
+  .disclosure:last-of-type { border-bottom: 1px solid var(--c-line); margin-bottom: 22px; }
+  .disclosure-head {
+    width: 100%; padding: 14px 0;
+    background: none; border: none;
+    display: flex; align-items: center; gap: 10px;
+    font: inherit; cursor: pointer; text-align: left;
+    color: var(--c-ink);
+    font-weight: 600; font-size: 14px;
+  }
+  .disclosure-head:hover { color: var(--c-accent); }
+  .disclosure-caret {
+    font-size: 12px; color: var(--c-ink-faint);
+    width: 14px; text-align: center;
+    transition: transform 0.15s;
+  }
+  .disclosure.open .disclosure-caret { color: var(--c-accent); transform: rotate(90deg); }
+  .disclosure-body {
+    padding: 0 0 16px 24px;
+    font-size: 14.5px; line-height: 1.6;
+    color: var(--c-ink-soft);
+    display: none;
+  }
+  .disclosure.open .disclosure-body { display: block; }
+  .disclosure-body p { margin: 0 0 10px; }
+  .disclosure-body p:last-child { margin-bottom: 0; }
+  .says-list {
+    list-style: none; padding: 0; margin: 0;
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .says-list li {
+    border-left: 2px solid var(--c-line-strong);
+    padding-left: 14px;
+  }
+  .says-quote { color: var(--c-ink); font-size: 14px; margin-bottom: 4px; }
+  .says-help { color: var(--c-ink-soft); font-size: 13.5px; line-height: 1.5; }
+  .classroom-card {
+    background: linear-gradient(135deg, #fff8e8 0%, #fdf0d4 100%);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+  }
+  .classroom-stamp {
+    display: flex; align-items: baseline; gap: 8px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed rgba(0,0,0,0.12);
+  }
+  .classroom-from {
+    font-family: var(--font-mono);
+    font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--c-ink-soft); font-weight: 500;
+  }
+  .classroom-place {
+    font-family: var(--font-display);
+    font-size: 17px; font-weight: 500;
+    color: var(--c-ink);
+  }
+  .classroom-story { margin: 0; font-size: 14px; line-height: 1.55; color: var(--c-ink); }
+  .ext-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  .ext-cell { padding: 0; }
+  .ext-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--c-ink-faint);
+    margin-bottom: 4px;
+  }
+  .ext-cell p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--c-ink); }
+  .misc-inline {
+    background: var(--c-misc-bg);
+    border-radius: var(--r-md);
+    padding: 14px 18px;
+    margin-bottom: 20px;
+  }
+  .misc-tag {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--c-misc);
+    margin-bottom: 4px;
+  }
+  .misc-label {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 17px;
+    margin-bottom: 6px;
+    color: var(--c-ink);
+  }
+  .misc-note { font-size: 13.5px; line-height: 1.5; color: var(--c-ink-soft); }
+  .note {
+    margin-top: 24px;
+    background: #fef9eb;
+    border: 1px solid #f0e3b8;
+    border-radius: var(--r-md);
+    padding: 14px 16px;
+  }
+  .note-head {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #8a6d28;
+    margin-bottom: 8px;
+  }
+  .note-saved {
+    margin-left: auto;
+    font-size: 11px; font-weight: 500;
+    color: #6a8a3e; letter-spacing: 0;
+    text-transform: none;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .note-saved.visible { opacity: 1; }
+  .note textarea {
+    width: 100%; border: none; background: transparent;
+    font: inherit; font-size: 14px; line-height: 1.5;
+    resize: vertical; outline: none; min-height: 50px;
+    color: var(--c-ink);
+  }
+  .note textarea::placeholder { color: #b8a878; font-style: italic; }
+  .builds-block {
+    background: #fbf6ec;
+    border: 1px solid var(--c-line);
+    border-radius: var(--r-md);
+    padding: 12px 16px;
+    margin: 0 0 20px;
+  }
+  .builds-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--c-ink-faint);
+    margin-bottom: 8px;
+  }
+  .builds-list { display: flex; flex-direction: column; gap: 6px; }
+  .builds-item {
+    display: flex; gap: 10px; align-items: baseline;
+    font-size: 13px; line-height: 1.45;
+  }
+  .builds-tag {
+    font-family: var(--font-mono);
+    font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 7px; border-radius: 999px;
+    flex-shrink: 0;
+    line-height: 1.4;
+  }
+  .builds-tag.k-attitude  { background: #f5ede0; color: #8a5a25; }
+  .builds-tag.k-skills    { background: #e8f0e0; color: #3a5a25; }
+  .builds-tag.k-knowledge { background: #e8eef5; color: #2d4a6b; }
+  .builds-text { color: var(--c-ink); }
+  .section-extension {
+    background: var(--c-warm-tint);
+    border-left: 3px solid var(--c-accent);
+    border-radius: 0 var(--r-md) var(--r-md) 0;
+    padding: 14px 18px;
+    margin-top: 18px;
+    font-size: 14px; line-height: 1.6;
+    color: var(--c-ink);
+  }
+  .section-extension-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--c-accent);
+    margin-bottom: 6px;
+  }
+  .map-misc-index {
+    max-width: 1100px; margin: 50px auto 0;
+    padding: 40px 0 0;
+    border-top: 1px solid var(--c-line);
+  }
+  .map-misc-index h3 {
+    font-family: var(--font-display);
+    font-weight: 500; font-size: clamp(22px, 3.5vw, 28px);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .misc-index-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .misc-index-card {
+    background: var(--c-misc-bg);
+    border: 1px solid #f3c8b8;
+    border-radius: var(--r-md);
+    padding: 14px 16px;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .misc-index-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(184,92,60,0.15);
+  }
+  .misc-index-tag {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--c-misc);
+    margin-bottom: 6px;
+  }
+  .misc-index-label {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 16px;
+    color: var(--c-ink);
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .misc-index-where {
+    font-size: 12px;
+    color: var(--c-ink-soft);
+    line-height: 1.4;
+  }
+  .map-outcomes-li-clickable {
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-left: -6px;
+    transition: background 0.12s;
+  }
+  .map-outcomes-li-clickable:hover {
+    background: var(--c-accent-soft);
+  }
+  .outcomes-popover {
+    position: absolute;
+    z-index: 50;
+    background: var(--c-paper);
+    border: 1px solid var(--c-line-strong);
+    border-radius: var(--r-md);
+    padding: 12px 14px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    font-size: 13px;
+    line-height: 1.5;
+    max-width: 280px;
+  }
+  .outcomes-popover-label {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--c-ink-faint);
+    margin-bottom: 6px;
+  }
+  .outcomes-popover-link {
+    display: block;
+    padding: 4px 0;
+    color: var(--c-accent);
+    cursor: pointer;
+    font-weight: 500;
+    border: none;
+    background: none;
+    text-align: left;
+    font: inherit;
+    font-size: 13px;
+  }
+  .outcomes-popover-link:hover { text-decoration: underline; }
+  @media (max-width: 760px) {
+    .map-root { padding: 36px 16px 60px; }
+    .map-place {
+      grid-template-columns: 50px 1fr;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+    .map-place-right .map-card,
+    .map-place-left  .map-card { grid-column: 2; }
+    .map-marker {
+      grid-column: 1;
+      width: 50px; height: 50px;
+      box-shadow: 0 4px 16px rgba(201,100,66,0.35), 0 0 0 4px var(--c-bg);
+    }
+    .map-marker-num { font-size: 18px; }
+    .map-path-svg { display: none; }
+    .map-card { padding: 20px 22px; }
+    .drawer-inner { padding: 36px 24px 60px; }
+    .drawer-title { font-size: 24px; }
+    .drawer { width: 100%; }
+    .map-outcomes { padding: 22px 24px; }
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script src="./data.js"></script>
+<script>
+const ch = window.CHAPTER;
+
+function el(tag, attrs, ...children) {
+  attrs = attrs || {};
+  const node = document.createElement(tag);
+  for (const k in attrs) {
+    const v = attrs[k];
+    if (k === 'class') node.className = v;
+    else if (k === 'html') node.innerHTML = v;
+    else if (k.indexOf('on') === 0 && typeof v === 'function') node.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (v != null && v !== false) node.setAttribute(k, v);
+  }
+  for (const c of children.flat()) {
+    if (c == null || c === false) continue;
+    node.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  }
+  return node;
+}
+
+function phaseChip(phase, opts) {
+  opts = opts || {};
+  const p = ch.phases[phase];
+  if (!p) return el('span');
+  if (opts.clickable) {
+    const btn = el('button', { class: 'phase-chip clickable', style: 'background:' + p.color + '33;', type: 'button' },
+      el('span', { class: 'phase-chip-dot', style: 'background:' + p.color + ';' }),
+      p.label
+    );
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const table = document.getElementById('phase-table');
+      if (table) table.classList.toggle('open');
+    });
+    return btn;
+  }
+  return el('span', { class: 'phase-chip', style: 'background:' + p.color + '33;' },
+    el('span', { class: 'phase-chip-dot', style: 'background:' + p.color + ';' }),
+    p.label
+  );
+}
+
+function disclosure(label, bodyContent, opts) {
+  opts = opts || {};
+  const wrap = el('div', { class: 'disclosure' + (opts.open ? ' open' : '') });
+  const body = el('div', { class: 'disclosure-body' });
+  if (Array.isArray(bodyContent)) bodyContent.forEach(n => body.appendChild(n));
+  else body.appendChild(bodyContent);
+  const head = el('button', {
+    class: 'disclosure-head',
+    onclick: () => wrap.classList.toggle('open')
+  },
+    el('span', { class: 'disclosure-caret' }, '▸'),
+    el('span', { class: 'disclosure-label' }, label)
+  );
+  wrap.appendChild(head);
+  wrap.appendChild(body);
+  return wrap;
+}
+
+function renderHeader() {
+  const m = ch.meta;
+  return el('header', { class: 'map-header' },
+    el('div', { class: 'map-eyebrow' }, m.series + ' · ' + m.grade),
+    el('h1', { class: 'map-title' }, m.title),
+    el('div', { class: 'map-sub' }, m.chapter + ' · ' + m.pages + ' · ' + m.periods),
+    el('p', { class: 'map-bigidea' }, ch.bigIdea)
+  );
+}
+
+function renderLegend() {
+  const wrap = el('div', { class: 'map-legend-wrap' });
+  const pillRow = el('div', { class: 'map-legend' });
+  pillRow.appendChild(el('span', { class: 'map-legend-label' }, '5E phases · click to expand →'));
+  for (const k of Object.keys(ch.phases)) pillRow.appendChild(phaseChip(k, { clickable: true }));
+  wrap.appendChild(pillRow);
+  const table = el('div', { class: 'phase-table', id: 'phase-table' });
+  for (const k of Object.keys(ch.phases)) {
+    const p = ch.phases[k];
+    table.appendChild(el('div', { class: 'phase-row' },
+      el('div', {}, el('strong', { style: 'color:' + p.color + ';' }, p.label)),
+      el('div', { class: 'phase-row-blurb' }, p.blurb)
+    ));
+  }
+  wrap.appendChild(table);
+  return wrap;
+}
+
+function findActivitiesBuilding(category, idx) {
+  const key = category.toLowerCase();
+  const out = [];
+  ch.sections.forEach(s => s.activities.forEach(a => {
+    if (a.builds && (a.builds[key] || []).indexOf(idx) !== -1) {
+      out.push({ section: s, activity: a });
+    }
+  }));
+  return out;
+}
+
+function showOutcomesPopover(targetLi, category, idx) {
+  document.querySelectorAll('.outcomes-popover').forEach(p => p.remove());
+  const refs = findActivitiesBuilding(category, idx);
+  const pop = el('div', { class: 'outcomes-popover' });
+  pop.appendChild(el('div', { class: 'outcomes-popover-label' },
+    refs.length ? 'Built in ' + refs.length + ' ' + (refs.length === 1 ? 'activity' : 'activities') : 'Not yet mapped to a specific activity'
+  ));
+  refs.forEach(({ section, activity }) => {
+    const link = el('button', {
+      class: 'outcomes-popover-link',
+      type: 'button',
+      onclick: (e) => { e.stopPropagation(); pop.remove(); openActivityById(activity.id); }
+    }, 'S' + section.number + ' · ' + activity.title);
+    pop.appendChild(link);
+  });
+  document.body.appendChild(pop);
+  const r = targetLi.getBoundingClientRect();
+  pop.style.top = (window.scrollY + r.bottom + 6) + 'px';
+  pop.style.left = (window.scrollX + r.left) + 'px';
+  setTimeout(() => {
+    const handler = (e) => {
+      if (!pop.contains(e.target) && e.target !== targetLi) {
+        pop.remove();
+        document.removeEventListener('click', handler);
+      }
+    };
+    document.addEventListener('click', handler);
+  }, 0);
+}
+
+function renderOutcomes() {
+  const grid = el('div', { class: 'map-outcomes-grid' });
+  for (const name of Object.keys(ch.outcomes)) {
+    const list = el('ul');
+    ch.outcomes[name].forEach((it, idx) => {
+      const li = el('li', { class: 'map-outcomes-li-clickable', title: 'Click to see which activities build this' }, it);
+      li.addEventListener('click', () => showOutcomesPopover(li, name, idx));
+      list.appendChild(li);
+    });
+    grid.appendChild(el('div', {},
+      el('h4', {}, name),
+      list
+    ));
+  }
+  return el('section', { class: 'map-outcomes' },
+    el('h3', {}, 'What this chapter builds'),
+    el('p', { style: 'font-size:13px; color:var(--c-ink-faint); margin:0 0 16px;' }, 'Click any line to see which activities build it.'),
+    grid
+  );
+}
+
+function renderActivityBtn(a, section) {
+  const markersRow = (a.markers && a.markers.length)
+    ? (() => {
+        const r = el('div', { class: 'markers-row' });
+        a.markers.forEach(m => r.appendChild(el('span', { class: 'marker-chip kind-' + m.kind }, m.label)));
+        return r;
+      })()
+    : null;
+  return el('button', {
+    class: 'map-activity',
+    onclick: () => openDrawer(a, section)
+  },
+    el('div', { class: 'map-activity-head' },
+      el('span', { class: 'map-activity-time' }, a.time)
+    ),
+    el('div', { class: 'map-activity-title' }, a.title),
+    el('div', { class: 'map-activity-page' }, a.page),
+    markersRow,
+    a.misconception ? el('div', { class: 'map-activity-misc' }, '⚠ Misconception watch') : null
+  );
+}
+
+function renderPlace(section, idx) {
+  const side = idx % 2 === 0 ? 'right' : 'left';
+  const place = el('div', { class: 'map-place map-place-' + side });
+
+  const marker = el('div', { class: 'map-marker' },
+    el('div', { class: 'map-marker-num' }, String(section.number))
+  );
+  place.appendChild(marker);
+
+  const activitiesWrap = el('div', { class: 'map-activities' });
+  const thinking = el('div', { class: 'map-thinking' },
+    el('div', { class: 'map-thinking-label' }, 'The thinking behind this section'),
+    el('p', {}, section.thinking)
+  );
+  const grid = el('div', { class: 'map-activity-grid' });
+  section.activities.forEach(a => grid.appendChild(renderActivityBtn(a, section)));
+  activitiesWrap.appendChild(thinking);
+  activitiesWrap.appendChild(grid);
+  if (section.extension) {
+    activitiesWrap.appendChild(el('div', { class: 'section-extension' },
+      el('div', { class: 'section-extension-label' }, 'Take it home · for everyone'),
+      el('div', {}, section.extension)
+    ));
+  }
+  if (idx !== 0) activitiesWrap.style.display = 'none';
+
+  let open = idx === 0;
+  const labelOpen = 'Hide activities <span style="margin-left:6px">▴</span>';
+  const labelClose = 'Show ' + section.activities.length + ' activities <span style="margin-left:6px">▾</span>';
+  const toggle = el('button', { class: 'map-toggle', html: open ? labelOpen : labelClose });
+  toggle.addEventListener('click', () => {
+    open = !open;
+    activitiesWrap.style.display = open ? '' : 'none';
+    toggle.innerHTML = open ? labelOpen : labelClose;
+  });
+
+  // Time honesty: sum in-class minutes from activities, surface multi-day tasks separately.
+  let inClassMin = 0;
+  const outOfClass = [];
+  section.activities.forEach(a => {
+    const t = (a.time || '').toLowerCase();
+    const m = t.match(/^(\d+)\s*min/);
+    if (m) inClassMin += parseInt(m[1], 10);
+    else outOfClass.push(a.time);
+  });
+  let timeNote = '';
+  if (inClassMin) timeNote = '~' + inClassMin + ' min in class';
+  if (outOfClass.length) timeNote += (timeNote ? ' + ' : '') + outOfClass.join(', ');
+
+  const card = el('div', { class: 'map-card' },
+    el('div', { class: 'map-card-meta' },
+      el('span', {}, section.pages),
+      el('span', { class: 'map-dot' }, '·'),
+      el('span', {}, section.periods),
+      timeNote ? el('span', { class: 'map-card-time-honest' }, timeNote) : null
+    ),
+    el('h2', { class: 'map-card-title' }, section.title),
+    el('p', { class: 'map-concept' }, section.concept),
+    toggle,
+    activitiesWrap
+  );
+  place.appendChild(card);
+  return place;
+}
+
+function buildPath(n) {
+  let d = 'M 400 50';
+  for (let i = 0; i < n; i++) {
+    const y1 = 50 + i * 350 + 175;
+    const y2 = 50 + (i + 1) * 350;
+    const cx = i % 2 === 0 ? 200 : 600;
+    d += ' Q ' + cx + ' ' + y1 + ', 400 ' + y2;
+  }
+  d += ' L 400 ' + (50 + n * 350 + 50);
+  return d;
+}
+
+function renderPath() {
+  const wrap = el('div', { class: 'map-path' });
+  const sectionCount = ch.sections.length;
+  const totalH = sectionCount * 350 + 100;
+  const svg = '<svg class="map-path-svg" viewBox="0 0 800 ' + totalH + '" preserveAspectRatio="none"><path d="' + buildPath(sectionCount) + '" fill="none" stroke="#d6cdb9" stroke-width="3" stroke-dasharray="6 8" /></svg>';
+  wrap.insertAdjacentHTML('beforeend', svg);
+  ch.sections.forEach((s, i) => wrap.appendChild(renderPlace(s, i)));
+  wrap.appendChild(el('div', { class: 'map-end' },
+    el('div', { class: 'map-end-marker' }, '★'),
+    el('div', { class: 'map-end-text' }, "End of chapter · Let's Revise (pp. 29-31)")
+  ));
+  return wrap;
+}
+
+function renderRevise() {
+  const grid = el('div', { class: 'map-revise-grid' });
+  ch.letsRevise.forEach(r => {
+    const card = el('div', { class: 'map-revise-card' },
+      el('div', { class: 'map-revise-q' }, r.q),
+      el('div', { class: 'map-revise-tests' }, r.tests),
+      disclosure('Good · Partial response',
+        el('div', { class: 'map-revise-detail' },
+          el('p', {}, el('strong', {}, 'Good: '), r.good),
+          el('p', {}, el('strong', {}, 'Partial: '), r.partial)
+        )
+      )
+    );
+    grid.appendChild(card);
+  });
+  return el('section', { class: 'map-revise' },
+    el('h3', {}, "Let's Revise - questions worth slowing down on"),
+    el('p', { class: 'map-revise-intro' }, "These are the questions where a partial answer tells you more than a right one. The ones below repay slow attention; the rest of pp.29-31 are fine for self-check."),
+    grid
+  );
+}
+
+function openDrawer(activity, section) {
+  closeDrawer();
+  history.pushState({ drawer: activity.id }, '', '#' + activity.id);
+  document.body.appendChild(buildDrawer(activity, section));
+  document.body.style.overflow = 'hidden';
+}
+function closeDrawer() {
+  const ex = document.querySelector('.drawer-overlay');
+  if (ex) ex.remove();
+  document.body.style.overflow = '';
+}
+window.addEventListener('popstate', () => closeDrawer());
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.querySelector('.drawer-overlay')) history.back();
+});
+
+function buildDrawer(a, section) {
+  const phaseColor = (ch.phases[a.phase] && ch.phases[a.phase].color) || '#c96442';
+  const overlay = el('div', { class: 'drawer-overlay' });
+  overlay.addEventListener('click', (e) => {
+    if (e.target.classList.contains('drawer-overlay')) history.back();
+  });
+  const drawer = el('aside', { class: 'drawer' });
+  drawer.appendChild(el('div', { class: 'drawer-band', style: 'background:' + phaseColor + ';' }));
+  const closeBtn = el('button', { class: 'drawer-close', 'aria-label': 'Close' }, '×');
+  closeBtn.addEventListener('click', () => history.back());
+  drawer.appendChild(closeBtn);
+
+  const inner = el('div', { class: 'drawer-inner' });
+  inner.appendChild(el('div', { class: 'drawer-eyebrow' },
+    'Section ' + section.number + ' · ' + section.title.toUpperCase() + ' · ' + a.page.replace(/^p\.\s*/, 'P. ')
+  ));
+  inner.appendChild(el('h1', { class: 'drawer-title' }, a.title));
+  inner.appendChild(el('div', { class: 'drawer-meta' },
+    el('span', { class: 'meta-time' }, '⏱ ' + a.time)
+  ));
+  inner.appendChild(el('p', { class: 'drawer-summary' }, a.summary));
+
+  if (a.markers && a.markers.length) {
+    const markersRow = el('div', { class: 'markers-row', style: 'margin-bottom:18px' });
+    a.markers.forEach(m => markersRow.appendChild(el('span', { class: 'marker-chip kind-' + m.kind }, m.label)));
+    inner.appendChild(markersRow);
+  }
+
+  if (a.builds) {
+    const buildsList = el('div', { class: 'builds-list' });
+    const labels = [
+      ['attitude',  'k-attitude',  'Attitude',  ch.outcomes.Attitude],
+      ['skills',    'k-skills',    'Skill',     ch.outcomes.Skills],
+      ['knowledge', 'k-knowledge', 'Knowledge', ch.outcomes.Knowledge],
+    ];
+    let count = 0;
+    labels.forEach(([key, cls, tag, source]) => {
+      (a.builds[key] || []).forEach(idx => {
+        const text = source && source[idx];
+        if (!text) return;
+        count++;
+        buildsList.appendChild(el('div', { class: 'builds-item' },
+          el('span', { class: 'builds-tag ' + cls }, tag),
+          el('span', { class: 'builds-text' }, text)
+        ));
+      });
+    });
+    if (count) {
+      const label = 'What this activity builds (' + count + ')';
+      inner.appendChild(disclosure(label, buildsList));
+    }
+  }
+
+  const keyNoteText = a.keyNote || a.quickMove;
+  if (keyNoteText) {
+    inner.appendChild(el('div', { class: 'drawer-quickmove' },
+      el('div', { class: 'quickmove-label' }, 'Key teaching note'),
+      el('p', {}, keyNoteText)
+    ));
+  }
+
+  if (a.misconception) {
+    inner.appendChild(el('div', { class: 'misc-inline' },
+      el('div', { class: 'misc-tag' }, '⚠ Misconception watch'),
+      el('div', { class: 'misc-label' }, a.misconception.label),
+      el('div', { class: 'misc-note' }, a.misconception.note)
+    ));
+  }
+
+  const explorationBody = [];
+  if (a.fullGuidance) explorationBody.push(el('p', {}, a.fullGuidance));
+  if (a.childSays && a.childSays.length) {
+    explorationBody.push(el('div', { style: 'font-weight:600;color:var(--c-ink);margin:14px 0 8px;font-size:13px' }, 'What children might say'));
+    const list = el('ul', { class: 'says-list' });
+    a.childSays.forEach(c => {
+      list.appendChild(el('li', {},
+        el('div', { class: 'says-quote' }, '"' + c.said + '"'),
+        el('div', { class: 'says-help' }, c.helps)
+      ));
+    });
+    explorationBody.push(list);
+  }
+  if (explorationBody.length) inner.appendChild(disclosure('Learner exploration · how it goes', explorationBody, { open: true }));
+
+  // Concept closure: the arrive-at scripts (replaces the old "concept closure" misnaming)
+  if (a.arriveAt && a.arriveAt.length) {
+    const stepsBody = el('div', {});
+    a.arriveAt.forEach(step => {
+      stepsBody.appendChild(el('div', { class: 'arrive-step' },
+        el('div', { class: 'arrive-step-label' }, step.label),
+        el('div', { class: 'arrive-step-body', html: step.body
+          .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+          .replace(/\n/g, '<br>') })
+      ));
+    });
+    inner.appendChild(disclosure('Arriving on the concept · how to close the discussion', stepsBody, { open: true }));
+  }
+
+  // From the classroom (the anecdote, no longer mislabelled as closure)
+  if (a.classroom) {
+    const card = el('div', { class: 'classroom-card' },
+      el('div', { class: 'classroom-stamp' },
+        el('span', { class: 'classroom-from' }, 'From the classroom ·'),
+        el('span', { class: 'classroom-place' }, a.classroom.place)
+      ),
+      el('p', { class: 'classroom-story' }, a.classroom.story)
+    );
+    inner.appendChild(disclosure('From a real classroom', card));
+  }
+
+  // Concept check: now wrapped around Let's Revise Qs that map to this activity
+  if (a.letsReviseQs && a.letsReviseQs.length) {
+    const lrList = el('div', { class: 'lr-list' });
+    a.letsReviseQs.forEach(qid => {
+      const lr = ch.letsRevise.find(x => x.q === qid);
+      if (!lr) return;
+      lrList.appendChild(el('div', { class: 'lr-item' },
+        el('div', { class: 'lr-q' }, lr.q),
+        el('div', { class: 'lr-tests' }, lr.tests),
+        el('div', { class: 'lr-good' }, el('strong', {}, 'Good: '), lr.good),
+        el('div', { class: 'lr-partial' }, el('strong', {}, 'Partial: '), lr.partial)
+      ));
+    });
+    inner.appendChild(disclosure('Concept check · Let\'s Revise questions worth attention', lrList));
+  }
+  if (a.goDeeper) {
+    const gd = el('div', {}, el('p', {}, a.goDeeper));
+    if (!(a.letsReviseQs && a.letsReviseQs.length)) {
+      inner.appendChild(disclosure('Concept check · push question', gd));
+    }
+  }
+
+  if (a.writingSupport) {
+    inner.appendChild(disclosure('Writing scaffold · for support',
+      el('div', { class: 'ext-cell' },
+        el('p', {}, a.writingSupport)
+      )
+    ));
+  }
+
+  const noteKey = 's2s-note-' + a.id;
+  const savedHint = el('span', { class: 'note-saved' }, 'saved');
+  const ta = el('textarea', { placeholder: 'What worked? What did your class say? What would you do differently next time?' });
+  ta.value = localStorage.getItem(noteKey) || '';
+  let saveTimer;
+  ta.addEventListener('input', () => {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      localStorage.setItem(noteKey, ta.value);
+      savedHint.classList.add('visible');
+      setTimeout(() => savedHint.classList.remove('visible'), 1200);
+    }, 400);
+  });
+  inner.appendChild(el('div', { class: 'note' },
+    el('div', { class: 'note-head' },
+      el('span', { class: 'note-icon' }, '✎'),
+      el('span', {}, 'Your notes'),
+      savedHint
+    ),
+    ta
+  ));
+
+  drawer.appendChild(inner);
+  overlay.appendChild(drawer);
+  return overlay;
+}
+
+function openActivityById(aid) {
+  for (const s of ch.sections) {
+    const a = s.activities.find(x => x.id === aid);
+    if (a) { openDrawer(a, s); return; }
+  }
+}
+
+function renderMisconceptions() {
+  const items = [];
+  ch.sections.forEach(s => s.activities.forEach(a => {
+    if (a.misconception) items.push({ section: s, activity: a, m: a.misconception });
+  }));
+  if (!items.length) return null;
+  const list = el('div', { class: 'misc-index-list' });
+  items.forEach(({ section, activity, m }) => {
+    const card = el('button', {
+      class: 'misc-index-card',
+      type: 'button',
+      onclick: () => openActivityById(activity.id),
+    },
+      el('div', { class: 'misc-index-tag' }, '⚠ Misconception'),
+      el('div', { class: 'misc-index-label' }, m.label),
+      el('div', { class: 'misc-index-where' }, 'Surfaces in S' + section.number + ' · ' + activity.title + ' (click to open)')
+    );
+    list.appendChild(card);
+  });
+  return el('section', { class: 'map-misc-index' },
+    el('h3', {}, 'Misconceptions to watch for'),
+    el('p', { class: 'map-revise-intro' }, "Common Grade 5 misconceptions that surface in this chapter, and where each one is addressed. Click any card to jump to the activity that takes it on."),
+    list
+  );
+}
+
+function mount() {
+  const root = el('div', { class: 'map-root' });
+  root.appendChild(renderHeader());
+  root.appendChild(renderLegend());
+  root.appendChild(renderOutcomes());
+  root.appendChild(renderPath());
+  root.appendChild(renderRevise());
+  const misc = renderMisconceptions();
+  if (misc) root.appendChild(misc);
+  document.getElementById('app').appendChild(root);
+
+  const hash = location.hash.slice(1);
+  if (hash) {
+    for (const s of ch.sections) {
+      const a = s.activities.find(x => x.id === hash);
+      if (a) { openDrawer(a, s); break; }
+    }
+  }
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
+else mount();
+</script>
+</body>
+</html>
